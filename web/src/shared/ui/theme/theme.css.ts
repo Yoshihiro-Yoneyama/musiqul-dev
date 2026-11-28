@@ -4,29 +4,57 @@ import { createGlobalTheme } from "@vanilla-extract/css";
  * デザイントークン。色・余白・文字サイズなどは、各コンポーネントで値を直接書かずに vars を参照する。
  */
 export const vars = createGlobalTheme(":root", {
-  // 配色は旧実装のダークテーマ（#171719 / #1F1F22 / 青→赤のグラデーション）を踏襲する
+  // 配色は Figma の変数（Color ページ）に合わせる。名前の後のコメントは Figma の変数名
   color: {
-    background: "#171719",
-    surface: "#1F1F22",
-    /** 入力欄の背景（面より一段暗い） */
-    field: "#141414",
-    text: "#E5E5E7",
+    /** Black/Default */
+    background: "#171717",
+    /** Dark/Default */
+    surface: "#1F1F1F",
+    /** Light/Default（一段明るい面） */
+    surfaceRaised: "#2D2D2D",
+    /** Dark/Default（入力欄 Dark の背景） */
+    field: "#1F1F1F",
+    /** White/Default（白1。本文の文字） */
+    text: "#CDCDCD",
+    /** White/02（ボタンの文字、入力欄のフォーカスの枠線） */
+    textStrong: "#ECECEC",
+    /** Normal/Default（プレースホルダー、ノーマルの面） */
+    normal: "#3F3F3F",
+    /** 仮の実装の色。Figma に対応する色がない（画面を置き換えたら消す） */
     textMuted: "#9C9CA3",
-    border: "#2E2E33",
-    /** リンク・選択中のメニュー・チェックボックスなどのアクセント */
+    border: "#3F3F3F",
+    /** 仮の実装の色。Figma のどの色に当たるかは未確認（リンク・選択中のメニューなど） */
     primary: "#4BBBD4",
+    /** White/01 */
     onPrimary: "#FFFFFF",
+    /** Accent/Blue 01 */
     gradientStart: "#173673",
+    /** Accent/Red 01 */
     gradientEnd: "#BF2A37",
-    danger: "#E5484D",
-    dangerSurface: "rgba(192, 48, 58, 0.16)",
+    /** Accent/Blue 02（青の Hover） */
+    accentBlueHover: "#62C3D9",
+    /** Accent/Red 02（赤の Hover） */
+    accentRedHover: "#A64456",
+    /** Error */
+    danger: "#BF2A37",
+    dangerSurface: "rgba(191, 42, 55, 0.16)",
     success: "#4CAF7A",
     successSurface: "rgba(76, 175, 122, 0.16)",
-    focus: "#4BBBD4",
+    /** White/02（入力欄 Focus の枠線） */
+    focus: "#ECECEC",
+    /** Light/bk/01（ポップアップの背景幕） */
+    overlay: "rgba(18, 18, 18, 0.5)",
+    /** Black/01（ボタンの影） */
+    shadow: "#0D0D0D",
   },
   gradient: {
-    /** ボタンなどのブランドカラー（青→赤） */
-    brand: "linear-gradient(to right, #173673, #BF2A37)",
+    /** Grd/01。ボタンなどのブランドカラー（Accent/Blue 01 から Accent/Red 01） */
+    brand: "linear-gradient(77deg, #173673 0%, #BF2A37 99.5%)",
+  },
+  /** 入力欄・ボタンなどの高さ（Figma の Height/40、Height/56） */
+  size: {
+    controlSm: "40px",
+    controlLg: "56px",
   },
   space: {
     "0": "0",
@@ -46,15 +74,22 @@ export const vars = createGlobalTheme(":root", {
   font: {
     family:
       '"Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif',
+    /** 12px */
+    sizeXs: "0.75rem",
+    /** 14px */
     sizeSm: "0.875rem",
     sizeMd: "1rem",
     sizeLg: "1.25rem",
     sizeXl: "1.5rem",
     weightRegular: "400",
     weightBold: "700",
-    lineHeight: "1.6",
+    /** Figma の文字スタイルは全サイズで行の高さ 1.5、文字間隔 8% */
+    lineHeight: "1.5",
+    letterSpacing: "0.08em",
   },
   shadow: {
     card: "0 12px 32px rgba(0, 0, 0, 0.4)",
+    /** ボタンの影（Figma の drop-shadow 0 4px 2px Black/01） */
+    drop: "0 4px 2px #0D0D0D",
   },
 });

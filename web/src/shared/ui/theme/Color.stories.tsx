@@ -19,7 +19,7 @@ function ColorPalette() {
 }
 
 const meta = {
-  title: "Foundations/Color",
+  title: "Tokens/Color",
   component: ColorPalette,
 } satisfies Meta<typeof ColorPalette>;
 

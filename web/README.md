@@ -65,6 +65,43 @@ web/
 - フォームの検証：zod。フォームは非制御（`FormData` を読む）にして、送信時に検証する
 - API の呼び出し：`@/shared/api` の `request`。セッション Cookie を送り、状態を変更するリクエストには CSRF トークンのヘッダーを自動で付ける
 
+## デザインシステム
+
+デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
+
+Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けています。コードではこの分け方を Storybook の分類にだけ使い、ディレクトリは FSD のルールで決めます。
+
+| Figma | コードの置き場所 | Storybook の `title` |
+|---|---|---|
+| Color、文字スタイル、Icons | `src/shared/ui/theme`、`src/shared/ui/icon` | `Foundations/<名前>` |
+| Atoms | `src/shared/ui/<名前>` | `Atoms/<名前>` |
+| Molecules（業務に依存しないもの） | `src/shared/ui/<名前>` | `Molecules/<名前>` |
+| Molecules（業務に依存するもの） | `src/entities/<スライス>/ui` | `Molecules/<名前>` |
+| Organisms | `src/widgets/<スライス>` か `src/entities/<スライス>/ui` | `Organisms/<名前>` |
+
+`title` の分類は ESLint（`npm run lint`）で検査します。
+
+コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
+
+| Figma | コンポーネント |
+|---|---|
+| `Btn / *` | `Button` |
+| `Input / *` | `TextInput` |
+| `Text Field` | `TextArea` |
+| `Selector / * / Single` | `Select` |
+| `Selector / * / Multiple`、`Dropdown / All` | `MultiSelect` |
+| `Check`、`Check + p` | `Checkbox` |
+| `Radio` | `Radio` |
+| `Tag / *` | `Tag` |
+| `p / status` | `StatusBadge` |
+| `p / required` | `RequiredBadge` |
+| `Form / Input / *`、`Form / Selector / *` | `Field`（ラベル、必須バッジ、エラー文を付ける） |
+| `Search` | `SearchField` |
+| `CALENDAR` | `Calendar`、`DateField` |
+| `Toggle / Large`、`Toggle / Small` | `Tabs` |
+| `Popup` | `Dialog` |
+| `Side Menu` | `AppSidebar`（`widgets/app-sidebar`） |
+
 ## 認証の流れ
 
 1. `POST /api/login` に成功すると、API がセッションを作り `{ headerName, token }`（CSRF トークン）を返す

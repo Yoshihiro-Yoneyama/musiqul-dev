@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { TextArea } from "./TextArea";
 
 const meta = {
-  title: "shared/TextArea",
+  title: "Atoms/TextArea",
   component: TextArea,
   args: { placeholder: "メモ" },
 } satisfies Meta<typeof TextArea>;

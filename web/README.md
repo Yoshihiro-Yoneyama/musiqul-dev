@@ -92,6 +92,43 @@ flowchart TB
 - フォームの検証：zod。フォームは非制御（`FormData` を読む）にして、送信時に検証する
 - API の呼び出し：`@/shared/api` の `request`。セッション Cookie を送り、状態を変更するリクエストには CSRF トークンのヘッダーを自動で付ける
 
+## デザインシステム
+
+デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
+
+Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、`src/shared/ui` に並べた、業務に依存しないコンポーネントとトークン（色・アイコンなど）です。業務に依存する部品（募集のカード、サイドメニューなど）は、上の「ルール」（FSD）に従って `entities` や `widgets` に置き、デザインシステムには含めません。
+
+Storybook の `title` は、ファイルを置いたレイヤー名で始めます。
+
+| `title` | 内容 | 置き場所 |
+|---|---|---|
+| `shared/Tokens/<名前>` | 色・アイコンなど。Figma の Color ページと Icons ページに当たる | `src/shared/ui/theme`、`src/shared/ui/icon` |
+| `shared/Components/<名前>` | デザインシステムのコンポーネント | `src/shared/ui/<名前>` |
+| `entities/<スライス>/<名前>` など | 業務に依存する部品 | `src/entities/<スライス>/ui` など |
+
+`title` がファイルの置き場所と合っていることは、ESLint（`npm run lint`）で検査します。
+
+コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
+
+| Figma | コンポーネント |
+|---|---|
+| `Btn / *` | `Button` |
+| `Input / *` | `TextInput` |
+| `Text Field` | `TextArea` |
+| `Selector / * / Single` | `Select` |
+| `Selector / * / Multiple`、`Dropdown / All` | `MultiSelect` |
+| `Check`、`Check + p` | `Checkbox` |
+| `Radio` | `Radio` |
+| `Tag / *` | `Tag` |
+| `p / status` | `StatusBadge` |
+| `p / required` | `RequiredBadge` |
+| `Form / Input / *`、`Form / Selector / *` | `Field`（ラベル、必須バッジ、エラー文を付ける） |
+| `Search` | `SearchField` |
+| `CALENDAR` | `Calendar`、`DateField` |
+| `Toggle / Large`、`Toggle / Small` | `Tabs` |
+| `Popup` | `Dialog` |
+| `Side Menu` | `AppSidebar`（`widgets/app-sidebar`） |
+
 ## 認証の流れ
 
 ```mermaid

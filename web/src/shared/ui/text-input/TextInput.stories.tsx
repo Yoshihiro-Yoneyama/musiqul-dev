@@ -3,7 +3,7 @@ import { Field } from "../field";
 import { TextInput } from "./TextInput";
 
 const meta = {
-  title: "shared/TextInput",
+  title: "shared/Components/TextInput",
   component: TextInput,
   args: { placeholder: "入力してください" },
 } satisfies Meta<typeof TextInput>;

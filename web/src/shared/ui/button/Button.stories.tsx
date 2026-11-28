@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "./Button";
 
 const meta = {
-  title: "shared/Button",
+  title: "shared/Components/Button",
   component: Button,
   args: { children: "保存する" },
 } satisfies Meta<typeof Button>;

@@ -69,17 +69,16 @@ web/
 
 デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
 
-Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けています。コードではこの分け方を Storybook の分類にだけ使い、ディレクトリは FSD のルールで決めます。
+Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、使うコンポーネントを並べたものです。置き場所は上の「ルール」（FSD）で決めます。業務に依存しない部品は `src/shared/ui/<名前>` に、業務に依存する部品は `entities` か `widgets` に置きます。
 
-| Figma | コードの置き場所 | Storybook の `title` |
+Storybook では、ストーリーを次の 2 つに分けます。
+
+| `title` | 内容 | 置き場所 |
 |---|---|---|
-| Color、文字スタイル、Icons | `src/shared/ui/theme`、`src/shared/ui/icon` | `Foundations/<名前>` |
-| Atoms | `src/shared/ui/<名前>` | `Atoms/<名前>` |
-| Molecules（業務に依存しないもの） | `src/shared/ui/<名前>` | `Molecules/<名前>` |
-| Molecules（業務に依存するもの） | `src/entities/<スライス>/ui` | `Molecules/<名前>` |
-| Organisms | `src/widgets/<スライス>` か `src/entities/<スライス>/ui` | `Organisms/<名前>` |
+| `Tokens/<名前>` | 色・アイコンなど、Figma の Color ページと Icons ページに当たるもの | `src/shared/ui/theme`、`src/shared/ui/icon` |
+| `Components/<名前>` | コンポーネント | `src/shared/ui/<名前>` など |
 
-`title` の分類は ESLint（`npm run lint`）で検査します。
+`title` がこの 2 つのどちらかで始まることは、ESLint（`npm run lint`）で検査します。
 
 コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
 

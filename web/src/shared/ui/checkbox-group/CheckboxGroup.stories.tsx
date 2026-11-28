@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CheckboxGroup } from "./CheckboxGroup";
 
 const meta = {
-  title: "Molecules/CheckboxGroup",
+  title: "Components/CheckboxGroup",
   component: CheckboxGroup,
   args: {
     name: "genres",

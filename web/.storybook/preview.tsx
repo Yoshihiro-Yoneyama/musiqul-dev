@@ -5,8 +5,8 @@ import "../src/app/styles";
 const preview: Preview = {
   parameters: {
     options: {
-      // Figma のデザインシステムと同じ順に並べる
-      storySort: { order: ["Foundations", "Atoms", "Molecules", "Organisms"] },
+      // トークン（色・アイコン）を先に、コンポーネントを後に並べる
+      storySort: { order: ["Tokens", "Components"] },
     },
     controls: {
       matchers: {

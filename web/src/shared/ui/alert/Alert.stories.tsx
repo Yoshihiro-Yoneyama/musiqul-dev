@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Alert } from "./Alert";
 
 const meta = {
-  title: "Molecules/Alert",
+  title: "Components/Alert",
   component: Alert,
 } satisfies Meta<typeof Alert>;
 

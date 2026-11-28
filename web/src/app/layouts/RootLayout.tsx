@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "../styles";
+import { fontVariables } from "../styles";
 
 export const metadata: Metadata = {
   title: { default: "musiqul", template: "%s | musiqul" },
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ja">
+    <html lang="ja" className={fontVariables}>
       <body>{children}</body>
     </html>
   );

@@ -72,8 +72,10 @@ export const vars = createGlobalTheme(":root", {
     lg: "12px",
   },
   font: {
-    family:
-      '"Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif',
+    /** 本文（Noto Sans JP。CSS 変数は src/app/styles/fonts.ts で定義する） */
+    family: 'var(--font-noto-sans-jp), "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+    /** ボタンなど、Figma で DotGothic16 が使われている文字 */
+    familyDisplay: 'var(--font-dot-gothic-16), var(--font-noto-sans-jp), sans-serif',
     /** 12px */
     sizeXs: "0.75rem",
     /** 14px */

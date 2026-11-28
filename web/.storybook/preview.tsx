@@ -5,8 +5,8 @@ import "../src/app/styles";
 const preview: Preview = {
   parameters: {
     options: {
-      // トークン（色・アイコン）を先に、コンポーネントを後に並べる
-      storySort: { order: ["Tokens", "Components"] },
+      // FSD のレイヤーを下から順に並べ、shared の中はトークン（色・アイコン）、コンポーネントの順にする
+      storySort: { order: ["shared", ["Tokens", "Components"], "entities", "features", "widgets", "pages"] },
     },
     controls: {
       matchers: {

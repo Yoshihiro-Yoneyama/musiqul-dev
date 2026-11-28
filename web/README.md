@@ -69,16 +69,17 @@ web/
 
 デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
 
-Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、使うコンポーネントを並べたものです。置き場所は上の「ルール」（FSD）で決めます。業務に依存しない部品は `src/shared/ui/<名前>` に、業務に依存する部品は `entities` か `widgets` に置きます。
+Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、`src/shared/ui` に並べた、業務に依存しないコンポーネントとトークン（色・アイコンなど）です。業務に依存する部品（募集のカード、サイドメニューなど）は、上の「ルール」（FSD）に従って `entities` や `widgets` に置き、デザインシステムには含めません。
 
-Storybook では、ストーリーを次の 2 つに分けます。
+Storybook の `title` は、ファイルを置いたレイヤー名で始めます。
 
 | `title` | 内容 | 置き場所 |
 |---|---|---|
-| `Tokens/<名前>` | 色・アイコンなど、Figma の Color ページと Icons ページに当たるもの | `src/shared/ui/theme`、`src/shared/ui/icon` |
-| `Components/<名前>` | コンポーネント | `src/shared/ui/<名前>` など |
+| `shared/Tokens/<名前>` | 色・アイコンなど。Figma の Color ページと Icons ページに当たる | `src/shared/ui/theme`、`src/shared/ui/icon` |
+| `shared/Components/<名前>` | デザインシステムのコンポーネント | `src/shared/ui/<名前>` |
+| `entities/<スライス>/<名前>` など | 業務に依存する部品 | `src/entities/<スライス>/ui` など |
 
-`title` がこの 2 つのどちらかで始まることは、ESLint（`npm run lint`）で検査します。
+`title` がファイルの置き場所と合っていることは、ESLint（`npm run lint`）で検査します。
 
 コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
 

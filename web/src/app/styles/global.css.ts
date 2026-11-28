@@ -15,8 +15,10 @@ globalStyle("body", {
   fontFamily: vars.font.family,
   fontSize: vars.font.sizeMd,
   lineHeight: vars.font.lineHeight,
+  letterSpacing: vars.font.letterSpacing,
 });
 
 globalStyle("a", { color: vars.color.primary });
 
-globalStyle("input, textarea, select, button", { font: "inherit" });
+// ブラウザ標準のスタイルは入力欄の文字間隔を normal にするので、親から引き継がせる
+globalStyle("input, textarea, select, button", { font: "inherit", letterSpacing: "inherit" });

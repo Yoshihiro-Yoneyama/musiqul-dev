@@ -26,6 +26,9 @@ const countSchema = z
       .max(instrumentCountMax, { error: `人数は0〜${instrumentCountMax}の整数で入力してください` }),
   );
 
+/** 最低 1 つの入力が必要な、曲の情報の項目 */
+const songInfoFields = new Set(["songTitle", "artist", "genres"]);
+
 /** 募集作成フォームの入力値（FormData から取り出した文字列）を検証し、NewRecruitment に変換する */
 export const recruitmentFormSchema = z.object({
   name: maxLength(nameMaxLength, "募集名").min(1, { error: "募集名を入力してください" }),
@@ -47,7 +50,14 @@ export const recruitmentFormSchema = z.object({
     .refine((date) => !Number.isNaN(date.getTime()), { error: "締め切りの日時が正しくありません" })
     .refine((date) => date.getTime() > Date.now(), { error: "締め切りには未来の日時を入力してください" }),
   memo: maxLength(memoMaxLength, "メモ"),
-}) satisfies z.ZodType<NewRecruitment, unknown>;
+})
+  // API のドメインモデル（Recruitment.kt の requireSongInfo）と同じ決まり
+  .refine(({ songTitle, artist, genres }) => songTitle !== "" || artist !== "" || genres.length > 0, {
+    error: "曲名、アーティスト、ジャンルのうち、最低1つを入力してください",
+    path: ["songTitle"],
+    // 他の項目にエラーがあっても、この 3 項目が正しければ同時にエラーを出す
+    when: ({ issues }) => !issues.some((issue) => songInfoFields.has(String(issue.path?.[0]))),
+  }) satisfies z.ZodType<NewRecruitment, unknown>;
 
 export type RecruitmentFormFields = z.input<typeof recruitmentFormSchema>;
 

@@ -10,8 +10,10 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -120,6 +122,41 @@ class RecruitCommandServiceTest {
       val input = buildInput(genre = RecruitCommandInput.MusicGenreType.entries)
 
       sut.recruit(input)
+
+      verify(repository, times(1)).save(any())
+    }
+
+    @Test
+    fun 曲名とアーティスト名とジャンルが全て空なら作成できない() {
+      val input = buildInput(songTitle = "", artist = " ", genre = emptyList())
+
+      assertThrows<IllegalArgumentException> { sut.recruit(input) }
+      verify(repository, never()).save(any())
+    }
+
+    @Test
+    fun 曲名だけでも作成できる() {
+      sut.recruit(buildInput(songTitle = "桜", artist = "", genre = emptyList()))
+
+      verify(repository, times(1)).save(any())
+    }
+
+    @Test
+    fun アーティスト名だけでも作成できる() {
+      sut.recruit(buildInput(songTitle = "", artist = "X JAPAN", genre = emptyList()))
+
+      verify(repository, times(1)).save(any())
+    }
+
+    @Test
+    fun ジャンルだけでも作成できる() {
+      sut.recruit(
+        buildInput(
+          songTitle = "",
+          artist = "",
+          genre = listOf(RecruitCommandInput.MusicGenreType.ROCK),
+        ),
+      )
 
       verify(repository, times(1)).save(any())
     }

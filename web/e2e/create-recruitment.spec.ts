@@ -28,6 +28,7 @@ test("募集を入力・確認して作成し、ログアウトできる", async
   await expect(page.getByText("募集名を入力してください")).toBeVisible();
   await expect(page.getByText("募集する楽器の人数を1つ以上入力してください")).toBeVisible();
   await expect(page.getByText("締め切りを入力してください")).toBeVisible();
+  await expect(page.getByText("曲名、アーティスト、ジャンルのうち、最低1つを入力してください")).toBeVisible();
 
   await page.getByRole("textbox", { name: "募集名", exact: true }).fill("E2E テストの募集");
   await page.getByRole("textbox", { name: "曲名", exact: true }).fill("テストの曲");

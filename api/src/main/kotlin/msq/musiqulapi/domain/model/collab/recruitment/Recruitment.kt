@@ -209,7 +209,11 @@ data class RecruitCommand(
   val gender: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
-)
+) {
+  init {
+    requireSongInfo(songTitle, artist, genres)
+  }
+}
 
 /** IDを除く集約のデータモデル(集約の編集に使用する) */
 data class RecruitEditedCommand(
@@ -223,7 +227,18 @@ data class RecruitEditedCommand(
   val gender: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
-)
+) {
+  init {
+    requireSongInfo(songTitle, artist, genres)
+  }
+}
+
+/** 曲名・アーティスト名・ジャンルのうち、最低 1 つは入力されていなければならない */
+private fun requireSongInfo(songTitle: SongTitle, artist: Artist, genres: List<MusicGenre>) {
+  require(songTitle.value.isNotBlank() || artist.value.isNotBlank() || genres.isNotEmpty()) {
+    "At least one of song title, artist, or genres is required"
+  }
+}
 
 /** 募集作成イベント */
 data class RecruitedEvent(

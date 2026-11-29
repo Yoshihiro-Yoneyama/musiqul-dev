@@ -1,6 +1,8 @@
 import type { Preview } from "@storybook/nextjs-vite";
-// アプリと同じテーマとグローバルスタイルを適用する
-import "../src/app/styles";
+// アプリと同じテーマ・グローバルスタイル・フォントを適用する
+import { fontVariables } from "../src/app/styles";
+
+document.documentElement.classList.add(...fontVariables.split(" "));
 
 const preview: Preview = {
   parameters: {

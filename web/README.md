@@ -94,7 +94,7 @@ flowchart TB
 
 ## デザインシステム
 
-デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
+デザインの正は Figma の [musiqle (Copy)](https://www.figma.com/design/1D2ksd1G00NIPOGtnOfdIv/musiqle--Copy-) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
 
 Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、`src/shared/ui` に並べた、業務に依存しないコンポーネントとトークン（色・アイコンなど）です。業務に依存する部品（募集のカード、サイドメニューなど）は、上の「ルール」（FSD）に従って `entities` や `widgets` に置き、デザインシステムには含めません。
 
@@ -107,6 +107,8 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 | `entities/<スライス>/<名前>` など | 業務に依存する部品 | `src/entities/<スライス>/ui` など |
 
 `title` がファイルの置き場所と合っていることは、ESLint（`npm run lint`）で検査します。
+
+アイコンは `<Icon name="search" />` のように使います。アイコンを足すときは、Figma の Icons セクションのアイコンを SVG で書き出して `<名前>.svg` としてフォルダに置き、`npm run icons -- import <フォルダ>` を実行します。背景を取り除いた SVG が `src/shared/ui/icon/svg/` に入り、`<Icon>` が使う一覧（`icons.generated.ts`）が作り直されます。
 
 大きさの名前は省略せず、`small`・`medium`・`large` のように単語で書きます（`<Button size="small">`、`vars.radius.medium`）。文字の大きさは Figma の文字スタイルと同じく px の数字で書きます（`vars.font.size14`）。
 

@@ -7,7 +7,8 @@ export const button = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: vars.space["2"],
+    // Figma では文字とアイコンの間に余白がなく、アイコン（24px）の中の余白だけが空く
+    gap: 0,
     borderRadius: "100px",
     border: "2px solid transparent",
     fontFamily: vars.font.familyDisplay,

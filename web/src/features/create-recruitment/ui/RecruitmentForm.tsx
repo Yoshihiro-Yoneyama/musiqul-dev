@@ -158,7 +158,9 @@ function RecruitmentFormContent({ draft }: { draft: NewRecruitment | null }) {
         </Card>
 
         <Stack direction="row" justify="end">
-          <Button type="submit">確認画面へ</Button>
+          <Button type="submit" endIcon="arrow-right">
+            確認画面へ
+          </Button>
         </Stack>
       </Stack>
     </form>

@@ -1,47 +1,63 @@
 import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { vars } from "../theme";
 
+// 値は Figma の Btn / Color / Md（304:4371）と Btn / Default / Md（375:2740）に合わせる
 export const button = recipe({
   base: {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     gap: vars.space["2"],
-    borderRadius: vars.radius.md,
-    border: "1px solid transparent",
-    fontWeight: vars.font.weightBold,
+    borderRadius: "100px",
+    border: "2px solid transparent",
+    fontFamily: vars.font.familyDisplay,
+    fontWeight: vars.font.weightRegular,
+    lineHeight: "normal",
+    color: vars.color.textStrong,
     textDecoration: "none",
+    whiteSpace: "nowrap",
     cursor: "pointer",
-    transition: "opacity 0.2s",
+    boxShadow: vars.shadow.drop,
     selectors: {
-      // 旧実装と同じく、状態は不透明度で表す（Hover 70% / Disabled 40%）
-      "&:hover:not(:disabled)": { opacity: 0.7 },
-      "&:focus-visible": { outline: `3px solid ${vars.color.focus}`, outlineOffset: "2px" },
+      "&:hover:not(:active, :disabled, [aria-disabled='true'])": { opacity: 0.9 },
+      "&:focus-visible": { outline: "none", borderColor: vars.color.onPrimary },
       "&:disabled, &[aria-disabled='true']": { opacity: 0.4, cursor: "not-allowed" },
+      "&[aria-busy='true']": { opacity: 0.6, cursor: "progress" },
     },
   },
   variants: {
     variant: {
-      /** グラデーションで塗りつぶしたボタン */
+      /** Figma の Btn / Color。グラデーションで塗りつぶす */
       primary: {
-        background: vars.gradient.brand,
-        color: vars.color.onPrimary,
-        borderRadius: "9999px",
+        background: `${vars.gradient.brand} border-box`,
+        selectors: {
+          "&:active:not(:disabled, [aria-disabled='true'])": {
+            boxShadow: "inset 0 4px 4px rgba(0, 0, 0, 0.25)",
+            color: `color-mix(in srgb, ${vars.color.textStrong} 80%, transparent)`,
+          },
+        },
       },
-      /** 枠線だけグラデーションのボタン */
+      /** Figma の Btn / Default。面の色で塗り、枠線をグラデーションにする */
       secondary: {
-        background: `linear-gradient(${vars.color.field}, ${vars.color.field}) padding-box, ${vars.gradient.brand} border-box`,
-        color: vars.color.text,
-        borderRadius: "9999px",
+        background: `linear-gradient(${vars.color.surface}, ${vars.color.surface}) padding-box, ${vars.gradient.brand} border-box`,
+        selectors: {
+          "&:active:not(:disabled, [aria-disabled='true'])": { boxShadow: `inset 0 4px 4px ${vars.color.overlay}` },
+        },
       },
+      /** 仮の実装の見た目（Figma にない）。サイドメニューのログアウトで使う */
       ghost: {
         backgroundColor: "transparent",
+        boxShadow: "none",
         color: vars.color.textMuted,
+        fontFamily: vars.font.family,
       },
     },
     size: {
-      md: { padding: `${vars.space["3"]} ${vars.space["6"]}`, fontSize: vars.font.sizeMd },
-      sm: { padding: `${vars.space["1"]} ${vars.space["3"]}`, fontSize: vars.font.sizeSm },
+      // Figma の枠線は内側に描かれ、高さに含まれないので、高さを直接決める
+      /** Figma の Md（高さ 55px） */
+      md: { height: "55px", padding: `0 ${vars.space["5"]}`, fontSize: vars.font.sizeMd },
+      /** Figma の Sm（高さ 40px） */
+      sm: { height: vars.size.controlSm, padding: `0 ${vars.space["5"]}`, fontSize: vars.font.sizeMd },
     },
     fullWidth: {
       true: { width: "100%" },

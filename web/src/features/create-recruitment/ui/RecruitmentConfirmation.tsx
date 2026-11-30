@@ -79,7 +79,7 @@ function Confirmation({ draft, onCreated }: { draft: NewRecruitment; onCreated: 
         <ButtonLink href={routes.createRecruitment} variant="secondary" aria-disabled={isPending}>
           修正する
         </ButtonLink>
-        <Button onClick={handleCreate} disabled={isPending}>
+        <Button onClick={handleCreate} loading={isPending}>
           {isPending ? "作成中…" : "この内容で作成する"}
         </Button>
       </Stack>

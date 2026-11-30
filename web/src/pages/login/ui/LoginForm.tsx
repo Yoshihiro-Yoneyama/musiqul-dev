@@ -61,7 +61,7 @@ export function LoginForm() {
             <TextInput {...control} name="password" type="password" autoComplete="current-password" />
           )}
         </Field>
-        <Button type="submit" fullWidth disabled={isPending}>
+        <Button type="submit" fullWidth loading={isPending}>
           {isPending ? "ログイン中…" : "ログイン"}
         </Button>
       </Stack>

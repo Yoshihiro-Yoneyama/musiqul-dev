@@ -94,7 +94,7 @@ flowchart TB
 
 ## デザインシステム
 
-デザインの正は Figma の [musiqle](https://www.figma.com/design/4Z92CM0RWzxzbSOBJNNXLJ/musiqle) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
+デザインの正は Figma の [musiqle (Copy)](https://www.figma.com/design/1D2ksd1G00NIPOGtnOfdIv/musiqle--Copy-) です。Figma の中で値が食い違うときは、部品に描かれたデザインを正とします。
 
 Figma は部品を Atomic Design（Atoms / Molecules / Organisms）で分けていますが、コードではこの分け方を使いません。デザインシステムは、`src/shared/ui` に並べた、業務に依存しないコンポーネントとトークン（色・アイコンなど）です。業務に依存する部品（募集のカード、サイドメニューなど）は、上の「ルール」（FSD）に従って `entities` や `widgets` に置き、デザインシステムには含めません。
 

@@ -30,7 +30,7 @@ export const root = style({
 });
 
 export const brand = style({
-  fontSize: vars.font.sizeLg,
+  fontSize: vars.font.size20,
   fontWeight: vars.font.weightBold,
   color: vars.color.text,
   textDecoration: "none",
@@ -51,7 +51,7 @@ export const navList = style({
 export const navLink = style({
   display: "block",
   padding: `${vars.space["2"]} ${vars.space["3"]}`,
-  borderRadius: vars.radius.md,
+  borderRadius: vars.radius.medium,
   color: vars.color.text,
   textDecoration: "none",
   selectors: {

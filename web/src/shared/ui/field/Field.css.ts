@@ -53,3 +53,13 @@ export const error = style({
   letterSpacing: 0,
   color: vars.color.danger,
 });
+
+/** 画面には出さず、読み上げだけに使う */
+export const visuallyHidden = style({
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+});

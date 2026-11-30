@@ -13,6 +13,7 @@ type CheckboxGroupProps<V extends string> = {
   required?: boolean;
   hint?: string;
   error?: string;
+  layout?: "stacked" | "inline";
 };
 
 /** 複数選択のチェックボックス */

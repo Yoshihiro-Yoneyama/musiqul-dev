@@ -11,6 +11,8 @@ export type FieldControlProps = {
 
 type FieldProps = {
   label: string;
+  /** ラベルを画面に出さず、読み上げだけに使う（見出しがラベルを兼ねるときなど） */
+  labelHidden?: boolean;
   required?: boolean;
   hint?: string;
   error?: string;
@@ -21,7 +23,7 @@ type FieldProps = {
  * 1 つの入力項目（ラベル・必須表示・説明文・エラーメッセージ）。
  * 入力コントロールは children の関数で受け取り、渡された属性をそのまま付ける。
  */
-export function Field({ label, required, hint, error, children }: FieldProps) {
+export function Field({ label, labelHidden = false, required, hint, error, children }: FieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
@@ -29,7 +31,7 @@ export function Field({ label, required, hint, error, children }: FieldProps) {
 
   return (
     <div className={styles.root}>
-      <label htmlFor={id} className={styles.label}>
+      <label htmlFor={id} className={labelHidden ? styles.visuallyHidden : styles.label}>
         {label}
         {/* 入力欄の required 属性で必須であることが読み上げられるため、表示上の印は読み上げない */}
         {required && <RequiredMark aria-hidden />}

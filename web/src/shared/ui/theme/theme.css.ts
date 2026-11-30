@@ -76,6 +76,8 @@ export const vars = createGlobalTheme(":root", {
     family: 'var(--font-noto-sans-jp), "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
     /** ボタンなど、Figma で DotGothic16 が使われている文字 */
     familyDisplay: 'var(--font-dot-gothic-16), var(--font-noto-sans-jp), sans-serif',
+    /** 英数字（Figma の Body/En。カレンダーの日付など）。Tahoma は Web フォントにないので、端末にあるものを使う */
+    familyNumeric: 'Tahoma, Verdana, var(--font-noto-sans-jp), sans-serif',
     size12: "0.75rem",
     size14: "0.875rem",
     size16: "1rem",

@@ -16,11 +16,11 @@ export const Default: Story = {};
 export const Filled: Story = { args: { defaultValue: "桜" } };
 export const Disabled: Story = { args: { disabled: true } };
 /** Figma の Input / Dark / Small */
-export const Small: Story = { args: { size: "sm" } };
+export const Small: Story = { args: { size: "small" } };
 /** Figma の Input / Light / Large */
 export const Light: Story = { args: { tone: "light" } };
 /** Figma の Input / Light / Small */
-export const LightSmall: Story = { args: { tone: "light", size: "sm" } };
+export const LightSmall: Story = { args: { tone: "light", size: "small" } };
 
 export const WithField: Story = {
   render: (args) => (

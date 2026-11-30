@@ -108,6 +108,8 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 
 `title` がファイルの置き場所と合っていることは、ESLint（`npm run lint`）で検査します。
 
+大きさの名前は省略せず、`small`・`medium`・`large` のように単語で書きます（`<Button size="small">`、`vars.radius.medium`）。文字の大きさは Figma の文字スタイルと同じく px の数字で書きます（`vars.font.size14`）。
+
 コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
 
 | Figma | コンポーネント |

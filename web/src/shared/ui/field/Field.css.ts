@@ -17,7 +17,7 @@ export const label = style({
   gap: vars.space["2"],
   padding: 0,
   fontWeight: vars.font.weightBold,
-  fontSize: vars.font.sizeSm,
+  fontSize: vars.font.size14,
 });
 
 export const required = style({
@@ -28,12 +28,12 @@ export const required = style({
 
 export const hint = style({
   margin: 0,
-  fontSize: vars.font.sizeSm,
+  fontSize: vars.font.size14,
   color: vars.color.textMuted,
 });
 
 export const error = style({
   margin: 0,
-  fontSize: vars.font.sizeSm,
+  fontSize: vars.font.size14,
   color: vars.color.danger,
 });

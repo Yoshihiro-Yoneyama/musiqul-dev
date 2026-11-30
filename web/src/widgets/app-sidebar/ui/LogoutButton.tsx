@@ -22,7 +22,7 @@ export function LogoutButton() {
   }
 
   return (
-    <Button variant="ghost" size="sm" onClick={handleClick} disabled={isPending}>
+    <Button variant="ghost" size="small" onClick={handleClick} disabled={isPending}>
       ログアウト
     </Button>
   );

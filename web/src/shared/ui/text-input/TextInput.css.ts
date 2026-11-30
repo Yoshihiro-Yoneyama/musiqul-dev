@@ -17,7 +17,7 @@ export const control = recipe({
     border: "1px solid transparent",
     backgroundColor: surface,
     color: vars.color.text,
-    fontSize: vars.font.sizeMd,
+    fontSize: vars.font.size16,
     selectors: {
       "&::placeholder": { color: vars.color.normal, opacity: 1 },
       "&:hover:not(:focus, :disabled)": { backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)` },
@@ -36,24 +36,24 @@ export const control = recipe({
       light: { vars: { [surface]: vars.color.surfaceRaised } },
     },
     size: {
-      lg: { height: vars.size.controlLg, padding: "0 9px", borderRadius: vars.radius.sm, lineHeight: "16px" },
-      sm: { height: vars.size.controlSm, padding: "0 9px", borderRadius: vars.radius.sm, lineHeight: "16px" },
+      large: { height: vars.size.controlLarge, padding: "0 9px", borderRadius: vars.radius.small, lineHeight: "16px" },
+      small: { height: vars.size.controlSmall, padding: "0 9px", borderRadius: vars.radius.small, lineHeight: "16px" },
     },
   },
   compoundVariants: [
     {
       // 画面の入力欄で使う Dark / Large だけ、余白と角が大きく、Focus の枠線が #ECECEC
-      variants: { tone: "dark", size: "lg" },
+      variants: { tone: "dark", size: "large" },
       style: {
         vars: { [focusBorder]: vars.color.textStrong },
         padding: `0 ${vars.space["4"]}`,
-        borderRadius: vars.radius.md,
+        borderRadius: vars.radius.medium,
         lineHeight: "24px",
       },
     },
-    { variants: { tone: "dark", size: "sm" }, style: { vars: { [focusText]: vars.color.text } } },
+    { variants: { tone: "dark", size: "small" }, style: { vars: { [focusText]: vars.color.text } } },
   ],
-  defaultVariants: { tone: "dark", size: "lg" },
+  defaultVariants: { tone: "dark", size: "large" },
 });
 
 export type ControlVariants = NonNullable<RecipeVariants<typeof control>>;
@@ -64,7 +64,7 @@ export const textArea = style({
   height: "auto",
   minHeight: "155px",
   padding: vars.space["4"],
-  borderRadius: vars.radius.md,
+  borderRadius: vars.radius.medium,
   lineHeight: "24px",
   resize: "none",
   boxShadow: "0 4px 2px rgba(0, 0, 0, 0.25)",

@@ -1,3 +1,4 @@
+import { Checkbox } from "../checkbox";
 import { Fieldset } from "../fieldset";
 import * as styles from "./CheckboxGroup.css";
 
@@ -25,16 +26,13 @@ export function CheckboxGroup<V extends string>({
     <Fieldset {...fieldset}>
       <div className={styles.options}>
         {options.map((option) => (
-          <label key={option.value} className={styles.option}>
-            <input
-              type="checkbox"
-              name={name}
-              value={option.value}
-              defaultChecked={defaultValues.includes(option.value)}
-              className={styles.checkbox}
-            />
-            {option.label}
-          </label>
+          <Checkbox
+            key={option.value}
+            name={name}
+            value={option.value}
+            label={option.label}
+            defaultChecked={defaultValues.includes(option.value)}
+          />
         ))}
       </div>
     </Fieldset>

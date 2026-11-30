@@ -6,7 +6,7 @@ export const control = style({
   width: "100%",
   padding: `${vars.space["2"]} ${vars.space["3"]}`,
   border: `1px solid ${vars.color.border}`,
-  borderRadius: vars.radius.md,
+  borderRadius: vars.radius.medium,
   backgroundColor: vars.color.field,
   color: vars.color.text,
   selectors: {

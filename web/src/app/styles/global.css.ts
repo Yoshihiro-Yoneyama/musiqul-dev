@@ -13,7 +13,7 @@ globalStyle("body", {
   backgroundColor: vars.color.background,
   color: vars.color.text,
   fontFamily: vars.font.family,
-  fontSize: vars.font.sizeMd,
+  fontSize: vars.font.size16,
   lineHeight: vars.font.lineHeight,
   letterSpacing: vars.font.letterSpacing,
 });

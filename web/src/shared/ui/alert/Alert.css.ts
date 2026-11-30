@@ -5,8 +5,8 @@ export const alert = recipe({
   base: {
     margin: 0,
     padding: `${vars.space["3"]} ${vars.space["4"]}`,
-    borderRadius: vars.radius.md,
-    fontSize: vars.font.sizeSm,
+    borderRadius: vars.radius.medium,
+    fontSize: vars.font.size14,
   },
   variants: {
     tone: {

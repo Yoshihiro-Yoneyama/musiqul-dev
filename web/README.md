@@ -110,6 +110,8 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 
 アイコンは `<Icon name="search" />` のように使います。アイコンを足すときは、Figma の Icons セクションのアイコンを SVG で書き出して `<名前>.svg` としてフォルダに置き、`npm run icons -- import <フォルダ>` を実行します。背景を取り除いた SVG が `src/shared/ui/icon/svg/` に入り、`<Icon>` が使う一覧（`icons.generated.ts`）が作り直されます。
 
+大きさの名前は省略せず、`small`・`medium`・`large` のように単語で書きます（`<Button size="small">`、`vars.radius.medium`）。文字の大きさは Figma の文字スタイルと同じく px の数字で書きます（`vars.font.size14`）。
+
 コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
 
 | Figma | コンポーネント |

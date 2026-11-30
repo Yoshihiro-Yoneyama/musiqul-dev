@@ -7,7 +7,7 @@ export const button = recipe({
     alignItems: "center",
     justifyContent: "center",
     gap: vars.space["2"],
-    borderRadius: vars.radius.md,
+    borderRadius: vars.radius.medium,
     border: "1px solid transparent",
     fontWeight: vars.font.weightBold,
     textDecoration: "none",
@@ -40,14 +40,14 @@ export const button = recipe({
       },
     },
     size: {
-      md: { padding: `${vars.space["3"]} ${vars.space["6"]}`, fontSize: vars.font.sizeMd },
-      sm: { padding: `${vars.space["1"]} ${vars.space["3"]}`, fontSize: vars.font.sizeSm },
+      medium: { padding: `${vars.space["3"]} ${vars.space["6"]}`, fontSize: vars.font.size16 },
+      small: { padding: `${vars.space["1"]} ${vars.space["3"]}`, fontSize: vars.font.size14 },
     },
     fullWidth: {
       true: { width: "100%" },
     },
   },
-  defaultVariants: { variant: "primary", size: "md" },
+  defaultVariants: { variant: "primary", size: "medium" },
 });
 
 export type ButtonVariants = NonNullable<RecipeVariants<typeof button>>;

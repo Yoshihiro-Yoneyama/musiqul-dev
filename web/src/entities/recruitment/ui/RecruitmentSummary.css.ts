@@ -13,7 +13,7 @@ export const list = style({
 
 export const term = style({
   fontWeight: vars.font.weightBold,
-  fontSize: vars.font.sizeSm,
+  fontSize: vars.font.size14,
   color: vars.color.textMuted,
 });
 

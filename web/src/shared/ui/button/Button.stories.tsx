@@ -15,8 +15,8 @@ export const Primary: Story = {};
 /** Figma の Btn / Default */
 export const Secondary: Story = { args: { variant: "secondary", children: "下書きに保存する" } };
 export const Ghost: Story = { args: { variant: "ghost", children: "ログアウト" } };
-export const Small: Story = { args: { size: "sm" } };
-export const SecondarySmall: Story = { args: { variant: "secondary", size: "sm" } };
+export const Small: Story = { args: { size: "small" } };
+export const SecondarySmall: Story = { args: { variant: "secondary", size: "small" } };
 export const Disabled: Story = { args: { disabled: true } };
 export const SecondaryDisabled: Story = { args: { variant: "secondary", disabled: true } };
 export const Loading: Story = { args: { loading: true } };

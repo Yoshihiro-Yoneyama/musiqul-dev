@@ -55,20 +55,20 @@ export const button = recipe({
     size: {
       // Figma の枠線は内側に描かれ、高さに含まれないので、高さを直接決める
       /** Figma の Md（高さ 55px） */
-      md: { height: "55px", padding: `0 ${vars.space["5"]}`, fontSize: vars.font.sizeMd },
+      medium: { height: "55px", padding: `0 ${vars.space["5"]}`, fontSize: vars.font.size16 },
       /** Figma の Sm（高さ 40px）。文字は DotGothic16 ではなく本文と同じ Noto Sans JP の 14px */
-      sm: {
-        height: vars.size.controlSm,
+      small: {
+        height: vars.size.controlSmall,
         padding: `0 ${vars.space["5"]}`,
         fontFamily: vars.font.family,
-        fontSize: vars.font.sizeSm,
+        fontSize: vars.font.size14,
       },
     },
     fullWidth: {
       true: { width: "100%" },
     },
   },
-  defaultVariants: { variant: "primary", size: "md" },
+  defaultVariants: { variant: "primary", size: "medium" },
 });
 
 export type ButtonVariants = NonNullable<RecipeVariants<typeof button>>;

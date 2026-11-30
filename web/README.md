@@ -108,6 +108,8 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 
 `title` がファイルの置き場所と合っていることは、ESLint（`npm run lint`）で検査します。
 
+アイコンは `<Icon name="search" />` のように使います。アイコンを足すときは、Figma の Icons セクションのアイコンを SVG で書き出して `<名前>.svg` としてフォルダに置き、`npm run icons -- import <フォルダ>` を実行します。背景を取り除いた SVG が `src/shared/ui/icon/svg/` に入り、`<Icon>` が使う一覧（`icons.generated.ts`）が作り直されます。
+
 コンポーネントの名前には、Figma の名前ではなく一般的な UI 部品の名前を使います。
 
 | Figma | コンポーネント |

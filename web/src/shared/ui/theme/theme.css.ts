@@ -53,8 +53,8 @@ export const vars = createGlobalTheme(":root", {
   },
   /** 入力欄・ボタンなどの高さ（Figma の Height/40、Height/56） */
   size: {
-    controlSm: "40px",
-    controlLg: "56px",
+    controlSmall: "40px",
+    controlLarge: "56px",
   },
   space: {
     "0": "0",
@@ -67,22 +67,20 @@ export const vars = createGlobalTheme(":root", {
     "7": "48px",
   },
   radius: {
-    sm: "4px",
-    md: "8px",
-    lg: "12px",
+    small: "4px",
+    medium: "8px",
+    large: "12px",
   },
   font: {
     /** 本文（Noto Sans JP。CSS 変数は src/app/styles/fonts.ts で定義する） */
     family: 'var(--font-noto-sans-jp), "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
     /** ボタンなど、Figma で DotGothic16 が使われている文字 */
     familyDisplay: 'var(--font-dot-gothic-16), var(--font-noto-sans-jp), sans-serif',
-    /** 12px */
-    sizeXs: "0.75rem",
-    /** 14px */
-    sizeSm: "0.875rem",
-    sizeMd: "1rem",
-    sizeLg: "1.25rem",
-    sizeXl: "1.5rem",
+    size12: "0.75rem",
+    size14: "0.875rem",
+    size16: "1rem",
+    size20: "1.25rem",
+    size24: "1.5rem",
     weightRegular: "400",
     weightBold: "700",
     /** Figma の文字スタイルは全サイズで行の高さ 1.5、文字間隔 8% */

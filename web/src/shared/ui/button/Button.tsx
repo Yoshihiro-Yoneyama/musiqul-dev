@@ -2,13 +2,19 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { button, type ButtonVariants } from "./Button.css";
 
-type ButtonProps = ComponentProps<"button"> & ButtonVariants;
+type ButtonProps = ComponentProps<"button"> &
+  ButtonVariants & {
+    /** 処理中（画面遷移まで）。押せなくなり、Figma の Loading の見た目になる */
+    loading?: boolean;
+  };
 
-export function Button({ variant, size, fullWidth, className, type = "button", ...props }: ButtonProps) {
+export function Button({ variant, size, fullWidth, loading = false, className, type = "button", disabled, ...props }: ButtonProps) {
   return (
     <button
       type={type}
       className={[button({ variant, size, fullWidth }), className].filter(Boolean).join(" ")}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
     />
   );

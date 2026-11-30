@@ -13,7 +13,7 @@ export const card = style({ width: "100%", maxWidth: "24rem" });
 export const brand = style({
   margin: 0,
   textAlign: "center",
-  fontSize: vars.font.sizeXl,
+  fontSize: vars.font.size24,
   fontWeight: vars.font.weightBold,
   color: vars.color.text,
   selectors: {

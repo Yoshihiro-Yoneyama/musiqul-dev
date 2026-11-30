@@ -19,7 +19,7 @@ test("募集を入力・確認して作成し、ログアウトできる", async
 
   await page
     .getByRole("navigation", { name: "メインメニュー" })
-    .getByRole("link", { name: "募集を作成" })
+    .getByRole("link", { name: "メンバーを募集する" })
     .click();
   await expect(page).toHaveTitle("募集を作成 | musiqul");
 

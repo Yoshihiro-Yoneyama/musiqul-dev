@@ -15,6 +15,7 @@ type DateFieldProps = {
   disabled?: boolean;
   /** Field から渡す属性（ラベル・説明文・エラーとの関連付け） */
   id?: string;
+  /** Field が渡す。button には付けられないので使わない */
   required?: boolean;
   "aria-describedby"?: string;
   "aria-invalid"?: true;
@@ -28,7 +29,6 @@ export function DateField({
   min,
   disabled,
   id,
-  required,
   "aria-describedby": describedBy,
   "aria-invalid": invalid,
 }: DateFieldProps) {
@@ -56,9 +56,9 @@ export function DateField({
         data-empty={value === undefined}
         aria-haspopup="dialog"
         aria-expanded={open}
+        // エラー文と必須の印は aria-describedby とラベルで伝える（button には aria-invalid・aria-required を付けられない）
         aria-describedby={describedBy}
-        aria-invalid={invalid}
-        aria-required={required}
+        data-invalid={invalid}
         disabled={disabled}
         onClick={() => setOpen((current) => !current)}
       >

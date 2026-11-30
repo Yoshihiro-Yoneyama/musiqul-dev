@@ -45,13 +45,6 @@ export const button = recipe({
           "&:active:not(:disabled, [aria-disabled='true'])": { boxShadow: `inset 0 4px 4px ${vars.color.overlay}` },
         },
       },
-      /** 仮の実装の見た目（Figma にない）。サイドメニューのログアウトで使う */
-      ghost: {
-        backgroundColor: "transparent",
-        boxShadow: "none",
-        color: vars.color.textMuted,
-        fontFamily: vars.font.family,
-      },
     },
     size: {
       // Figma の枠線は内側に描かれ、高さに含まれないので、高さを直接決める

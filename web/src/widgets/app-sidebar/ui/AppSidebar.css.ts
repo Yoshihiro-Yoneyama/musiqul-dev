@@ -3,64 +3,74 @@ import { vars } from "@/shared/ui/theme";
 
 const mobile = "screen and (max-width: 768px)";
 
+// 値は Figma の Side Menu（108:1223）と、募集の作成画面（1:2）での置き方に合わせる
 export const root = style({
   display: "flex",
   flexDirection: "column",
-  gap: vars.space["5"],
-  width: "14rem",
+  width: "319px",
   flexShrink: 0,
   position: "sticky",
-  top: 0,
-  height: "100vh",
-  padding: `${vars.space["5"]} ${vars.space["4"]}`,
+  top: vars.space["7"],
+  alignSelf: "flex-start",
+  // Figma ではロゴの上が 36px、ロゴとボタンの間が 11px
+  padding: "36px 40px 40px",
+  borderRadius: "20px",
   backgroundColor: vars.color.surface,
-  borderRight: `1px solid ${vars.color.border}`,
+  boxShadow: "0 4px 2px rgba(18, 18, 18, 0.43)",
   "@media": {
-    [mobile]: {
-      flexDirection: "row",
-      alignItems: "center",
-      width: "100%",
-      height: "auto",
-      zIndex: 1,
-      padding: `${vars.space["3"]} ${vars.space["4"]}`,
-      borderRight: "none",
-      borderBottom: `1px solid ${vars.color.border}`,
-    },
+    [mobile]: { position: "static", width: "100%" },
   },
 });
 
+/** Figma のロゴ（DotGothic16 の 16px、白） */
 export const brand = style({
-  fontSize: vars.font.size20,
-  fontWeight: vars.font.weightBold,
-  color: vars.color.text,
+  alignSelf: "center",
+  fontFamily: vars.font.familyDisplay,
+  fontSize: vars.font.size16,
+  lineHeight: "45px",
+  marginBottom: "11px",
+  color: vars.color.onPrimary,
   textDecoration: "none",
+  selectors: {
+    "&:focus-visible": { outline: `2px solid ${vars.color.textStrong}`, outlineOffset: "2px" },
+  },
 });
 
-export const nav = style({ flex: 1 });
+/** ボタン 2 つの間は 16px、ボタンとメニューの間は 32px（Figma） */
+export const actions = style({ display: "flex", flexDirection: "column", gap: vars.space["4"], marginBottom: vars.space["6"] });
+
+/** サイドメニューのボタンは文字間隔が広い（Figma の 2.88px = 18%） */
+export const actionButton = style({ letterSpacing: "0.18em" });
 
 export const navList = style({
+  marginTop: vars.space["4"],
   display: "flex",
   flexDirection: "column",
-  gap: vars.space["1"],
+  gap: vars.space["4"],
   margin: 0,
   padding: 0,
   listStyle: "none",
-  "@media": { [mobile]: { flexDirection: "row" } },
 });
 
-export const navLink = style({
-  display: "block",
-  padding: `${vars.space["2"]} ${vars.space["3"]}`,
-  borderRadius: vars.radius.medium,
+/** Figma の Menu（アイコンと a / li / 16px）。Hover は背景 #3F3F3F と文字 #ECECEC、選んでいる画面は太字 */
+export const navItem = style({
+  display: "flex",
+  alignItems: "center",
+  gap: vars.space["2"],
+  width: "100%",
+  padding: `${vars.space["2"]} ${vars.space["2"]}`,
+  border: "none",
+  background: "none",
   color: vars.color.text,
+  fontSize: vars.font.size16,
+  lineHeight: "24px",
+  textAlign: "left",
   textDecoration: "none",
+  cursor: "pointer",
   selectors: {
-    "&:hover": { backgroundColor: vars.color.field },
-    "&[aria-current='page']": {
-      backgroundColor: vars.color.field,
-      color: vars.color.primary,
-      fontWeight: vars.font.weightBold,
-    },
-    "&:focus-visible": { outline: `3px solid ${vars.color.focus}`, outlineOffset: "1px" },
+    "&:hover:not(:disabled)": { backgroundColor: vars.color.normal, color: vars.color.textStrong },
+    "&[aria-current='page']": { color: vars.color.textStrong, fontWeight: vars.font.weightBold },
+    "&:focus-visible": { outline: `2px solid ${vars.color.textStrong}`, outlineOffset: "-2px" },
+    "&:disabled": { opacity: 0.4, cursor: "not-allowed" },
   },
 });

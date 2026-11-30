@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { routes } from "@/shared/config";
-import { Button } from "@/shared/ui/button";
 import { logout } from "../api/logout";
+import * as styles from "./AppSidebar.css";
 
 export function LogoutButton() {
   const router = useRouter();
@@ -22,8 +22,9 @@ export function LogoutButton() {
   }
 
   return (
-    <Button variant="ghost" size="small" onClick={handleClick} disabled={isPending}>
+    // Figma の Side Menu にはないので、メニューの項目と同じ見た目で一番下に置く
+    <button type="button" className={styles.navItem} onClick={handleClick} disabled={isPending}>
       ログアウト
-    </Button>
+    </button>
   );
 }

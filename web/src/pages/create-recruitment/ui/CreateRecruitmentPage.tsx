@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { RecruitmentForm } from "@/features/create-recruitment";
-import { Heading } from "@/shared/ui/heading";
-import { Stack } from "@/shared/ui/stack";
+import * as styles from "./CreateRecruitmentPage.css";
 
-export const metadata: Metadata = { title: "募集を作成" };
+export const metadata: Metadata = { title: "メンバーを募集する" };
 
+/** 募集の作成画面（Figma の Recruiting / Default、1:2） */
 export function CreateRecruitmentPage() {
   return (
-    <Stack gap="5">
-      <Heading level={1}>募集を作成</Heading>
+    <div className={styles.root}>
+      <h1 className={styles.title}>メンバーを募集する</h1>
       <RecruitmentForm />
-    </Stack>
+    </div>
   );
 }

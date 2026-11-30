@@ -55,9 +55,10 @@ export const generationLabels: Record<Generation, string> = {
 };
 
 export const genderRequirementLabels: Record<GenderRequirement, string> = {
-  MALE_ONLY: "男性のみ",
-  FEMALE_ONLY: "女性のみ",
-  OTHER: "その他",
+  // Figma の募集の作成画面の表示に合わせる（OTHER は「不問」と決めた）
+  MALE_ONLY: "男性",
+  FEMALE_ONLY: "女性",
+  OTHER: "不問",
 };
 
 export const RECRUITMENT_LIMITS = {

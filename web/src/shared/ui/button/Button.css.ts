@@ -1,7 +1,7 @@
 import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { vars } from "../theme";
 
-// 値は Figma の Btn / Color / Md（304:4371）と Btn / Default / Md（375:2740）に合わせる
+// 値は Figma の Btn / Color（Md 304:4371、Sm 375:2750）と Btn / Default（Md 375:2740、Sm 375:2769）に合わせる
 export const button = recipe({
   base: {
     display: "inline-flex",
@@ -56,8 +56,13 @@ export const button = recipe({
       // Figma の枠線は内側に描かれ、高さに含まれないので、高さを直接決める
       /** Figma の Md（高さ 55px） */
       md: { height: "55px", padding: `0 ${vars.space["5"]}`, fontSize: vars.font.sizeMd },
-      /** Figma の Sm（高さ 40px） */
-      sm: { height: vars.size.controlSm, padding: `0 ${vars.space["5"]}`, fontSize: vars.font.sizeMd },
+      /** Figma の Sm（高さ 40px）。文字は DotGothic16 ではなく本文と同じ Noto Sans JP の 14px */
+      sm: {
+        height: vars.size.controlSm,
+        padding: `0 ${vars.space["5"]}`,
+        fontFamily: vars.font.family,
+        fontSize: vars.font.sizeSm,
+      },
     },
     fullWidth: {
       true: { width: "100%" },

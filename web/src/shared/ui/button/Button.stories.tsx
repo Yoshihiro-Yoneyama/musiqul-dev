@@ -18,7 +18,6 @@ export const SecondaryWithEndIcon: Story = { args: { variant: "secondary", endIc
 export const SmallWithEndIcon: Story = { args: { size: "small", endIcon: "arrow-right", children: "テキストテキスト" } };
 /** Figma の Btn / Default */
 export const Secondary: Story = { args: { variant: "secondary", children: "下書きに保存する" } };
-export const Ghost: Story = { args: { variant: "ghost", children: "ログアウト" } };
 export const Small: Story = { args: { size: "small" } };
 export const SecondarySmall: Story = { args: { variant: "secondary", size: "small" } };
 export const Disabled: Story = { args: { disabled: true } };

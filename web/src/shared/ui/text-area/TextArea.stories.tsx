@@ -4,11 +4,12 @@ import { TextArea } from "./TextArea";
 const meta = {
   title: "shared/Components/TextArea",
   component: TextArea,
-  args: { placeholder: "メモ" },
+  args: { placeholder: "入力してください" },
 } satisfies Meta<typeof TextArea>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Invalid: Story = { args: { "aria-invalid": true } };
+export const Filled: Story = { args: { defaultValue: "よろしくお願いします" } };
+export const Disabled: Story = { args: { disabled: true } };

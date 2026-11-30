@@ -1,18 +1,73 @@
-import { style } from "@vanilla-extract/css";
+import { createVar, style } from "@vanilla-extract/css";
+import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { vars } from "../theme";
 
-/** テキスト系の入力欄で共通の見た目（TextArea からも使う） */
-export const control = style({
-  width: "100%",
-  padding: `${vars.space["2"]} ${vars.space["3"]}`,
-  border: `1px solid ${vars.color.border}`,
-  borderRadius: vars.radius.md,
-  backgroundColor: vars.color.field,
-  color: vars.color.text,
-  selectors: {
-    "&:focus-visible": { outline: `3px solid ${vars.color.focus}`, outlineOffset: "1px" },
-    "&[aria-invalid='true']": { borderColor: vars.color.danger },
-    "&:hover:not(:disabled)": { borderColor: vars.color.textMuted },
-    "&:disabled": { opacity: 0.4 },
+/** 背景の色（tone で決まる）。状態ごとに不透明度だけを変える */
+const surface = createVar();
+/** Focus の枠線と文字の色 */
+const focusBorder = createVar();
+const focusText = createVar();
+
+// 値は Figma の Input / Dark / Large（375:3356）、Input / Dark / Small（509:4780）、Input / Light / Large（572:6198）に合わせる。
+// 状態は Hover が背景 70%、Focus が背景 70% と枠線、Disabled が背景 40%、入力済みは背景 100% と文字 #CDCDCD
+export const control = recipe({
+  base: {
+    vars: { [focusBorder]: vars.color.text, [focusText]: vars.color.textStrong },
+    width: "100%",
+    border: "1px solid transparent",
+    backgroundColor: surface,
+    color: vars.color.text,
+    fontSize: vars.font.sizeMd,
+    selectors: {
+      "&::placeholder": { color: vars.color.normal, opacity: 1 },
+      "&:hover:not(:focus, :disabled)": { backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)` },
+      "&:focus": {
+        outline: "none",
+        borderColor: focusBorder,
+        color: focusText,
+        backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)`,
+      },
+      "&:disabled": { backgroundColor: `color-mix(in srgb, ${surface} 40%, transparent)`, cursor: "not-allowed" },
+    },
   },
+  variants: {
+    tone: {
+      dark: { vars: { [surface]: vars.color.surface } },
+      light: { vars: { [surface]: vars.color.surfaceRaised } },
+    },
+    size: {
+      lg: { height: vars.size.controlLg, padding: "0 9px", borderRadius: vars.radius.sm, lineHeight: "16px" },
+      sm: { height: vars.size.controlSm, padding: "0 9px", borderRadius: vars.radius.sm, lineHeight: "16px" },
+    },
+  },
+  compoundVariants: [
+    {
+      // 画面の入力欄で使う Dark / Large だけ、余白と角が大きく、Focus の枠線が #ECECEC
+      variants: { tone: "dark", size: "lg" },
+      style: {
+        vars: { [focusBorder]: vars.color.textStrong },
+        padding: `0 ${vars.space["4"]}`,
+        borderRadius: vars.radius.md,
+        lineHeight: "24px",
+      },
+    },
+    { variants: { tone: "dark", size: "sm" }, style: { vars: { [focusText]: vars.color.text } } },
+  ],
+  defaultVariants: { tone: "dark", size: "lg" },
+});
+
+export type ControlVariants = NonNullable<RecipeVariants<typeof control>>;
+
+/** Figma の Text Field（401:3064）。複数行の入力欄 */
+export const textArea = style({
+  display: "block",
+  height: "auto",
+  minHeight: "155px",
+  padding: vars.space["4"],
+  borderRadius: vars.radius.md,
+  lineHeight: "24px",
+  resize: "none",
+  boxShadow: "0 4px 2px rgba(0, 0, 0, 0.25)",
+  scrollbarColor: `${vars.color.normal} ${vars.color.shadow}`,
+  scrollbarWidth: "thin",
 });

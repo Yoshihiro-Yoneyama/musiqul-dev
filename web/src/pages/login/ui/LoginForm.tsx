@@ -54,11 +54,11 @@ export function LoginForm() {
       <Stack gap="4">
         {formError && <Alert tone="error">{formError}</Alert>}
         <Field label="メールアドレス" error={fieldErrors.email}>
-          {(control) => <TextInput {...control} name="email" type="email" autoComplete="email" />}
+          {(control) => <TextInput {...control} tone="light" name="email" type="email" autoComplete="email" />}
         </Field>
         <Field label="パスワード" error={fieldErrors.password}>
           {(control) => (
-            <TextInput {...control} name="password" type="password" autoComplete="current-password" />
+            <TextInput {...control} tone="light" name="password" type="password" autoComplete="current-password" />
           )}
         </Field>
         <Button type="submit" fullWidth loading={isPending}>

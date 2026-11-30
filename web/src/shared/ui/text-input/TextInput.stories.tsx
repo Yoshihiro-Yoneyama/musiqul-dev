@@ -5,13 +5,22 @@ import { TextInput } from "./TextInput";
 const meta = {
   title: "shared/Components/TextInput",
   component: TextInput,
-  args: { placeholder: "入力してください" },
+  args: { placeholder: "入力してください", style: { width: 425 } },
 } satisfies Meta<typeof TextInput>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Figma の Input / Dark / Large */
 export const Default: Story = {};
+export const Filled: Story = { args: { defaultValue: "桜" } };
+export const Disabled: Story = { args: { disabled: true } };
+/** Figma の Input / Dark / Small */
+export const Small: Story = { args: { size: "small" } };
+/** Figma の Input / Light / Large */
+export const Light: Story = { args: { tone: "light" } };
+/** Figma の Input / Light / Small */
+export const LightSmall: Story = { args: { tone: "light", size: "small" } };
 
 export const WithField: Story = {
   render: (args) => (

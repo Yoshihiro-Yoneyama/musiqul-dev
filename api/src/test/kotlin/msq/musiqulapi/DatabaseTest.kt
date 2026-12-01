@@ -6,10 +6,6 @@ import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 import org.testcontainers.postgresql.PostgreSQLContainer
 
-/**
- * Testcontainers の PostgreSQL を使うテストの共通部分。
- * コンテナはテストの実行中に 1 つだけ起動し、起動時に Flyway で db/migration を流す。
- */
 @SpringBootTest
 @ActiveProfiles("test")
 abstract class DatabaseTest {

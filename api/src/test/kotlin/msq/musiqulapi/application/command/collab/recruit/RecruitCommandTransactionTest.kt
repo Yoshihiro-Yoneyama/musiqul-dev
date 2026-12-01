@@ -18,7 +18,6 @@ import org.springframework.context.event.EventListener
 import java.time.Instant
 import java.util.UUID
 
-/** 募集の保存と、そのイベントを受けた処理（読み取りモデルへの書き込みなど）が 1 つのトランザクションで確定することを確かめる */
 @Import(RecruitCommandTransactionTest.Config::class)
 class RecruitCommandTransactionTest : DatabaseTest() {
   @Autowired lateinit var sut: RecruitCommandService
@@ -27,7 +26,6 @@ class RecruitCommandTransactionTest : DatabaseTest() {
 
   @Autowired lateinit var failingListener: FailingListener
 
-  /** RecruitedEvent を受けると、fail が true のときだけ失敗する */
   class FailingListener {
     var fail = false
 
@@ -64,7 +62,6 @@ class RecruitCommandTransactionTest : DatabaseTest() {
 
   private fun newPlayer(): UUID {
     val id = UUID.randomUUID()
-    // player は player_account を参照する
     dsl.execute(
       "insert into musiqul_command.player_account (player_id, email, password_hash) values (?, ?, 'x')",
       id,

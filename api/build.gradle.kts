@@ -57,7 +57,6 @@ dependencies {
   testImplementation("org.testcontainers:testcontainers")
   testImplementation("org.testcontainers:testcontainers-postgresql")
   testImplementation("org.testcontainers:testcontainers-junit-jupiter")
-  // テストのときだけ、Testcontainers の DB に db/migration のマイグレーションを流す（本番は docker compose の flyway が流す）
   testImplementation("org.springframework.boot:spring-boot-starter-flyway")
   testRuntimeOnly("org.flywaydb:flyway-database-postgresql")
 }

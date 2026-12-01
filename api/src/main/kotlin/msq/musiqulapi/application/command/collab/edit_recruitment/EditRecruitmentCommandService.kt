@@ -5,10 +5,13 @@ import msq.musiqulapi.domain.DomainEventId
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentRepository
 import msq.musiqulapi.lib.IdFactory
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 import java.util.*
 
+// 集約の保存と、そのイベントを受けた処理（読み取りモデルへの書き込み）を 1 つのトランザクションで確定する
 @Service
+@Transactional
 class EditRecruitmentCommandService(
   val domainEventFactory: IdFactory<DomainEventId>,
   val repository: RecruitmentRepository,

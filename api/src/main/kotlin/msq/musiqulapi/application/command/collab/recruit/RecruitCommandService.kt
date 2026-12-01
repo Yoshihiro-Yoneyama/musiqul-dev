@@ -11,10 +11,13 @@ import msq.musiqulapi.lib.IdFactory
 import msq.musiqulapi.lib.NonEmptyMap
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 import java.util.*
 
+// 集約の保存と、そのイベントを受けた処理（読み取りモデルへの書き込み）を 1 つのトランザクションで確定する
 @Service
+@Transactional
 class RecruitCommandService(
   val domainEventIdFactory: IdFactory<DomainEventId>,
   val recruitmentIdFactory: IdFactory<RecruitmentId>,

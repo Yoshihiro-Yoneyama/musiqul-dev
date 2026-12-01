@@ -5,10 +5,12 @@ import msq.musiqulapi.domain.DomainEventId
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentRepository
 import msq.musiqulapi.lib.IdFactory
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 import java.util.*
 
 @Service
+@Transactional
 class EditRecruitmentCommandService(
   val domainEventFactory: IdFactory<DomainEventId>,
   val repository: RecruitmentRepository,

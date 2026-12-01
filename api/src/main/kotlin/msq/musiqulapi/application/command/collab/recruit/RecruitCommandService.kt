@@ -11,10 +11,12 @@ import msq.musiqulapi.lib.IdFactory
 import msq.musiqulapi.lib.NonEmptyMap
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
 import java.util.*
 
 @Service
+@Transactional
 class RecruitCommandService(
   val domainEventIdFactory: IdFactory<DomainEventId>,
   val recruitmentIdFactory: IdFactory<RecruitmentId>,

@@ -57,6 +57,8 @@ dependencies {
   testImplementation("org.testcontainers:testcontainers")
   testImplementation("org.testcontainers:testcontainers-postgresql")
   testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+  testImplementation("org.springframework.boot:spring-boot-starter-flyway")
+  testRuntimeOnly("org.flywaydb:flyway-database-postgresql")
 }
 
 tasks.withType<KotlinCompile> {

@@ -32,6 +32,7 @@ cd api && SERVER_PORT=34962 ./gradlew bootRun --args='--spring.profiles.active=l
 | POST | `/api/login` | 不要 | ログイン。ボディは `{ loginId, password }`（loginId はメールアドレス）。成功するとセッションを作り、CSRF トークン `{ headerName, token }` を返す。失敗は 401 |
 | POST | `/api/logout` | 必要 | ログアウト（セッションを破棄） |
 | POST | `/api/recruitments` | 必要 | 募集を作成し、`{ id }` を返す。オーナーはログイン中のプレイヤー |
+| GET | `/api/recruitments` | 必要 | 募集中で締め切り前の募集を、締切日の近い順に 20 件ずつ返す（`{ items, nextCursor }`）。絞り込みは `keyword`（コラボ名・曲名・アーティスト名の部分一致）、`genres`・`instruments`・`generations`・`genders`（同じ名前を複数渡すと、どれかが一致）。年齢と性別は、指定していない募集も含める。続きは `nextCursor` を `cursor` に渡す |
 
 - API のパスは `/api` で始めます
 - 未認証のリクエストは 401 を返します

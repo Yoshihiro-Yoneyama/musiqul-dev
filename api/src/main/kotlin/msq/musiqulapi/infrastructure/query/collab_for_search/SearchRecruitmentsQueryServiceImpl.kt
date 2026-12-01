@@ -1,0 +1,117 @@
+package msq.musiqulapi.infrastructure.query.collab_for_search
+
+import msq.musiqulapi.application.query.colab.collab_for_search.RecruitmentSummary
+import msq.musiqulapi.application.query.colab.collab_for_search.SearchCursor
+import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsInput
+import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsOutput
+import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsQueryService
+import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentStatus
+import msq.musiqulapi.domain.model.util.Gender
+import msq.musiqulapi.domain.model.util.Generation
+import msq.musiqulapi.domain.model.util.Instrument
+import msq.musiqulapi.domain.model.util.MusicGenre
+import org.jooq.Condition
+import org.jooq.DSLContext
+import org.jooq.Field
+import org.jooq.Record
+import org.jooq.impl.DSL
+import org.jooq.impl.DSL.condition
+import org.jooq.impl.DSL.noCondition
+import org.jooq.impl.DSL.row
+import org.jooq.impl.DSL.`val`
+import org.springframework.stereotype.Repository
+import java.time.Instant
+import msq.musiqulapi.infrastructure.query.collab_for_search.RecruitmentForSearchTable as T
+
+@Repository
+class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmentsQueryService {
+  override fun search(input: SearchRecruitmentsInput): SearchRecruitmentsOutput {
+    val records =
+      dsl
+        .select(T.COLUMNS)
+        .from(T.TABLE)
+        .where(T.STATUS.eq(RecruitmentStatus.OPEN.name))
+        .and(T.DEADLINE.gt(Instant.now()))
+        .and(keyword(input.keyword))
+        .and(overlaps(T.GENRES, input.genres.map { it.name }))
+        .and(hasAnyKey(T.RECRUITED_INSTRUMENTS, input.instruments.map { it.name }))
+        .and(unspecifiedOrOverlaps(T.REQUIRED_GENERATIONS, input.generations.map { it.name }))
+        .and(unspecifiedOrOverlaps(T.REQUIRED_GENDERS, input.genders.map { it.name }))
+        .and(
+          input.after?.let { row(T.DEADLINE, T.RECRUITMENT_ID).gt(it.deadline, it.id) }
+            ?: noCondition(),
+        ).orderBy(T.DEADLINE, T.RECRUITMENT_ID)
+        .limit(input.limit + 1)
+        .fetch()
+    val items = records.take(input.limit).map(::toSummary)
+    val next =
+      if (records.size >
+        input.limit
+      ) {
+        items.last().let { SearchCursor(it.deadline, it.id) }
+      } else {
+        null
+      }
+    return SearchRecruitmentsOutput(items, next)
+  }
+
+  private fun keyword(keyword: String?): Condition {
+    if (keyword.isNullOrBlank()) return noCondition()
+    val k = keyword.trim()
+    return T.NAME
+      .containsIgnoreCase(
+        k,
+      ).or(T.SONG_TITLE.containsIgnoreCase(k))
+      .or(T.ARTIST.containsIgnoreCase(k))
+  }
+
+  private fun overlaps(field: Field<Array<String>?>, values: List<String>): Condition =
+    if (values.isEmpty()) {
+      noCondition()
+    } else {
+      condition(
+        "{0} && {1}",
+        field,
+        `val`(values.toTypedArray(), field),
+      )
+    }
+
+  private fun unspecifiedOrOverlaps(field: Field<Array<String>?>, values: List<String>): Condition =
+    if (values.isEmpty()) {
+      noCondition()
+    } else {
+      condition(
+        "cardinality({0}) = 0",
+        field,
+      ).or(overlaps(field, values))
+    }
+
+  // JDBC では ? がパラメータの記号になるので、jsonb の ?| 演算子は ??| と書く
+  private fun hasAnyKey(field: Field<*>, keys: List<String>): Condition = if (keys.isEmpty()) {
+    noCondition()
+  } else {
+    condition(
+      "{0} ??| {1}",
+      field,
+      `val`(keys.toTypedArray()),
+    )
+  }
+
+  private fun toSummary(r: Record) = RecruitmentSummary(
+    id = r[T.RECRUITMENT_ID]!!,
+    name = r[T.NAME]!!,
+    songTitle = r[T.SONG_TITLE]!!,
+    artist = r[T.ARTIST]!!,
+    genres = r[T.GENRES]!!.map(MusicGenre::valueOf),
+    ownerInstruments = r[T.OWNER_INSTRUMENTS]!!.map(Instrument::valueOf),
+    recruitedInstruments =
+    T
+      .fromJsonb(
+        r[T.RECRUITED_INSTRUMENTS]!!,
+      ).mapKeys { (k, _) -> Instrument.valueOf(k) },
+    requiredGenerations = r[T.REQUIRED_GENERATIONS]!!.map(Generation::valueOf),
+    requiredGenders = r[T.REQUIRED_GENDERS]!!.map(Gender::valueOf),
+    deadline = r.get(T.DEADLINE, Instant::class.java),
+    memo = r[T.MEMO]!!,
+  )
+}

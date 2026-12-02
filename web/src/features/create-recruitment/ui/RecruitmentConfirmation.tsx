@@ -1,46 +1,62 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createRecruitment, RecruitmentSummary, type NewRecruitment } from "@/entities/recruitment";
 import { HttpError, NetworkError, UnauthorizedError } from "@/shared/api";
 import { routes } from "@/shared/config";
-import { Alert } from "@/shared/ui/alert";
 import { Button, ButtonLink } from "@/shared/ui/button";
-import { Card } from "@/shared/ui/card";
-import { Stack } from "@/shared/ui/stack";
+import { PageTitle } from "@/shared/ui/page-title";
 import { clearDraft, useDraft } from "../model/draft";
+import * as styles from "./RecruitmentConfirmation.css";
+import recruitmentCreated from "./recruitment-created.svg";
 
 /** 下書きの内容を表示し、確定すると募集を作成する */
 export function RecruitmentConfirmation() {
   const draft = useDraft();
   const [created, setCreated] = useState(false);
 
-  if (created) {
-    return (
-      <Stack gap="4">
-        <Alert tone="success">募集を作成しました。</Alert>
-        <Stack direction="row" gap="3">
-          <ButtonLink href={routes.home} variant="secondary">
-            ホームへ
-          </ButtonLink>
-          <ButtonLink href={routes.createRecruitment}>続けて募集を作成する</ButtonLink>
-        </Stack>
-      </Stack>
-    );
-  }
+  if (created) return <Created />;
   if (draft === undefined) return null;
   if (draft === null) {
     return (
-      <Stack gap="4">
-        <Alert tone="error">確認する入力内容がありません。入力画面からやり直してください。</Alert>
-        <div>
-          <ButtonLink href={routes.createRecruitment}>入力画面へ</ButtonLink>
+      <div className={styles.root}>
+        <PageTitle>募集内容の確認</PageTitle>
+        <div className={styles.body}>
+          <p className={styles.error} role="alert">
+            確認する入力内容がありません。入力画面からやり直してください。
+          </p>
+          <div>
+            <ButtonLink href={routes.createRecruitment} variant="secondary">
+              入力画面へ
+            </ButtonLink>
+          </div>
         </div>
-      </Stack>
+      </div>
     );
   }
   return <Confirmation draft={draft} onCreated={() => setCreated(true)} />;
+}
+
+function Created() {
+  return (
+    <div className={styles.root}>
+      <PageTitle>メンバーを募集する</PageTitle>
+      <div className={styles.done} role="status">
+        <Image src={recruitmentCreated} alt="" width={212} height={185} />
+        <div className={styles.doneMessage}>
+          <div>
+            <p className={styles.doneTitle}>募集を作成しました！</p>
+            <p className={styles.doneText}>作成した募集は、ホームの募集の一覧に表示されます。</p>
+          </div>
+          <ButtonLink href={routes.home} variant="secondary" className={styles.bodyFontButton}>
+            ホームへ
+          </ButtonLink>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Confirmation({ draft, onCreated }: { draft: NewRecruitment; onCreated: () => void }) {
@@ -70,19 +86,24 @@ function Confirmation({ draft, onCreated }: { draft: NewRecruitment; onCreated: 
   }
 
   return (
-    <Stack gap="5">
-      {error && <Alert tone="error">{error}</Alert>}
-      <Card>
+    <div className={styles.root}>
+      <PageTitle>募集内容の確認</PageTitle>
+      <div className={styles.body}>
         <RecruitmentSummary recruitment={draft} />
-      </Card>
-      <Stack direction="row" justify="end" gap="3">
-        <ButtonLink href={routes.createRecruitment} variant="secondary" aria-disabled={isPending}>
-          修正する
-        </ButtonLink>
-        <Button onClick={handleCreate} loading={isPending}>
-          {isPending ? "作成中…" : "この内容で作成する"}
-        </Button>
-      </Stack>
-    </Stack>
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+        <div className={styles.actions}>
+          <ButtonLink href={routes.createRecruitment} variant="secondary" aria-disabled={isPending}>
+            修正する
+          </ButtonLink>
+          <Button onClick={handleCreate} loading={isPending}>
+            {isPending ? "作成中…" : "この内容で作成する"}
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }

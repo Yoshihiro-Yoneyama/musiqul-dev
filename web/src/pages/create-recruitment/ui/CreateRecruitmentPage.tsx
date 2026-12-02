@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RecruitmentForm } from "@/features/create-recruitment";
+import { PageTitle } from "@/shared/ui/page-title";
 import * as styles from "./CreateRecruitmentPage.css";
 
 export const metadata: Metadata = { title: "メンバーを募集する" };
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "メンバーを募集する" };
 export function CreateRecruitmentPage() {
   return (
     <div className={styles.root}>
-      <h1 className={styles.title}>メンバーを募集する</h1>
+      <PageTitle>メンバーを募集する</PageTitle>
       <RecruitmentForm />
     </div>
   );

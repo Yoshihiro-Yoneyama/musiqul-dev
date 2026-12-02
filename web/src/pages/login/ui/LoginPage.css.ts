@@ -1,31 +1,29 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "@/shared/ui/theme";
 
+// 値は Figma のログイン画面（Login / Default、3004:6424）に合わせる
 export const root = style({
-  display: "grid",
-  placeItems: "center",
+  display: "flex",
+  justifyContent: "center",
   minHeight: "100vh",
-  padding: vars.space["4"],
+  padding: `200px ${vars.space["4"]} ${vars.space["7"]}`,
+  "@media": { "screen and (max-width: 768px)": { paddingTop: vars.space["7"] } },
 });
 
-export const card = style({ width: "100%", maxWidth: "24rem" });
+export const column = style({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: "40px",
+  width: "424px",
+  maxWidth: "100%",
+});
 
-export const brand = style({
+export const logo = style({
   margin: 0,
-  textAlign: "center",
-  fontSize: vars.font.size24,
-  fontWeight: vars.font.weightBold,
-  color: vars.color.text,
-  selectors: {
-    // 旧実装のログイン画面と同じく、ロゴの下にグラデーションの線を引く
-    "&::after": {
-      content: '""',
-      display: "block",
-      width: "48px",
-      height: "4px",
-      margin: `${vars.space["3"]} auto 0`,
-      borderRadius: "2px",
-      background: vars.gradient.brand,
-    },
-  },
+  fontFamily: vars.font.familyDisplay,
+  fontSize: "32px",
+  lineHeight: 1.5,
+  letterSpacing: vars.font.letterSpacing,
+  color: vars.color.textStrong,
 });

@@ -1,27 +1,34 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "@/shared/ui/theme";
 
-export const list = style({
+// 値は Figma の募集内容の確認（Recruiting / Confirm、3004:6506）に合わせる
+export const root = style({ display: "flex", flexDirection: "column", gap: vars.space["6"], marginTop: vars.space["2"] });
+
+export const section = style({ display: "flex", flexDirection: "column", gap: vars.space["5"] });
+
+export const list = style({ display: "flex", flexDirection: "column", gap: vars.space["4"], margin: 0 });
+
+export const row = style({
   display: "grid",
-  gridTemplateColumns: "minmax(8rem, max-content) 1fr",
-  gap: `${vars.space["3"]} ${vars.space["5"]}`,
-  margin: 0,
+  gridTemplateColumns: "200px 1fr",
+  alignItems: "center",
+  gap: vars.space["5"],
   "@media": {
     "screen and (max-width: 600px)": { gridTemplateColumns: "1fr", gap: vars.space["1"] },
   },
 });
 
-export const term = style({
-  fontWeight: vars.font.weightBold,
-  fontSize: vars.font.size14,
-  color: vars.color.textMuted,
-});
+export const term = style({ fontSize: vars.font.size14, lineHeight: "21px", color: vars.color.text });
 
-export const description = style({
+const value = style({
   margin: 0,
+  fontSize: vars.font.size16,
+  lineHeight: "24px",
+  color: vars.color.text,
   whiteSpace: "pre-wrap",
   overflowWrap: "anywhere",
-  "@media": {
-    "screen and (max-width: 600px)": { marginBottom: vars.space["3"] },
-  },
 });
+
+export const description = value;
+
+export const memo = value;

@@ -130,7 +130,6 @@ function RecruitmentFormContent({ draft }: { draft: NewRecruitment | null }) {
           <Fieldset legend="楽器" required error={errors.recruitedInstruments}>
             <InstrumentRows defaultValue={draft?.recruitedInstruments} />
           </Fieldset>
-          {/* Figma にはまだない項目。Figma に入力欄が足されたら差し替える */}
           <CheckboxGroup
             name="ownerInstruments"
             legend="あなたの担当楽器"

@@ -50,6 +50,13 @@ jobs:
       - name: spotless と単体テスト
         working-directory: api
         run: ./gradlew spotlessCheck test
+      - name: テストの件数
+        if: always()
+        working-directory: api
+        run: |
+          cat build/test-results/test/*.xml | grep -o '<testsuite [^>]*>' \
+            | sed -E 's/.*tests="([0-9]+)".*failures="([0-9]+)".*errors="([0-9]+)".*/\1 \2 \3/' \
+            | awk '{t+=$1; f+=$2; e+=$3} END {printf "テスト %d 件（失敗 %d、エラー %d）\n", t, f, e}'
 
   web:
     name: web（lint・型・ビルド）

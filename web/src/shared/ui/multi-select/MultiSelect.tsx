@@ -14,6 +14,9 @@ type MultiSelectProps<V extends string> = {
   defaultValues?: readonly V[];
   placeholder?: string;
   disabled?: boolean;
+  tone?: "dark" | "light";
+  size?: "large" | "small";
+  tagPlacement?: "inside" | "below";
   /** Field から渡す属性（ラベル・説明文・エラーとの関連付け） */
   id?: string;
   required?: boolean;
@@ -32,6 +35,9 @@ export function MultiSelect<V extends string>({
   defaultValues = [],
   placeholder,
   disabled = false,
+  tone = "dark",
+  size = "large",
+  tagPlacement = "inside",
   id,
   required,
   "aria-describedby": describedBy,
@@ -99,68 +105,75 @@ export function MultiSelect<V extends string>({
     if (!event.currentTarget.contains(event.relatedTarget)) close();
   };
 
+  const tagList = (className: string) =>
+    selectedOptions.length > 0 && (
+      <span className={className}>
+        {selectedOptions.map((option) => (
+          <Tag key={option.value} size="small" onRemove={disabled ? undefined : () => toggle(option.value)}>
+            {option.label}
+          </Tag>
+        ))}
+      </span>
+    );
+
   return (
     <div className={styles.root} onBlur={handleBlur}>
-      <div
-        className={styles.control}
-        data-has-value={selectedOptions.length > 0}
-        data-disabled={disabled}
-        onClick={handleControlClick}
-      >
-        {selectedOptions.length > 0 && (
-          <span className={styles.tags}>
-            {selectedOptions.map((option) => (
-              <Tag key={option.value} size="small" onRemove={disabled ? undefined : () => toggle(option.value)}>
-                {option.label}
-              </Tag>
-            ))}
-          </span>
-        )}
-        <button
-          type="button"
-          id={triggerId}
-          className={styles.trigger}
-          role="combobox"
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          aria-controls={listboxId}
-          aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
-          aria-describedby={describedBy}
-          aria-invalid={invalid}
-          aria-required={required}
-          disabled={disabled}
-          onKeyDown={handleKeyDown}
-          onClick={() => (open ? close() : openList(0))}
+      <div className={styles.popupAnchor}>
+        <div
+          className={[styles.control, tone === "light" && styles.light, size === "small" && styles.small].filter(Boolean).join(" ")}
+          data-has-value={selectedOptions.length > 0}
+          data-disabled={disabled}
+          onClick={handleControlClick}
         >
-          {selectedOptions.length === 0 ? placeholder : <span className={styles.visuallyHidden}>{`${selectedOptions.length}件を選択中`}</span>}
-          <Icon name="chevron-down" className={styles.chevron} />
-        </button>
-      </div>
-      {open && (
-        <div className={styles.popup}>
-          {/* スクロールできる要素はブラウザが Tab で止まる対象にするので外す（フォーカスは combobox に残す） */}
-          <ul id={listboxId} role="listbox" aria-multiselectable tabIndex={-1} className={styles.listbox}>
-            {options.map((option, index) => (
-              <li
-                key={option.value}
-                id={optionId(index)}
-                role="option"
-                aria-selected={selected.has(option.value)}
-                data-active={index === active}
-                className={styles.option}
-                // フォーカスを combobox に残したまま選ぶ
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  setActive(index);
-                  toggle(option.value);
-                }}
-              >
-                {option.label}
-              </li>
-            ))}
-          </ul>
+          {tagPlacement === "inside" && tagList(styles.tags)}
+          <button
+            type="button"
+            id={triggerId}
+            className={styles.trigger}
+            role="combobox"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={listboxId}
+            aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+            aria-describedby={describedBy}
+            aria-invalid={invalid}
+            aria-required={required}
+            disabled={disabled}
+            onKeyDown={handleKeyDown}
+            onClick={() => (open ? close() : openList(0))}
+          >
+            {(selectedOptions.length === 0 || tagPlacement === "below") && placeholder}
+            {selectedOptions.length > 0 && <span className={styles.visuallyHidden}>{`${selectedOptions.length}件を選択中`}</span>}
+            <Icon name="chevron-down" className={styles.chevron} />
+          </button>
         </div>
-      )}
+        {open && (
+          <div className={styles.popup}>
+            {/* スクロールできる要素はブラウザが Tab で止まる対象にするので外す（フォーカスは combobox に残す） */}
+            <ul id={listboxId} role="listbox" aria-multiselectable tabIndex={-1} className={styles.listbox}>
+              {options.map((option, index) => (
+                <li
+                  key={option.value}
+                  id={optionId(index)}
+                  role="option"
+                  aria-selected={selected.has(option.value)}
+                  data-active={index === active}
+                  className={styles.option}
+                  // フォーカスを combobox に残したまま選ぶ
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => {
+                    setActive(index);
+                    toggle(option.value);
+                  }}
+                >
+                  {option.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {tagPlacement === "below" && tagList(styles.tagsBelow)}
       {selectedOptions.map((option) => (
         <input key={option.value} type="hidden" name={name} value={option.value} />
       ))}

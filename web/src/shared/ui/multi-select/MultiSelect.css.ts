@@ -1,11 +1,17 @@
-import { style } from "@vanilla-extract/css";
+import { createVar, style } from "@vanilla-extract/css";
 import { vars } from "../theme";
 
-// 値は Figma の Selector / Dark / Large / Multiple（759:7595）、Dropdown / All（341:3396）、a / li / 14px（375:3374）に合わせる
+// 値は Figma の Selector / Dark / Large / Multiple（759:7595）、Selector / Light / Small（ホームの SearchBar 286:12480）、
+// Dropdown / All（341:3396）、a / li / 14px（375:3374）に合わせる
 export const root = style({ position: "relative", width: "100%" });
+
+const surface = createVar();
+
+export const popupAnchor = style({ position: "relative" });
 
 /** 入力欄の部分。選んだ項目のタグと、一覧を開くボタンを並べる */
 export const control = style({
+  vars: { [surface]: vars.color.surface },
   display: "flex",
   alignItems: "center",
   gap: vars.space["2"],
@@ -14,22 +20,35 @@ export const control = style({
   border: "1px solid transparent",
   borderRadius: vars.radius.medium,
   // 未選択の背景は 70%、選択後は 100%（Figma の Default と Active）
-  backgroundColor: `color-mix(in srgb, ${vars.color.surface} 70%, transparent)`,
+  backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)`,
   cursor: "pointer",
   selectors: {
-    "&[data-has-value='true']": { backgroundColor: vars.color.surface },
+    "&[data-has-value='true']": { backgroundColor: surface },
     "&:focus-within": {
       borderColor: vars.color.textStrong,
-      backgroundColor: `color-mix(in srgb, ${vars.color.surface} 70%, transparent)`,
+      backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)`,
     },
     "&[data-disabled='true']": {
-      backgroundColor: `color-mix(in srgb, ${vars.color.surface} 40%, transparent)`,
+      backgroundColor: `color-mix(in srgb, ${surface} 40%, transparent)`,
       cursor: "not-allowed",
     },
   },
 });
 
+export const light = style({
+  vars: { [surface]: vars.color.surfaceRaised },
+  selectors: { "&:not(:focus-within, [data-disabled='true'])": { backgroundColor: surface } },
+});
+
+export const small = style({
+  minHeight: vars.size.controlSmall,
+  padding: "0 9px",
+  borderRadius: vars.radius.small,
+});
+
 export const tags = style({ display: "flex", flexWrap: "wrap", gap: vars.space["2"] });
+
+export const tagsBelow = style({ display: "flex", flexWrap: "wrap", gap: vars.space["1"], marginTop: vars.space["2"] });
 
 /** 一覧を開くボタン。タグの右の残りの幅に広がり、未選択のときはプレースホルダーを出す */
 export const trigger = style({

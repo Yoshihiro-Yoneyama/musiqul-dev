@@ -25,3 +25,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Selected: Story = { args: { defaultValues: ["ROCK", "JAZZ"] } };
 export const Disabled: Story = { args: { disabled: true } };
+/** Figma の Selector / Light / Small（ホームの SearchBar 286:12480） */
+export const LightSmallTagsBelow: Story = {
+  args: { tone: "light", size: "small", tagPlacement: "below", defaultValues: ["ROCK", "JAZZ"] },
+  decorators: [(Story) => <div style={{ width: 271, minHeight: 320 }}><Story /></div>],
+};

@@ -84,3 +84,17 @@ export type NewRecruitment = {
   deadline: Date;
   memo: string;
 };
+
+export type RecruitmentListItem = {
+  id: string;
+  name: string;
+  songTitle: string;
+  artist: string;
+  genres: MusicGenre[];
+  ownerInstruments: Instrument[];
+  recruitedInstruments: { instrument: Instrument; count: number }[];
+  requiredGenerations: Generation[];
+  requiredGenders: GenderRequirement[];
+  deadline: Date;
+  memo: string;
+};

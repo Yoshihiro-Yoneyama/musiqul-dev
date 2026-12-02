@@ -3,15 +3,16 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "../theme";
 
 // Figma の枠線は内側に描かれて大きさに含まれないので、余白は Figma の値から枠線の 1px を引く。
-// 値は Figma の Tag / Icon / 16px（375:3629）、Tag / wo Icon / 16px（375:3864）、Tag / Icon / 14px（401:3221）に合わせる
+// 値は Figma の Tag / Icon / 16px（375:3629）、Tag / wo Icon / 16px（375:3864）、Tag / Icon / 14px（401:3221）に合わせる。
+// 色だけは、部品の #ECECEC ではなく、カード（425:3915）と検索欄（286:12480）に置かれたタグの #CDCDCD に揃える
 export const tag = recipe({
   base: {
     display: "inline-flex",
     alignItems: "center",
-    border: `1px solid ${vars.color.textStrong}`,
+    border: `1px solid ${vars.color.text}`,
     borderRadius: vars.radius.small,
     boxShadow: "0 4px 4px rgba(0, 0, 0, 0.25)",
-    color: vars.color.textStrong,
+    color: vars.color.text,
     whiteSpace: "nowrap",
   },
   variants: {

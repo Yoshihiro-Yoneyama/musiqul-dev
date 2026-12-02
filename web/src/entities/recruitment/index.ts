@@ -13,6 +13,9 @@ export {
   type Instrument,
   type MusicGenre,
   type NewRecruitment,
+  type RecruitmentListItem,
 } from "./model/recruitment";
 export { createRecruitment } from "./api/createRecruitment";
+export { fetchRecruitments, type RecruitmentPage, type RecruitmentSearchQuery } from "./api/fetchRecruitments";
 export { RecruitmentSummary } from "./ui/RecruitmentSummary";
+export { RecruitmentCard } from "./ui/RecruitmentCard";

@@ -1,0 +1,98 @@
+"use client";
+
+import { useId, useState } from "react";
+import { Button } from "@/shared/ui/button";
+import { Icon } from "@/shared/ui/icon";
+import { Tag } from "@/shared/ui/tag";
+import {
+  genderRequirementLabels,
+  generationLabels,
+  instrumentLabels,
+  musicGenreLabels,
+  type RecruitmentListItem,
+} from "../model/recruitment";
+import * as styles from "./RecruitmentCard.css";
+
+const deadlineFormat = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function headline({ songTitle, artist, genres }: RecruitmentListItem): string {
+  return songTitle || artist || genres.map((genre) => musicGenreLabels[genre]).join("・");
+}
+
+type RecruitmentCardProps = {
+  recruitment: RecruitmentListItem;
+  defaultOpen?: boolean;
+};
+
+export function RecruitmentCard({ recruitment, defaultOpen = false }: RecruitmentCardProps) {
+  const [open, setOpen] = useState(defaultOpen);
+  const titleId = useId();
+  const detailsId = useId();
+
+  const tagRows = [
+    recruitment.recruitedInstruments.map(({ instrument }) => instrumentLabels[instrument]),
+    recruitment.requiredGenerations.map((generation) => generationLabels[generation]),
+    recruitment.requiredGenders.map((gender) => genderRequirementLabels[gender]),
+  ].filter((labels) => labels.length > 0);
+
+  return (
+    <article className={styles.card} aria-labelledby={titleId}>
+      <h3 id={titleId} className={styles.title}>
+        {headline(recruitment)}
+      </h3>
+      <p className={styles.name}>
+        <Icon name="song-instrument" className={styles.nameIcon} label="コラボ名" />
+        {recruitment.name}
+      </p>
+      {tagRows.length > 0 && (
+        <div className={styles.tagRows}>
+          {tagRows.map((labels) => (
+            <div key={labels.join()} className={styles.tagRow}>
+              {labels.map((label) => (
+                <Tag key={label}>{label}</Tag>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      {open && (
+        <div id={detailsId} className={styles.details}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col" className={styles.headerCell}>募集パート</th>
+                <th scope="col" className={styles.headerCountCell}>
+                  <span className={styles.countColumn}>募集人数</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {recruitment.recruitedInstruments.map(({ instrument, count }) => (
+                <tr key={instrument}>
+                  <td className={styles.instrumentCell}>{instrumentLabels[instrument]}</td>
+                  <td className={styles.countCell}>
+                    <span className={styles.countColumn}>{count}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {recruitment.memo && <p className={styles.memo}>{recruitment.memo}</p>}
+        </div>
+      )}
+      <p className={styles.deadline}>
+        <time dateTime={recruitment.deadline.toISOString()}>{deadlineFormat.format(recruitment.deadline)}</time>
+      </p>
+      <div className={styles.actions}>
+        <Button variant="secondary" size="small" aria-expanded={open} aria-controls={open ? detailsId : undefined} onClick={() => setOpen(!open)}>
+          詳細を見る
+        </Button>
+      </div>
+    </article>
+  );
+}

@@ -70,7 +70,7 @@ export function RecruitmentSearchPanel({ initialCondition, onSearch }: Recruitme
                 name="keyword"
                 tone="light"
                 size="small"
-                placeholder="曲名・アーティスト名・コラボ名"
+                placeholder="曲名・アーティスト名など"
                 defaultValue={initial.keyword}
               />
             )}

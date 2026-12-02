@@ -23,6 +23,23 @@ object RecruitmentForSearchTable {
   val MEMO = field(name("memo"), SQLDataType.CLOB)
   val STATUS = field(name("status"), SQLDataType.CLOB)
 
+  val COLUMNS =
+    listOf(
+      RECRUITMENT_ID,
+      OWNER_ID,
+      NAME,
+      SONG_TITLE,
+      ARTIST,
+      GENRES,
+      OWNER_INSTRUMENTS,
+      RECRUITED_INSTRUMENTS,
+      REQUIRED_GENERATIONS,
+      REQUIRED_GENDERS,
+      DEADLINE,
+      MEMO,
+      STATUS,
+    )
+
   fun toJsonb(counts: Map<String, Int>): JSONB = JSONB.valueOf(
     counts.entries.joinToString(
       ",",
@@ -30,4 +47,9 @@ object RecruitmentForSearchTable {
       "}",
     ) { (instrument, count) -> "\"$instrument\":$count" },
   )
+
+  private val countEntry = Regex("\"([A-Z_]+)\"\\s*:\\s*(\\d+)")
+
+  fun fromJsonb(json: JSONB): Map<String, Int> =
+    countEntry.findAll(json.data()).associate { it.groupValues[1] to it.groupValues[2].toInt() }
 }

@@ -13,9 +13,7 @@ export const root = style({
   },
 });
 
-/** 本文の幅は Figma の Width/Two Columns/Full（897px）まで */
 export const main = style({
   flex: 1,
   minWidth: 0,
-  maxWidth: "897px",
 });

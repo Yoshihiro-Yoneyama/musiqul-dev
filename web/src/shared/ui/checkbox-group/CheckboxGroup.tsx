@@ -14,6 +14,7 @@ type CheckboxGroupProps<V extends string> = {
   hint?: string;
   error?: string;
   layout?: "stacked" | "inline";
+  columns?: 2 | 3;
 };
 
 /** 複数選択のチェックボックス */
@@ -21,11 +22,12 @@ export function CheckboxGroup<V extends string>({
   name,
   options,
   defaultValues = [],
+  columns,
   ...fieldset
 }: CheckboxGroupProps<V>) {
   return (
     <Fieldset {...fieldset}>
-      <div className={styles.options}>
+      <div className={columns ? styles.columns[columns] : styles.options}>
         {options.map((option) => (
           <Checkbox
             key={option.value}

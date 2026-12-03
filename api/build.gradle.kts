@@ -36,6 +36,7 @@ dependencies {
   implementation("org.jetbrains.kotlin:kotlin-reflect")
   implementation("org.springframework.boot:spring-boot-starter-webflux")
   implementation("org.springframework.boot:spring-boot-starter-security")
+  implementation("org.springframework.security:spring-security-oauth2-jose")
   implementation("org.postgresql:postgresql:42.7.15")
   // jooq
   implementation("org.springframework.boot:spring-boot-starter-jooq")

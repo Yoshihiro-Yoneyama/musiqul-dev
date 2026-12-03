@@ -1,9 +1,13 @@
 package msq.musiqulapi.presentation
 
+import msq.musiqulapi.application.command.player.SignInService
 import msq.musiqulapi.presentation.auth.LoginAuthenticationConverter
 import msq.musiqulapi.presentation.auth.LoginFailureHandler
 import msq.musiqulapi.presentation.auth.LoginSuccessHandler
 import msq.musiqulapi.presentation.auth.PlayerAccountAuthenticationManager
+import msq.musiqulapi.presentation.auth.firebase.FirebaseAuthenticationConverter
+import msq.musiqulapi.presentation.auth.firebase.FirebaseAuthenticationManager
+import msq.musiqulapi.presentation.auth.firebase.FirebaseIdTokenVerifier
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.HttpMethod
@@ -25,7 +29,9 @@ import org.springframework.security.web.server.csrf.ServerCsrfTokenRepository
 import org.springframework.security.web.server.csrf.WebSessionServerCsrfTokenRepository
 import org.springframework.security.web.server.util.matcher.AndServerWebExchangeMatcher
 import org.springframework.security.web.server.util.matcher.NegatedServerWebExchangeMatcher
+import org.springframework.security.web.server.util.matcher.OrServerWebExchangeMatcher
 import org.springframework.security.web.server.util.matcher.ServerWebExchangeMatchers
+import tools.jackson.databind.json.JsonMapper
 
 @Configuration
 @EnableWebFluxSecurity
@@ -47,7 +53,28 @@ class SecurityConfig {
     loginAuthenticationConverter: LoginAuthenticationConverter,
     loginSuccessHandler: LoginSuccessHandler,
     loginFailureHandler: LoginFailureHandler,
+    firebaseIdTokenVerifier: FirebaseIdTokenVerifier,
+    signInService: SignInService,
+    objectMapper: JsonMapper,
   ): SecurityWebFilterChain {
+    val loginPaths =
+      OrServerWebExchangeMatcher(
+        ServerWebExchangeMatchers.pathMatchers(HttpMethod.POST, "/api/login"),
+        ServerWebExchangeMatchers.pathMatchers(HttpMethod.POST, FIREBASE_LOGIN_PATH),
+      )
+    // ReactiveAuthenticationManager を 2 つめも bean にすると、Spring Security の既定の設定が 1 つに決められず起動しない
+    val firebaseLoginFilter =
+      AuthenticationWebFilter(
+        FirebaseAuthenticationManager(firebaseIdTokenVerifier, signInService),
+      ).apply {
+        setRequiresAuthenticationMatcher(
+          ServerWebExchangeMatchers.pathMatchers(HttpMethod.POST, FIREBASE_LOGIN_PATH),
+        )
+        setServerAuthenticationConverter(FirebaseAuthenticationConverter(objectMapper))
+        setAuthenticationSuccessHandler(loginSuccessHandler)
+        setAuthenticationFailureHandler(loginFailureHandler)
+      }
+
     val loginFilter =
       AuthenticationWebFilter(authenticationManager).apply {
         setRequiresAuthenticationMatcher(
@@ -65,16 +92,15 @@ class SecurityConfig {
         csrf.requireCsrfProtectionMatcher(
           AndServerWebExchangeMatcher(
             CsrfWebFilter.DEFAULT_CSRF_MATCHER,
-            NegatedServerWebExchangeMatcher(
-              ServerWebExchangeMatchers.pathMatchers(HttpMethod.POST, "/api/login"),
-            ),
+            NegatedServerWebExchangeMatcher(loginPaths),
           ),
         )
       }.securityContextRepository(securityContextRepository)
       .addFilterAt(loginFilter, SecurityWebFiltersOrder.AUTHENTICATION)
+      .addFilterAt(firebaseLoginFilter, SecurityWebFiltersOrder.AUTHENTICATION)
       .authorizeExchange { auth ->
         auth.pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-        auth.pathMatchers(HttpMethod.POST, "/api/login").permitAll()
+        auth.matchers(loginPaths).permitAll()
         auth.anyExchange().authenticated()
       }.httpBasic { it.disable() }
       .formLogin { it.disable() }
@@ -91,6 +117,10 @@ class SecurityConfig {
           HttpStatusServerEntryPoint(HttpStatus.UNAUTHORIZED),
         )
       }.build()
+  }
+
+  companion object {
+    const val FIREBASE_LOGIN_PATH = "/api/auth/firebase"
   }
 
   @Bean

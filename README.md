@@ -17,10 +17,12 @@ flowchart LR
   B["ブラウザ"] -- "画面 :34963" --> W["web<br/>Next.js"]
   B -- "API :34962<br/>セッション Cookie + CSRF トークン" --> A["api<br/>Spring Boot"]
   A -- "jOOQ" --> D[("db<br/>PostgreSQL :34961")]
+  B -- "Google のログイン :34964" --> FB["firebase<br/>Auth Emulator"]
   F["flyway<br/>make migrate-up"] -. "マイグレーション" .-> D
 ```
 
 - web の proxy は、ログイン時に保存した Cookie の有無だけでログイン済みかどうかを判定します。セッションの検証は api が行います
+- firebase は Firebase Authentication の Emulator です。手元の開発では、本物の Google の代わりにここでログインします。api は ID トークンを自分で確かめるので、Emulator には問い合わせません
 - flyway はマイグレーションのときだけ動くコンテナです（`make migrate-up` などで起動）
 
 ## 必要なもの

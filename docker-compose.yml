@@ -30,6 +30,18 @@ services:
     volumes:
       - ./db/migration:/flyway/sql
       - ./db/conf:/flyway/conf
+  # Firebase Authentication の Emulator（本物の Firebase の代わりに、手元で Google のログインなどを試す）
+  # プロジェクト ID は demo- で始めると本物のプロジェクトなしで動く。api と web の設定の ID と合わせる
+  firebase:
+    image: node:26
+    container_name: firebase
+    working_dir: /firebase
+    ports:
+      - "34964:9099"
+    volumes:
+      - ./firebase:/firebase
+      - firebase-npm-cache:/root/.npm
+    command: npx -y firebase-tools@15.38.1 emulators:start --only auth --project demo-musiqul
   api:
     image: gradle:9.9.2-jdk25
     container_name: api
@@ -38,6 +50,9 @@ services:
       - DATASOURCE_URL=jdbc:postgresql://db:5432/msqdb
       - DATASOURCE_USERNAME=pgadmin
       - DATASOURCE_PASSWORD=pgadmin
+      # firebase サービスの --project と同じ ID。Emulator の ID トークンを受け付ける
+      - FIREBASE_PROJECT_ID=demo-musiqul
+      - FIREBASE_AUTH_EMULATOR=true
       - GRADLE_OPTS=-Dorg.gradle.daemon=false
     volumes:
       - ./api:/app
@@ -63,6 +78,7 @@ services:
         npm run dev
       '
 volumes:
+  firebase-npm-cache:
   db-data:
     name: db-data
   gradle-cache:

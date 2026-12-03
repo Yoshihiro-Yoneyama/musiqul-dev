@@ -1,2 +1,2 @@
 export { Calendar } from "./Calendar";
-export { formatCalendarDate, parseCalendarDate, today, type CalendarDate } from "./calendarDate";
+export { formatCalendarDate, parseCalendarDate, localToday, type CalendarDate } from "./calendarDate";

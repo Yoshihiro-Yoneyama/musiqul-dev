@@ -3,7 +3,7 @@ import { vars } from "../theme";
 
 export const root = style({ position: "relative", width: "100%" });
 
-/** 入力欄（TextInput の Dark / Large）と同じ見た目のボタン。未選択のときはプレースホルダーの色 */
+/** TextInput の Dark / Large と同じ見た目のボタン */
 export const trigger = style({
   textAlign: "left",
   cursor: "pointer",
@@ -12,7 +12,7 @@ export const trigger = style({
   },
 });
 
-/** カレンダー。Figma の 751:6307 では入力欄の下に重ねて開く */
+/** Figma の 751:6307 */
 export const popup = style({
   position: "absolute",
   zIndex: 10,

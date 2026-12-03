@@ -18,5 +18,4 @@ export const dotGothic16 = DotGothic16({
   variable: "--font-dot-gothic-16",
 });
 
-/** フォントの CSS 変数を定義するクラス。<html> に付ける */
 export const fontVariables = `${notoSansJp.variable} ${dotGothic16.variable}`;

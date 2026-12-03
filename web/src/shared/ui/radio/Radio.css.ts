@@ -9,8 +9,7 @@ export const label = style({
   cursor: "pointer",
 });
 
-// 値は Figma の Radio（185:1688）に合わせる。#3F3F3F の円で、オンのときは中に半径 5px の #ECECEC の点を置く。
-// Hover は不透明度 80%
+// 値は Figma の Radio（185:1688）に合わせる
 export const radio = style({
   appearance: "none",
   flexShrink: 0,

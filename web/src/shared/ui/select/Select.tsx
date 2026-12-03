@@ -9,7 +9,6 @@ type SelectProps = Omit<ComponentProps<"select">, "size"> &
     placeholder?: string;
   };
 
-/** 1 つを選ぶセレクター（Figma の Selector / * / Single）。ブラウザ標準の select に矢印を重ねる */
 export function Select({ tone = "dark", size = "large", placeholder, className, children, ...props }: SelectProps) {
   const darkLarge = tone === "dark" && size === "large";
   const uncontrolledDefault = placeholder !== undefined && props.value === undefined && props.defaultValue === undefined;

@@ -16,7 +16,6 @@ function clean(name, raw) {
   let body = raw
     .replace(/^<svg[^>]*>\n?/, "")
     .replace(/<\/svg>\s*$/, "")
-    // セクションの背景
     .replace(/<rect width="24" height="24" fill="#1E1E1E"\/>\n?/, "")
     .replace(/<path d="[^"]*" fill="#444444"\/>\n?/, "")
     .replace(/<path d="[^"]*" fill="white" fill-opacity="0.1"\/>\n?/, "");

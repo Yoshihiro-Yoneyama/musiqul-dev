@@ -9,7 +9,6 @@ const surface = createVar();
 
 export const popupAnchor = style({ position: "relative" });
 
-/** 入力欄の部分。選んだ項目のタグと、一覧を開くボタンを並べる */
 export const control = style({
   vars: { [surface]: vars.color.surface },
   display: "flex",
@@ -19,7 +18,7 @@ export const control = style({
   padding: `${vars.space["2"]} ${vars.space["4"]}`,
   border: "1px solid transparent",
   borderRadius: vars.radius.medium,
-  // 未選択の背景は 70%、選択後は 100%（Figma の Default と Active）
+  // Figma の Default と Active
   backgroundColor: `color-mix(in srgb, ${surface} 70%, transparent)`,
   cursor: "pointer",
   selectors: {
@@ -50,7 +49,6 @@ export const tags = style({ display: "flex", flexWrap: "wrap", gap: vars.space["
 
 export const tagsBelow = style({ display: "flex", flexWrap: "wrap", gap: vars.space["1"], marginTop: vars.space["2"] });
 
-/** 一覧を開くボタン。タグの右の残りの幅に広がり、未選択のときはプレースホルダーを出す */
 export const trigger = style({
   display: "flex",
   alignItems: "center",
@@ -79,7 +77,7 @@ export const chevron = style({
   },
 });
 
-/** 一覧（Figma の Dropdown / All） */
+/** Figma の Dropdown / All */
 export const popup = style({
   position: "absolute",
   zIndex: 10,
@@ -105,7 +103,7 @@ export const listbox = style({
   scrollbarWidth: "thin",
 });
 
-/** 一覧の項目（Figma の a / li / 14px）。Hover は背景 #2D2D2D の 70%、選択中は背景 #2D2D2D と太字 */
+/** Figma の a / li / 14px */
 export const option = style({
   padding: vars.space["2"],
   color: vars.color.text,
@@ -120,7 +118,6 @@ export const option = style({
   },
 });
 
-/** 画面には出さず、読み上げだけに使う文字 */
 export const visuallyHidden = style({
   position: "absolute",
   width: "1px",

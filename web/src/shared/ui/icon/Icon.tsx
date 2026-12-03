@@ -2,7 +2,7 @@ import { iconMarkup, type IconName } from "./icons.generated";
 
 type IconProps = {
   name: IconName;
-  /** 一辺の大きさ（px）。Figma のアイコンは 24px */
+  /** 一辺の大きさ（px） */
   size?: number;
   /** 読み上げる名前。省略すると飾りとして扱い、読み上げない */
   label?: string;

@@ -12,7 +12,6 @@ import { clearDraft, useDraft } from "../model/draft";
 import * as styles from "./RecruitmentConfirmation.css";
 import recruitmentCreated from "./recruitment-created.svg";
 
-/** 下書きの内容を表示し、確定すると募集を作成する */
 export function RecruitmentConfirmation() {
   const draft = useDraft();
   const [created, setCreated] = useState(false);

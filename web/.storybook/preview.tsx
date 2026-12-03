@@ -7,7 +7,6 @@ document.documentElement.classList.add(...fontVariables.split(" "));
 const preview: Preview = {
   parameters: {
     options: {
-      // FSD のレイヤーを下から順に並べ、shared の中はトークン（色・アイコン）、コンポーネントの順にする
       storySort: { order: ["shared", ["Tokens", "Components"], "entities", "features", "widgets", "pages"] },
     },
     controls: {

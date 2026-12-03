@@ -17,7 +17,6 @@ type CheckboxGroupProps<V extends string> = {
   columns?: 2 | 3;
 };
 
-/** 複数選択のチェックボックス */
 export function CheckboxGroup<V extends string>({
   name,
   options,

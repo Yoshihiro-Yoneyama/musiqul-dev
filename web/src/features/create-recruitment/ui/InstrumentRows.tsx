@@ -9,23 +9,18 @@ import * as styles from "./InstrumentRows.css";
 
 type Row = { key: number; instrument: Instrument | ""; count: string };
 
-/** 行のキー（React の key）。一意であればよいので、画面をまたいで増やし続ける */
+/** React の key は一意であればよいので、画面をまたいで増やし続ける */
 let lastRowKey = 0;
 const newRow = (instrument: Instrument | "" = "", count = ""): Row => ({ key: ++lastRowKey, instrument, count });
 
 const COUNTS = Array.from({ length: RECRUITMENT_LIMITS.instrumentCountMax }, (_, i) => String(i + 1));
 
 type InstrumentRowsProps = {
-  /** 下書きの楽器と人数 */
   defaultValue?: Partial<Record<Instrument, number>>;
-  /** Fieldset のエラーと結び付ける */
   describedBy?: string;
 };
 
-/**
- * 募集する楽器と人数（Figma の Form と Selector / Conbination）。
- * 楽器と人数を 1 行で選び、「楽器を追加する」で行を増やす。行が 2 つ以上のときは各行に削除のボタンを出す
- */
+/** Figma の Form と Selector / Conbination */
 export function InstrumentRows({ defaultValue, describedBy }: InstrumentRowsProps) {
   const id = useId();
   const [rows, setRows] = useState<Row[]>(() => {
@@ -43,7 +38,6 @@ export function InstrumentRows({ defaultValue, describedBy }: InstrumentRowsProp
   const removeRow = (key: number) => {
     const index = rows.findIndex((row) => row.key === key);
     const remaining = rows.filter((row) => row.key !== key);
-    // 消した行の次（なければ前）の行の楽器にフォーカスを移す
     const next = remaining[Math.min(index, remaining.length - 1)];
     focusAfterRender.current = next ? `${id}-instrument-${next.key}` : null;
     setRows(remaining);

@@ -28,7 +28,7 @@ export const button = recipe({
   },
   variants: {
     variant: {
-      /** Figma の Btn / Color。グラデーションで塗りつぶす */
+      /** Figma の Btn / Color */
       primary: {
         background: `${vars.gradient.brand} border-box`,
         selectors: {
@@ -38,7 +38,7 @@ export const button = recipe({
           },
         },
       },
-      /** Figma の Btn / Default。面の色で塗り、枠線をグラデーションにする */
+      /** Figma の Btn / Default */
       secondary: {
         background: `linear-gradient(${vars.color.surface}, ${vars.color.surface}) padding-box, ${vars.gradient.brand} border-box`,
         selectors: {
@@ -48,9 +48,9 @@ export const button = recipe({
     },
     size: {
       // Figma の枠線は内側に描かれ、高さに含まれないので、高さを直接決める
-      /** Figma の Md（高さ 55px） */
+      /** Figma の Md */
       medium: { height: "55px", padding: `0 ${vars.space["5"]}`, fontSize: vars.font.size16 },
-      /** Figma の Sm（高さ 40px）。文字は DotGothic16 ではなく本文と同じ Noto Sans JP の 14px */
+      /** Figma の Sm */
       small: {
         height: vars.size.controlSmall,
         padding: `0 ${vars.space["5"]}`,

@@ -13,7 +13,6 @@ const meta = {
       </>
     ),
   },
-  // 幅は親の要素で決める
   decorators: [(Story, { args }) => <div style={{ width: args.size === "small" ? 271 : 425 }}><Story /></div>],
 } satisfies Meta<typeof Select>;
 

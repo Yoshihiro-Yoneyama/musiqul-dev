@@ -58,6 +58,11 @@ export const button = recipe({
         fontSize: vars.font.size14,
       },
     },
+    /** 指定しないときは size の字体（Md は DotGothic16、Sm は本文）。Figma の Global/btn は本文の字体 */
+    font: {
+      display: { fontFamily: vars.font.familyDisplay },
+      body: { fontFamily: vars.font.family },
+    },
     fullWidth: {
       true: { width: "100%" },
     },

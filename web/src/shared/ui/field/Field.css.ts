@@ -44,14 +44,8 @@ export const hint = style({
   color: vars.color.textMuted,
 });
 
-/** Figma の p / error。入力欄との間は 16px（root の gap 8px に足す） */
-export const error = style({
-  margin: `${vars.space["2"]} 0 0`,
-  fontSize: vars.font.size14,
-  lineHeight: "16px",
-  letterSpacing: 0,
-  color: vars.color.danger,
-});
+/** 入力欄との間は Figma どおり 16px（root の gap 8px に足す） */
+export const error = style({ marginTop: vars.space["2"] });
 
 export const visuallyHidden = style({
   position: "absolute",

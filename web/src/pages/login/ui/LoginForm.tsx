@@ -5,6 +5,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import { NetworkError, UnauthorizedError } from "@/shared/api";
 import { routes } from "@/shared/config";
 import { toFieldErrors, type FieldErrors } from "@/shared/lib";
+import { ErrorMessage } from "@/shared/ui/error-message";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
 import { TextInput } from "@/shared/ui/text-input";
@@ -51,9 +52,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} noValidate aria-label="ログイン" className={styles.form}>
       {formError && (
-        <p className={styles.error} role="alert">
-          {formError}
-        </p>
+        <ErrorMessage>{formError}</ErrorMessage>
       )}
       <Field label="メールアドレス" error={fieldErrors.email}>
         {(control) => (

@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { ErrorMessage } from "../error-message";
 import * as styles from "./Field.css";
 
 /** 入力コントロールに渡す属性（ラベル・説明文・エラーとの関連付け） */
@@ -45,9 +46,9 @@ export function Field({ label, labelHidden = false, required, hint, error, child
         </p>
       )}
       {error && (
-        <p id={errorId} className={styles.error} role="alert">
+        <ErrorMessage id={errorId} className={styles.error}>
           {error}
-        </p>
+        </ErrorMessage>
       )}
     </div>
   );

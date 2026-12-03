@@ -18,6 +18,3 @@ export const title = style({
 export const fields = style({ display: "flex", flexDirection: "column", gap: vars.space["4"] });
 
 export const actions = style({ display: "flex", justifyContent: "center", gap: vars.space["4"], paddingTop: vars.space["2"] });
-
-/** ホームの検索欄のボタンは、DotGothic16 ではなく本文と同じ字体（Figma の Global/btn） */
-export const button = style({ fontFamily: vars.font.family });

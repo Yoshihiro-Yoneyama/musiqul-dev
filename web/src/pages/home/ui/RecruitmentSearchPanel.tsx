@@ -105,10 +105,10 @@ export function RecruitmentSearchPanel({ initialCondition, onSearch }: Recruitme
           defaultValues={initial.genders}
         />
         <div className={styles.actions}>
-          <Button variant="secondary" className={styles.button} onClick={handleReset}>
+          <Button variant="secondary" font="body" onClick={handleReset}>
             リセット
           </Button>
-          <Button type="submit" className={styles.button}>
+          <Button type="submit" font="body">
             検索
           </Button>
         </div>

@@ -1,20 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
-
-const email = process.env.E2E_LOGIN_EMAIL;
-const password = process.env.E2E_LOGIN_PASSWORD;
-
-test.skip(!email || !password, "E2E_LOGIN_EMAIL と E2E_LOGIN_PASSWORD を指定したときだけ実行する");
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("メールアドレス", { exact: true }).fill(email!);
-  await page.getByLabel("パスワード", { exact: true }).fill(password!);
-  await page.getByRole("button", { name: "ログイン" }).click();
-  await expect(page).toHaveURL(/\/$/);
-}
+import { expect, test } from "@playwright/test";
+import { loginAsNewPlayer } from "./support/login";
 
 test("募集を入力・確認して作成し、ログアウトできる", async ({ page }) => {
-  await login(page);
+  await loginAsNewPlayer(page);
   await expect(page).toHaveTitle("ホーム | musiqul");
 
   await page

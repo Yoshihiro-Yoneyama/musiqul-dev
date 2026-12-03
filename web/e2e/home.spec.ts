@@ -1,17 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const email = process.env.E2E_LOGIN_EMAIL;
-const password = process.env.E2E_LOGIN_PASSWORD;
-
-test.skip(!email || !password, "E2E_LOGIN_EMAIL と E2E_LOGIN_PASSWORD を指定したときだけ実行する");
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("メールアドレス", { exact: true }).fill(email!);
-  await page.getByLabel("パスワード", { exact: true }).fill(password!);
-  await page.getByRole("button", { name: "ログイン" }).click();
-  await expect(page).toHaveURL(/\/$/);
-}
+import { loginAsNewPlayer } from "./support/login";
 
 async function createRecruitment(page: Page, name: string, songTitle: string) {
   await page.goto("/collab/recruitment");
@@ -29,7 +17,7 @@ async function createRecruitment(page: Page, name: string, songTitle: string) {
 
 test("作った募集がホームに出て、キーワードで絞り込み、詳細を開ける", async ({ page }) => {
   const id = `${Date.now()}`;
-  await login(page);
+  await loginAsNewPlayer(page);
   await createRecruitment(page, `E2E ホームの募集 ${id}`, `ホームの曲 ${id}`);
 
   await page.goto("/");

@@ -2,6 +2,7 @@
 export const routes = {
   home: "/",
   login: "/login",
+  registerProfile: "/profile/register",
   createRecruitment: "/collab/recruitment",
   confirmRecruitment: "/collab/recruitment/confirm",
 } as const;

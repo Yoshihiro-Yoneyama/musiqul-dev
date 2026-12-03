@@ -13,3 +13,4 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Filled: Story = { args: { defaultValue: "よろしくお願いします" } };
 export const Disabled: Story = { args: { disabled: true } };
+export const Light: Story = { args: { tone: "light" } };

@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: api（spotless・単体テスト）
+    runs-on: ubuntu-latest
+    # jOOQ のコード生成は、マイグレーション済みの DB を読む。
+    # ポート 34961 は api/gradle.properties の jooq.db.url（docker-compose.yml の db と同じ）に合わせる
+    services:
+      db:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_DB: msqdb
+          POSTGRES_USER: pgadmin
+          POSTGRES_PASSWORD: pgadmin
+        ports:
+          - 34961:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U pgadmin -d msqdb"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      # 設定は db/conf/flyway.toml と同じ（履歴は flyway スキーマ）。接続先だけ CI の DB にする
+      - name: マイグレーション
+        run: >-
+          docker run --rm --network host -v "$PWD/db/migration:/flyway/sql:ro" flyway/flyway:13
+          -url=jdbc:postgresql://localhost:34961/msqdb -user=pgadmin -password=pgadmin
+          -schemas=flyway -locations=filesystem:/flyway/sql migrate
+      - name: jOOQ のコード生成
+        working-directory: api
+        run: ./gradlew generateJooq
+      # テストは Testcontainers で別の DB を立てる（ランナーの Docker を使う）
+      - name: spotless と単体テスト
+        working-directory: api
+        run: ./gradlew spotlessCheck test
+      - name: テストの件数
+        if: always()
+        working-directory: api
+        run: |
+          cat build/test-results/test/*.xml | grep -o '<testsuite [^>]*>' \
+            | sed -E 's/.*tests="([0-9]+)".*failures="([0-9]+)".*errors="([0-9]+)".*/\1 \2 \3/' \
+            | awk '{t+=$1; f+=$2; e+=$3} END {printf "テスト %d 件（失敗 %d、エラー %d）\n", t, f, e}'
+
+  web:
+    name: web（lint・型・ビルド）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      # Node のバージョンは docker-compose.yml の web（node:26）に合わせる
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run build-storybook
+
+  formal:
+    name: 形式検証（TLA+）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      # バージョンとハッシュは formal/recruitment-paging/check.sh が確かめる
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/musiqul-formal
+          key: tla2tools-1.7.4
+      - name: TLA+ のツールを取得
+        run: |
+          mkdir -p ~/.cache/musiqul-formal
+          test -f ~/.cache/musiqul-formal/tla2tools-1.7.4.jar || curl -fL -o ~/.cache/musiqul-formal/tla2tools-1.7.4.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - run: ./formal/recruitment-paging/check.sh

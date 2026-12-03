@@ -104,7 +104,7 @@ class RecruitmentTranslator(private val dslContext: DSLContext) {
   }
 
   fun toRequiredGenderType(recruitment: Recruitment): List<Record2<UUID?, RequiredGenderType?>> =
-    recruitment.gender.map { r ->
+    recruitment.requiredGenders.map { r ->
       val gender =
         when (r) {
           Gender.MALE_ONLY -> RequiredGenderType.MALE_ONLY

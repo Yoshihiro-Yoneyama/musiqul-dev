@@ -20,7 +20,7 @@ sealed interface Recruitment {
   val genres: List<MusicGenre>
   val deadline: DeadLine
   val requiredGenerations: Set<Generation>
-  val gender: Set<Gender>
+  val requiredGenders: Set<Gender>
   val recruitedInstruments: RequiredInstrumentsAndCounts
   val memo: Memo
   val recruitmentStatus: RecruitmentStatus
@@ -47,7 +47,7 @@ sealed interface Recruitment {
           command.genres,
           command.deadline,
           command.requiredGenerations,
-          command.gender,
+          command.requiredGenders,
           command.recruitedInstruments,
           command.memo,
         )
@@ -62,7 +62,7 @@ sealed interface Recruitment {
         command.genres,
         command.deadline,
         command.requiredGenerations,
-        command.gender,
+        command.requiredGenders,
         command.recruitedInstruments,
         command.memo,
         RecruitmentStatus.OPEN,
@@ -84,7 +84,7 @@ sealed interface Recruitment {
         command.genres,
         command.deadline,
         command.requiredGenerations,
-        command.gender,
+        command.requiredGenders,
         command.recruitedInstruments,
         command.memo,
       )
@@ -100,7 +100,7 @@ sealed interface Recruitment {
           genres = command.genres,
           deadline = command.deadline,
           requiredGenerations = command.requiredGenerations,
-          gender = command.gender,
+          requiredGenders = command.requiredGenders,
           recruitedInstruments = command.recruitedInstruments,
           memo = command.memo,
         )
@@ -133,7 +133,7 @@ sealed interface Recruitment {
     override val genres: List<MusicGenre>,
     override val deadline: DeadLine,
     override val requiredGenerations: Set<Generation>,
-    override val gender: Set<Gender>,
+    override val requiredGenders: Set<Gender>,
     override val recruitedInstruments: RequiredInstrumentsAndCounts,
     override val memo: Memo,
     override val recruitmentStatus: RecruitmentStatus,
@@ -150,7 +150,7 @@ data class RecruitCommand(
   val genres: List<MusicGenre>,
   val deadline: DeadLine,
   val requiredGenerations: Set<Generation>,
-  val gender: Set<Gender>,
+  val requiredGenders: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
 ) {
@@ -167,7 +167,7 @@ data class RecruitEditedCommand(
   val genres: List<MusicGenre>,
   val deadline: DeadLine,
   val requiredGenerations: Set<Generation>,
-  val gender: Set<Gender>,
+  val requiredGenders: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
 ) {
@@ -193,7 +193,7 @@ data class RecruitedEvent(
   val genres: List<MusicGenre>,
   val deadline: DeadLine,
   val requiredGenerations: Set<Generation>,
-  val gender: Set<Gender>,
+  val requiredGenders: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
 ) : DomainEvent
@@ -208,7 +208,7 @@ data class RecruitmentEditedEvent(
   val genres: List<MusicGenre>,
   val deadline: DeadLine,
   val requiredGenerations: Set<Generation>,
-  val genders: Set<Gender>,
+  val requiredGenders: Set<Gender>,
   val recruitedInstruments: RequiredInstrumentsAndCounts,
   val memo: Memo,
 ) : DomainEvent

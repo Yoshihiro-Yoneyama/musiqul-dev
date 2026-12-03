@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { RequiredMark } from "../field";
+import { ErrorMessage } from "../error-message";
 import * as styles from "../field/Field.css";
 import * as fieldsetStyles from "./Fieldset.css";
 
@@ -36,9 +37,9 @@ export function Fieldset({ legend, required, hint, error, layout = "stacked", ch
         </p>
       )}
       {error && (
-        <p id={errorId} className={styles.error} role="alert">
+        <ErrorMessage id={errorId} className={styles.error}>
           {error}
-        </p>
+        </ErrorMessage>
       )}
     </fieldset>
   );

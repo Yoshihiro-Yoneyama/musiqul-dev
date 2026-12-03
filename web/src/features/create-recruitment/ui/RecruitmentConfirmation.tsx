@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { createRecruitment, RecruitmentSummary, type NewRecruitment } from "@/entities/recruitment";
 import { HttpError, NetworkError, UnauthorizedError } from "@/shared/api";
 import { routes } from "@/shared/config";
+import { ErrorMessage } from "@/shared/ui/error-message";
 import { Button, ButtonLink } from "@/shared/ui/button";
 import { PageTitle } from "@/shared/ui/page-title";
 import { clearDraft, useDraft } from "../model/draft";
@@ -23,9 +24,7 @@ export function RecruitmentConfirmation() {
       <div className={styles.root}>
         <PageTitle>募集内容の確認</PageTitle>
         <div className={styles.body}>
-          <p className={styles.error} role="alert">
-            確認する入力内容がありません。入力画面からやり直してください。
-          </p>
+          <ErrorMessage>確認する入力内容がありません。入力画面からやり直してください。</ErrorMessage>
           <div>
             <ButtonLink href={routes.createRecruitment} variant="secondary">
               入力画面へ
@@ -49,7 +48,7 @@ function Created() {
             <p className={styles.doneTitle}>募集を作成しました！</p>
             <p className={styles.doneText}>作成した募集は、ホームの募集の一覧に表示されます。</p>
           </div>
-          <ButtonLink href={routes.home} variant="secondary" className={styles.bodyFontButton}>
+          <ButtonLink href={routes.home} variant="secondary" font="body">
             ホームへ
           </ButtonLink>
         </div>
@@ -90,9 +89,7 @@ function Confirmation({ draft, onCreated }: { draft: NewRecruitment; onCreated: 
       <div className={styles.body}>
         <RecruitmentSummary recruitment={draft} />
         {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
+          <ErrorMessage>{error}</ErrorMessage>
         )}
         <div className={styles.actions}>
           <ButtonLink href={routes.createRecruitment} variant="secondary" aria-disabled={isPending}>

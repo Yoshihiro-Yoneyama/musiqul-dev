@@ -25,3 +25,6 @@ export const SecondaryDisabled: Story = { args: { variant: "secondary", disabled
 export const Loading: Story = { args: { loading: true } };
 export const SecondaryLoading: Story = { args: { variant: "secondary", loading: true } };
 export const FullWidth: Story = { args: { fullWidth: true } };
+
+/** Figma の Global/btn */
+export const BodyFont: Story = { args: { font: "body", children: "検索" } };

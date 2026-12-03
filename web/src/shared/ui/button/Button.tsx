@@ -23,11 +23,11 @@ function Content({ children, endIcon }: { children?: ReactNode; endIcon?: IconNa
   );
 }
 
-export function Button({ variant, size, fullWidth, endIcon, loading = false, className, type = "button", disabled, children, ...props }: ButtonProps) {
+export function Button({ variant, size, font, fullWidth, endIcon, loading = false, className, type = "button", disabled, children, ...props }: ButtonProps) {
   return (
     <button
       type={type}
-      className={[button({ variant, size, fullWidth }), className].filter(Boolean).join(" ")}
+      className={[button({ variant, size, font, fullWidth }), className].filter(Boolean).join(" ")}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
@@ -39,9 +39,9 @@ export function Button({ variant, size, fullWidth, endIcon, loading = false, cla
 
 type ButtonLinkProps = ComponentProps<typeof Link> & CommonProps;
 
-export function ButtonLink({ variant, size, fullWidth, endIcon, className, children, ...props }: ButtonLinkProps) {
+export function ButtonLink({ variant, size, font, fullWidth, endIcon, className, children, ...props }: ButtonLinkProps) {
   return (
-    <Link className={[button({ variant, size, fullWidth }), className].filter(Boolean).join(" ")} {...props}>
+    <Link className={[button({ variant, size, font, fullWidth }), className].filter(Boolean).join(" ")} {...props}>
       <Content endIcon={endIcon}>{children}</Content>
     </Link>
   );

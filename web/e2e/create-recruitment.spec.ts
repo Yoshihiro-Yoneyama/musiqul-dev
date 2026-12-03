@@ -62,7 +62,7 @@ test("募集を入力・確認して作成し、ログアウトできる", async
   await page.getByRole("button", { name: "内容を確認する" }).click();
 
   await page.getByRole("button", { name: "この内容で作成する" }).click();
-  await expect(page.getByText("募集を作成しました。")).toBeVisible();
+  await expect(page.getByText("募集を作成しました！")).toBeVisible();
 
   await page.getByRole("button", { name: "ログアウト" }).click();
   await expect(page).toHaveURL(/\/login$/);

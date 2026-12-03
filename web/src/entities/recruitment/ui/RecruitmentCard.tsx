@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { formatJstDate } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
 import { Icon } from "@/shared/ui/icon";
 import { Tag } from "@/shared/ui/tag";
@@ -12,13 +13,6 @@ import {
   type RecruitmentListItem,
 } from "../model/recruitment";
 import * as styles from "./RecruitmentCard.css";
-
-const deadlineFormat = new Intl.DateTimeFormat("ja-JP", {
-  timeZone: "Asia/Tokyo",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
 
 function headline({ songTitle, artist, genres }: RecruitmentListItem): string {
   return songTitle || artist || genres.map((genre) => musicGenreLabels[genre]).join("・");
@@ -86,7 +80,7 @@ export function RecruitmentCard({ recruitment, defaultOpen = false }: Recruitmen
         </div>
       )}
       <p className={styles.deadline}>
-        <time dateTime={recruitment.deadline.toISOString()}>{deadlineFormat.format(recruitment.deadline)}</time>
+        <time dateTime={recruitment.deadline.toISOString()}>{formatJstDate(recruitment.deadline)}</time>
       </p>
       <div className={styles.actions}>
         <Button variant="secondary" size="small" aria-expanded={open} aria-controls={open ? detailsId : undefined} onClick={() => setOpen(!open)}>

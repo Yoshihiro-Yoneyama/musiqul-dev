@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { RecruitmentConfirmation } from "@/features/create-recruitment";
-import { Heading } from "@/shared/ui/heading";
-import { Stack } from "@/shared/ui/stack";
 
 export const metadata: Metadata = { title: "募集内容の確認" };
 
+/** 募集内容の確認（Figma の Recruiting / Confirm、3004:6506）と完了（Recruiting / Done、3004:6631） */
 export function ConfirmRecruitmentPage() {
-  return (
-    <Stack gap="5">
-      <Heading level={1}>募集内容の確認</Heading>
-      <RecruitmentConfirmation />
-    </Stack>
-  );
+  return <RecruitmentConfirmation />;
 }

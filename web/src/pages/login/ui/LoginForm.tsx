@@ -5,13 +5,12 @@ import { useState, useTransition, type FormEvent } from "react";
 import { NetworkError, UnauthorizedError } from "@/shared/api";
 import { routes } from "@/shared/config";
 import { toFieldErrors, type FieldErrors } from "@/shared/lib";
-import { Alert } from "@/shared/ui/alert";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
-import { Stack } from "@/shared/ui/stack";
 import { TextInput } from "@/shared/ui/text-input";
 import { login } from "../api/login";
 import { credentialsSchema, type Credentials } from "../model/credentials";
+import * as styles from "./LoginForm.css";
 
 export function LoginForm() {
   const router = useRouter();
@@ -50,21 +49,31 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate aria-label="ログイン">
-      <Stack gap="4">
-        {formError && <Alert tone="error">{formError}</Alert>}
-        <Field label="メールアドレス" error={fieldErrors.email}>
-          {(control) => <TextInput {...control} tone="light" name="email" type="email" autoComplete="email" />}
-        </Field>
-        <Field label="パスワード" error={fieldErrors.password}>
-          {(control) => (
-            <TextInput {...control} tone="light" name="password" type="password" autoComplete="current-password" />
-          )}
-        </Field>
-        <Button type="submit" fullWidth loading={isPending}>
-          {isPending ? "ログイン中…" : "ログイン"}
-        </Button>
-      </Stack>
+    <form onSubmit={handleSubmit} noValidate aria-label="ログイン" className={styles.form}>
+      {formError && (
+        <p className={styles.error} role="alert">
+          {formError}
+        </p>
+      )}
+      <Field label="メールアドレス" error={fieldErrors.email}>
+        {(control) => (
+          <TextInput {...control} name="email" type="email" autoComplete="email" placeholder="メールアドレスを入力してください" />
+        )}
+      </Field>
+      <Field label="パスワード" error={fieldErrors.password}>
+        {(control) => (
+          <TextInput
+            {...control}
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="パスワードを入力してください"
+          />
+        )}
+      </Field>
+      <Button type="submit" loading={isPending} className={styles.submit}>
+        {isPending ? "ログイン中…" : "ログイン"}
+      </Button>
     </form>
   );
 }

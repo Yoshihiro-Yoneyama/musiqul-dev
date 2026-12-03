@@ -24,7 +24,7 @@ async function createRecruitment(page: Page, name: string, songTitle: string) {
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: "内容を確認する" }).click();
   await page.getByRole("button", { name: "この内容で作成する" }).click();
-  await expect(page.getByText("募集を作成しました。")).toBeVisible();
+  await expect(page.getByText("募集を作成しました！")).toBeVisible();
 }
 
 test("作った募集がホームに出て、キーワードで絞り込み、詳細を開ける", async ({ page }) => {

@@ -37,9 +37,6 @@ export const vars = createGlobalTheme(":root", {
     accentRedHover: "#A64456",
     /** Error */
     danger: "#BF2A37",
-    dangerSurface: "rgba(191, 42, 55, 0.16)",
-    success: "#4CAF7A",
-    successSurface: "rgba(76, 175, 122, 0.16)",
     /** White/02（入力欄 Focus の枠線） */
     focus: "#ECECEC",
     /** Light/bk/01（ポップアップの背景幕） */

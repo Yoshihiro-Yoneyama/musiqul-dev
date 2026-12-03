@@ -1,9 +1,11 @@
-const dateTimeFormatter = new Intl.DateTimeFormat("ja-JP", {
-  dateStyle: "medium",
-  timeStyle: "short",
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
 });
 
-/** 画面表示用の日時（例：2026/11/24 15:30） */
-export function formatDateTime(date: Date): string {
-  return dateTimeFormatter.format(date);
+/** 募集の締め切りは日本時間の日付で決める */
+export function formatJstDate(date: Date): string {
+  return dateFormatter.format(date);
 }

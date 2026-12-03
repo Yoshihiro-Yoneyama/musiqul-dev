@@ -10,15 +10,15 @@ export const vars = createGlobalTheme(":root", {
     background: "#171717",
     /** Dark/Default */
     surface: "#1F1F1F",
-    /** Light/Default（一段明るい面） */
+    /** Light/Default */
     surfaceRaised: "#2D2D2D",
-    /** Dark/Default（入力欄 Dark の背景） */
+    /** Dark/Default */
     field: "#1F1F1F",
-    /** White/Default（白1。本文の文字） */
+    /** White/Default（白1） */
     text: "#CDCDCD",
-    /** White/02（ボタンの文字、入力欄のフォーカスの枠線） */
+    /** White/02 */
     textStrong: "#ECECEC",
-    /** Normal/Default（プレースホルダー、ノーマルの面） */
+    /** Normal/Default */
     normal: "#3F3F3F",
     /** 仮の実装の色。Figma に対応する色がない（画面を置き換えたら消す） */
     textMuted: "#9C9CA3",
@@ -31,24 +31,24 @@ export const vars = createGlobalTheme(":root", {
     gradientStart: "#173673",
     /** Accent/Red 01 */
     gradientEnd: "#BF2A37",
-    /** Accent/Blue 02（青の Hover） */
+    /** Accent/Blue 02 */
     accentBlueHover: "#62C3D9",
-    /** Accent/Red 02（赤の Hover） */
+    /** Accent/Red 02 */
     accentRedHover: "#A64456",
     /** Error */
     danger: "#BF2A37",
-    /** White/02（入力欄 Focus の枠線） */
+    /** White/02 */
     focus: "#ECECEC",
-    /** Light/bk/01（ポップアップの背景幕） */
+    /** Light/bk/01 */
     overlay: "rgba(18, 18, 18, 0.5)",
-    /** Black/01（ボタンの影） */
+    /** Black/01 */
     shadow: "#0D0D0D",
   },
   gradient: {
-    /** Grd/01。ボタンなどのブランドカラー（Accent/Blue 01 から Accent/Red 01） */
+    /** Grd/01（Accent/Blue 01 から Accent/Red 01） */
     brand: "linear-gradient(77deg, #173673 0%, #BF2A37 99.5%)",
   },
-  /** 入力欄・ボタンなどの高さ（Figma の Height/40、Height/56） */
+  /** Figma の Height/40、Height/56 */
   size: {
     controlSmall: "40px",
     controlLarge: "56px",
@@ -69,11 +69,11 @@ export const vars = createGlobalTheme(":root", {
     large: "12px",
   },
   font: {
-    /** 本文（Noto Sans JP。CSS 変数は src/app/styles/fonts.ts で定義する） */
+    /** CSS 変数は src/app/styles/fonts.ts で定義する */
     family: 'var(--font-noto-sans-jp), "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
     /** ボタンなど、Figma で DotGothic16 が使われている文字 */
     familyDisplay: 'var(--font-dot-gothic-16), var(--font-noto-sans-jp), sans-serif',
-    /** 英数字（Figma の Body/En。カレンダーの日付など）。Tahoma は Web フォントにないので、端末にあるものを使う */
+    /** Figma の Body/En。Tahoma は Web フォントにないので、端末にあるものを使う */
     familyNumeric: 'Tahoma, Verdana, var(--font-noto-sans-jp), sans-serif',
     size12: "0.75rem",
     size14: "0.875rem",
@@ -82,13 +82,13 @@ export const vars = createGlobalTheme(":root", {
     size24: "1.5rem",
     weightRegular: "400",
     weightBold: "700",
-    /** Figma の文字スタイルは全サイズで行の高さ 1.5、文字間隔 8% */
+    /** Figma の文字スタイルで全サイズ共通 */
     lineHeight: "1.5",
     letterSpacing: "0.08em",
   },
   shadow: {
     card: "0 12px 32px rgba(0, 0, 0, 0.4)",
-    /** ボタンの影（Figma の drop-shadow 0 4px 2px Black/01） */
+    /** Figma の drop-shadow（Black/01） */
     drop: "0 4px 2px #0D0D0D",
   },
 });

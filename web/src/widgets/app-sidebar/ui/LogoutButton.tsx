@@ -22,7 +22,6 @@ export function LogoutButton() {
   }
 
   return (
-    // Figma の Side Menu にはないので、メニューの項目と同じ見た目で一番下に置く
     <button type="button" className={styles.navItem} onClick={handleClick} disabled={isPending}>
       ログアウト
     </button>

@@ -2,14 +2,11 @@ import { createVar, style } from "@vanilla-extract/css";
 import { recipe, type RecipeVariants } from "@vanilla-extract/recipes";
 import { vars } from "../theme";
 
-/** 背景の色（tone で決まる）。状態ごとに不透明度だけを変える */
 export const surface = createVar();
-/** Focus の枠線と文字の色 */
 export const focusBorder = createVar();
 export const focusText = createVar();
 
-// 値は Figma の Input / Dark / Large（375:3356）、Input / Dark / Small（509:4780）、Input / Light / Large（572:6198）に合わせる。
-// 状態は Hover が背景 70%、Focus が背景 70% と枠線、Disabled が背景 40%、入力済みは背景 100% と文字 #CDCDCD
+// 値は Figma の Input / Dark / Large（375:3356）、Input / Dark / Small（509:4780）、Input / Light / Large（572:6198）に合わせる
 export const control = recipe({
   base: {
     vars: { [focusBorder]: vars.color.text, [focusText]: vars.color.textStrong },
@@ -42,7 +39,6 @@ export const control = recipe({
   },
   compoundVariants: [
     {
-      // 画面の入力欄で使う Dark / Large だけ、余白と角が大きく、Focus の枠線が #ECECEC
       variants: { tone: "dark", size: "large" },
       style: {
         vars: { [focusBorder]: vars.color.textStrong },
@@ -58,7 +54,7 @@ export const control = recipe({
 
 export type ControlVariants = NonNullable<RecipeVariants<typeof control>>;
 
-/** Figma の Text Field（401:3064）。複数行の入力欄 */
+/** Figma の Text Field（401:3064） */
 export const textArea = style({
   display: "block",
   height: "auto",

@@ -8,7 +8,6 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/** フォームなどの区切りの見出しと、その下のグラデーションの線 */
 export function SectionHeading({ children, level = 2, id }: SectionHeadingProps) {
   const Heading = `h${level}` as const;
   return (

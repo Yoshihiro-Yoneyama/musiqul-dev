@@ -12,36 +12,28 @@ import {
   isSameMonth,
   monthWeeks,
   startOfWeek,
-  today,
+  localToday,
   type CalendarDate,
 } from "./calendarDate";
 
 const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"] as const;
 
 type CalendarProps = {
-  /** 選んでいる日 */
   value?: CalendarDate;
   onSelect: (date: CalendarDate) => void;
-  /** これより前の日は選べない */
   min?: CalendarDate;
   /** Esc を押したとき */
   onCancel?: () => void;
-  /** 開いたときに日付へフォーカスを移す */
   autoFocus?: boolean;
   "aria-label"?: string;
 };
 
-/**
- * 月のカレンダー（Figma の CALENDAR）。月曜始まり。
- * キーボード操作は WAI-ARIA の日付選択ダイアログの grid に従う
- * （←→ で日、↑↓ で週、PageUp・PageDown で月、Home・End で週の初めと終わり、Enter・Space で選ぶ、Esc で閉じる）
- */
+/** キーボード操作は WAI-ARIA の日付選択ダイアログの grid に従う */
 export function Calendar({ value, onSelect, min, onCancel, autoFocus = false, "aria-label": label }: CalendarProps) {
-  const [focused, setFocused] = useState<CalendarDate>(() => value ?? (min && min > today() ? min : today()));
+  const [focused, setFocused] = useState<CalendarDate>(() => value ?? (min && min > localToday() ? min : localToday()));
   const gridRef = useRef<HTMLTableElement>(null);
   const shouldFocus = useRef(autoFocus);
 
-  // キーボードで移動したら、移動先の日にフォーカスを移す
   useEffect(() => {
     if (!shouldFocus.current) return;
     gridRef.current?.querySelector<HTMLButtonElement>(`[data-date="${focused}"]`)?.focus();
@@ -70,7 +62,7 @@ export function Calendar({ value, onSelect, min, onCancel, autoFocus = false, "a
     action();
   };
 
-  const todayDate = today();
+  const todayDate = localToday();
 
   return (
     <div className={styles.root} role="group" aria-label={label}>

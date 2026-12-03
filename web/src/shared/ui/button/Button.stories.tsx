@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Figma の Btn / Color */
 export const Primary: Story = {};
-/** 右に矢印（Figma の IconPlace=Right） */
+/** Figma の IconPlace=Right */
 export const WithEndIcon: Story = { args: { endIcon: "arrow-right", children: "内容を確認する" } };
 export const SecondaryWithEndIcon: Story = { args: { variant: "secondary", endIcon: "arrow-right", children: "テキストテキスト" } };
 export const SmallWithEndIcon: Story = { args: { size: "small", endIcon: "arrow-right", children: "テキストテキスト" } };

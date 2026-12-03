@@ -39,7 +39,6 @@ export function Button({ variant, size, fullWidth, endIcon, loading = false, cla
 
 type ButtonLinkProps = ComponentProps<typeof Link> & CommonProps;
 
-/** ボタンの見た目をしたリンク（画面遷移だけを行う場合に使う） */
 export function ButtonLink({ variant, size, fullWidth, endIcon, className, children, ...props }: ButtonLinkProps) {
   return (
     <Link className={[button({ variant, size, fullWidth }), className].filter(Boolean).join(" ")} {...props}>

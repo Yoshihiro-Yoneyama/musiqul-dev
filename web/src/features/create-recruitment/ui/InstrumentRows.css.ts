@@ -4,12 +4,10 @@ import { vars } from "@/shared/ui/theme";
 // 値は Figma の Form（402:4310）、Selector / Conbination（402:4229）、a / add（402:3634）に合わせる
 export const rows = style({ display: "flex", flexDirection: "column", gap: vars.space["2"] });
 
-/** 楽器（425px）、人数（84px）と「人」、削除のボタンを 16px 間隔で並べる */
 export const row = style({ display: "flex", alignItems: "center", gap: vars.space["4"] });
 
 export const instrument = style({ width: "425px", maxWidth: "100%" });
 
-/** 人数（84px）と「人」（27px）の間は 4px */
 export const count = style({ display: "grid", gridTemplateColumns: "84px 27px", alignItems: "center", gap: vars.space["1"] });
 
 export const unit = style({ textAlign: "center", fontSize: vars.font.size14, color: vars.color.onPrimary });
@@ -32,7 +30,6 @@ export const removeButton = style({
   },
 });
 
-/** 「楽器を追加する」。Hover は背景 #3F3F3F */
 export const addButton = style({
   ...iconButton,
   alignSelf: "flex-start",

@@ -17,9 +17,9 @@ export const tag = recipe({
   },
   variants: {
     size: {
-      /** Figma の 16px（高さ 36px、× なしは 33px） */
+      /** Figma の 16px */
       medium: { padding: "5px 7px", fontSize: vars.font.size14, lineHeight: "21px" },
-      /** Figma の 14px（高さ 28px）。文字間隔は Figma どおり 0 */
+      /** Figma の 14px。文字間隔は Figma どおり 0 */
       small: { padding: "1px 5px", fontSize: vars.font.size12, lineHeight: "24px", letterSpacing: 0 },
     },
     removable: {
@@ -35,7 +35,6 @@ export const tag = recipe({
 
 export type TagVariants = NonNullable<RecipeVariants<typeof tag>>;
 
-/** × のボタン。Figma の Hover は不透明度 80% */
 export const removeButton = style({
   display: "inline-flex",
   padding: 0,

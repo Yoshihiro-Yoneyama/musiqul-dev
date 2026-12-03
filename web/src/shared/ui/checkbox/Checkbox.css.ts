@@ -10,7 +10,7 @@ const checkMark = (color: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.77273 14.7015L6.19318 11.2537L5 12.403L9.77273 17L20 7.14925L18.8068 6L9.77273 14.7015Z" fill="${color}" stroke="${color}" stroke-width="2"/></svg>`,
   )}")`;
 
-/** 文字とチェックボックスを並べる（Figma の Check + p） */
+/** Figma の Check + p */
 export const label = style({
   display: "inline-flex",
   alignItems: "center",
@@ -19,8 +19,7 @@ export const label = style({
   cursor: "pointer",
 });
 
-// 値は Figma の Check（160:969）に合わせる。オフは枠線 1px と灰色のチェックマーク、オンは枠線 2px と白のチェックマーク。
-// Hover は不透明度 80%（Hover1・Hover2）
+// 値は Figma の Check（160:969）と Hover1・Hover2 に合わせる
 export const checkbox = style({
   appearance: "none",
   flexShrink: 0,

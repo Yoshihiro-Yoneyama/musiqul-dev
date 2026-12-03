@@ -16,7 +16,7 @@ import {
 import { routes } from "@/shared/config";
 import { toFieldErrors, type FieldErrors } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
-import { today } from "@/shared/ui/calendar";
+import { localToday } from "@/shared/ui/calendar";
 import { CheckboxGroup } from "@/shared/ui/checkbox-group";
 import { DateField } from "@/shared/ui/date-field";
 import { Field } from "@/shared/ui/field";
@@ -33,7 +33,7 @@ import * as styles from "./RecruitmentForm.css";
 const options = <V extends string>(values: readonly V[], labels: Record<V, string>) =>
   values.map((value) => ({ value, label: labels[value] }));
 
-/** 募集の入力フォーム（Figma の募集の作成画面）。検証に通ったら下書きとして保存し、確認画面へ進む */
+/** Figma の募集の作成画面 */
 export function RecruitmentForm() {
   const draft = useDraft();
   if (draft === undefined) return null; // 下書きを読み込むまでは描画しない（入力欄の初期値がずれるため）
@@ -51,7 +51,7 @@ function RecruitmentFormContent({ draft }: { draft: NewRecruitment | null }) {
     const result = readRecruitmentForm(new FormData(form));
     if (!result.success) {
       setErrors(toFieldErrors(result.error));
-      // エラーの出た最初の項目へ移る（エラーの表示を待ってから探す）
+      // エラーの表示を待ってから探す
       requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid='true'], [data-invalid='true']")?.focus());
       return;
     }
@@ -98,7 +98,7 @@ function RecruitmentFormContent({ draft }: { draft: NewRecruitment | null }) {
                 {...control}
                 name="deadline"
                 placeholder="入力してください"
-                min={today()}
+                min={localToday()}
                 defaultValue={draft ? toDeadlineFieldValue(draft.deadline) : undefined}
               />
             )}

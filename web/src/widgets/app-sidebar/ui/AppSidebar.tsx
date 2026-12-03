@@ -5,7 +5,7 @@ import * as styles from "./AppSidebar.css";
 import { LogoutButton } from "./LogoutButton";
 import { NavLinks } from "./NavLinks";
 
-/** ログイン後の画面に共通のサイドメニュー（Figma の Side Menu） */
+/** Figma の Side Menu */
 export function AppSidebar() {
   return (
     <header className={styles.root}>

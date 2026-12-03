@@ -44,7 +44,6 @@ export const weekday = style({
   letterSpacing: "0.96px",
 });
 
-/** 日付（行の高さ 21px）。選んだ日は #BF2A37 の円（27px、行からはみ出す）と太字 */
 export const day = style({
   position: "relative",
   zIndex: 0,

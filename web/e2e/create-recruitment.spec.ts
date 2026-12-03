@@ -23,7 +23,6 @@ test("募集を入力・確認して作成し、ログアウトできる", async
     .click();
   await expect(page).toHaveTitle("メンバーを募集する | musiqul");
 
-  // 必須項目が空のまま送信するとエラーになる
   await page.getByRole("button", { name: "内容を確認する" }).click();
   await expect(page.getByText("コラボ名を入力してください")).toBeVisible();
   await expect(page.getByText("募集する楽器を1つ以上選んでください")).toBeVisible();
@@ -36,7 +35,6 @@ test("募集を入力・確認して作成し、ログアウトできる", async
   await page.getByRole("combobox", { name: "ジャンル（複数選択可）" }).click();
   await page.getByRole("option", { name: "ロック" }).click();
   await page.keyboard.press("Escape");
-  // 楽器と人数：1 行目を選び、行を足して消す
   await page.getByRole("combobox", { name: "1つめの楽器", exact: true }).selectOption("DRUM");
   await page.getByRole("combobox", { name: "1つめの楽器の人数" }).selectOption("1");
   await page.getByRole("button", { name: "楽器を追加する" }).click();
@@ -55,7 +53,6 @@ test("募集を入力・確認して作成し、ログアウトできる", async
   await expect(page.getByText("E2E テストの募集")).toBeVisible();
   await expect(page.getByText("ドラム 1人")).toBeVisible();
 
-  // 「修正する」で戻ると入力内容が残っている
   await page.getByRole("link", { name: "修正する" }).click();
   await expect(page.getByRole("textbox", { name: "コラボ名", exact: true })).toHaveValue("E2E テストの募集");
   await expect(page.getByRole("combobox", { name: "1つめの楽器", exact: true })).toHaveValue("DRUM");

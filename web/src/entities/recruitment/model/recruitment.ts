@@ -1,7 +1,4 @@
-/**
- * 募集（Recruitment）のモデル。
- * 列挙値と文字数の上限は API のドメインモデル（msq.musiqulapi.domain.model.collab.recruitment）に合わせる。
- */
+// 列挙値と文字数の上限は API のドメインモデル（msq.musiqulapi.domain.model.collab.recruitment）に合わせる
 
 export const INSTRUMENTS = [
   "VOCAL",
@@ -66,18 +63,18 @@ export const RECRUITMENT_LIMITS = {
   songTitleMaxLength: 500,
   artistMaxLength: 100,
   memoMaxLength: 2000,
-  /** 1 楽器あたりの募集人数の上限（API は Short。画面では現実的な値に絞る） */
+  /** API は Short まで受け付けるが、画面では現実的な値に絞る */
   instrumentCountMax: 99,
 } as const;
 
-/** 作成する募集の内容（オーナーはログイン中のプレイヤーとして API 側で決まる） */
+/** オーナーはログイン中のプレイヤーとして API 側で決まる */
 export type NewRecruitment = {
   name: string;
   songTitle: string;
   artist: string;
   genres: MusicGenre[];
   ownerInstruments: Instrument[];
-  /** 募集する楽器と人数（1 つ以上） */
+  /** 1 つ以上 */
   recruitedInstruments: Partial<Record<Instrument, number>>;
   requiredGenerations: Generation[];
   requiredGenders: GenderRequirement[];

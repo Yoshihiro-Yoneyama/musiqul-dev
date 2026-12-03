@@ -12,7 +12,6 @@ export const root = style({
   position: "sticky",
   top: vars.space["7"],
   alignSelf: "flex-start",
-  // Figma ではロゴの上が 36px、ロゴとボタンの間が 11px
   padding: "36px 40px 40px",
   borderRadius: "20px",
   backgroundColor: vars.color.surface,
@@ -22,7 +21,6 @@ export const root = style({
   },
 });
 
-/** Figma のロゴ（DotGothic16 の 16px、白） */
 export const brand = style({
   alignSelf: "center",
   fontFamily: vars.font.familyDisplay,
@@ -36,10 +34,9 @@ export const brand = style({
   },
 });
 
-/** ボタン 2 つの間は 16px、ボタンとメニューの間は 32px（Figma） */
 export const actions = style({ display: "flex", flexDirection: "column", gap: vars.space["4"], marginBottom: vars.space["6"] });
 
-/** サイドメニューのボタンは文字間隔が広い（Figma の 2.88px = 18%） */
+/** Figma の 2.88px = 18% */
 export const actionButton = style({ letterSpacing: "0.18em" });
 
 export const navList = style({
@@ -52,7 +49,7 @@ export const navList = style({
   listStyle: "none",
 });
 
-/** Figma の Menu（アイコンと a / li / 16px）。Hover は背景 #3F3F3F と文字 #ECECEC、選んでいる画面は太字 */
+/** Figma の Menu（アイコンと a / li / 16px） */
 export const navItem = style({
   display: "flex",
   alignItems: "center",

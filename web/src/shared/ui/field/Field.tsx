@@ -19,10 +19,7 @@ type FieldProps = {
   children: (control: FieldControlProps) => ReactNode;
 };
 
-/**
- * 1 つの入力項目（ラベル・必須表示・説明文・エラーメッセージ）。
- * 入力コントロールは children の関数で受け取り、渡された属性をそのまま付ける。
- */
+/** 入力コントロールは children の関数で受け取り、渡された属性をそのまま付ける */
 export function Field({ label, labelHidden = false, required, hint, error, children }: FieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;

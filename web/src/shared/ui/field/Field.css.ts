@@ -1,8 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "../theme";
 
-// 値は Figma の Form / Input / Dark（375:3838）、p / required（155:780）、p / error（155:1001）に合わせる。
-// ラベルと入力欄の間は 8px、入力欄とエラー文の間は 16px
+// 値は Figma の Form / Input / Dark（375:3838）、p / required（155:780）、p / error（155:1001）に合わせる
 export const root = style({
   display: "flex",
   flexDirection: "column",
@@ -13,7 +12,7 @@ export const root = style({
   minWidth: 0,
 });
 
-/** Figma の Body / Question。必須バッジとの間は 16px */
+/** Figma の Body / Question */
 export const label = style({
   display: "flex",
   alignItems: "center",
@@ -54,7 +53,6 @@ export const error = style({
   color: vars.color.danger,
 });
 
-/** 画面には出さず、読み上げだけに使う */
 export const visuallyHidden = style({
   position: "absolute",
   width: "1px",

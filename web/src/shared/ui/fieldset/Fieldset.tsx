@@ -13,7 +13,6 @@ type FieldsetProps = {
   children: ReactNode;
 };
 
-/** 複数の入力をまとめた 1 つの項目（チェックボックスの組、楽器ごとの人数など） */
 export function Fieldset({ legend, required, hint, error, layout = "stacked", children }: FieldsetProps) {
   const id = useId();
   const hintId = `${id}-hint`;

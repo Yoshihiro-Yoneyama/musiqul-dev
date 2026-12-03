@@ -11,7 +11,6 @@ type TagProps = Pick<TagVariants, "size"> & {
   className?: string;
 };
 
-/** 選んだ項目や条件を表すタグ（Figma の Tag） */
 export function Tag({ size, children, onRemove, removeLabel, className }: TagProps) {
   const removable = onRemove !== undefined;
   return (

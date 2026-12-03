@@ -10,7 +10,7 @@ type DateFieldProps = {
   name: string;
   defaultValue?: string;
   placeholder?: string;
-  /** これより前の日は選べない（YYYY-MM-DD） */
+  /** YYYY-MM-DD */
   min?: string;
   disabled?: boolean;
   /** Field から渡す属性（ラベル・説明文・エラーとの関連付け） */
@@ -21,7 +21,6 @@ type DateFieldProps = {
   "aria-invalid"?: true;
 };
 
-/** 日付の入力欄。押すとカレンダー（Figma の CALENDAR）が開き、日付を選ぶと閉じる */
 export function DateField({
   name,
   defaultValue,
@@ -41,7 +40,6 @@ export function DateField({
     triggerRef.current?.focus();
   };
 
-  // フォーカスがこの部品の外に出たら閉じる
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
   };

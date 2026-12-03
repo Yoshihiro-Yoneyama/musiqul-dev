@@ -12,14 +12,12 @@ function toUtc(date: CalendarDate): Date {
   return new Date(Date.UTC(year, month - 1, day));
 }
 
-/** YYYY-MM-DD の文字列を日付として読む。形式が違えば undefined */
 export function parseCalendarDate(value: string | undefined): CalendarDate | undefined {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
   return fromUtc(toUtc(value as CalendarDate)) === value ? (value as CalendarDate) : undefined;
 }
 
-/** 利用者の端末の今日 */
-export function today(): CalendarDate {
+export function localToday(): CalendarDate {
   const now = new Date();
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` as CalendarDate;
 }
@@ -40,7 +38,6 @@ export function addMonths(date: CalendarDate, months: number): CalendarDate {
   return fromUtc(target);
 }
 
-/** 月曜を週の初めとして、週の何日目か（0〜6） */
 function weekdayFromMonday(date: CalendarDate): number {
   return (toUtc(date).getUTCDay() + 6) % 7;
 }
@@ -61,10 +58,9 @@ export function monthWeeks(month: CalendarDate): CalendarDate[][] {
   return weeks;
 }
 
-/** 画面に出す形（2024/11/03） */
 export const formatCalendarDate = (date: CalendarDate) => date.replaceAll("-", "/");
 
-/** 見出しに出す形（11月 2024。Figma の CALENDAR に合わせる） */
+/** Figma の CALENDAR に合わせる */
 export const formatCalendarMonth = (date: CalendarDate) => `${Number(date.slice(5, 7))}月 ${date.slice(0, 4)}`;
 
 export const dayOfMonth = (date: CalendarDate) => Number(date.slice(8, 10));

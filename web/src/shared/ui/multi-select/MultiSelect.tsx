@@ -24,11 +24,7 @@ type MultiSelectProps<V extends string> = {
   "aria-invalid"?: true;
 };
 
-/**
- * 複数を選ぶセレクター（Figma の Selector / * / Multiple と Dropdown / All）。
- * 選んだ項目は × 付きのタグで並べ、値は hidden の input で送る。
- * キーボード操作は WAI-ARIA の combobox と listbox に従う（↑↓ で移動、Enter・Space で選ぶ・外す、Esc で閉じる）
- */
+/** キーボード操作は WAI-ARIA の combobox と listbox に従う */
 export function MultiSelect<V extends string>({
   name,
   options,
@@ -54,7 +50,6 @@ export function MultiSelect<V extends string>({
 
   const selectedOptions = options.filter((option) => selected.has(option.value));
 
-  // キーボードで移動した項目が一覧の中で隠れないようにする
   useEffect(() => {
     if (open && active >= 0) document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
   });
@@ -92,7 +87,6 @@ export function MultiSelect<V extends string>({
     action();
   };
 
-  // 入力欄のタグや余白を押しても一覧を開く（× とボタン自身は除く）
   const handleControlClick = (event: MouseEvent<HTMLDivElement>) => {
     if (disabled || (event.target as HTMLElement).closest("button")) return;
     document.getElementById(triggerId)?.focus();
@@ -100,7 +94,6 @@ export function MultiSelect<V extends string>({
     else openList(0);
   };
 
-  // フォーカスがこの部品の外に出たら閉じる
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) close();
   };

@@ -2,7 +2,6 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import storybook from "eslint-plugin-storybook";
 
-/** レイヤーごとの、ストーリーの title の先頭（正規表現） */
 const storyTitlePrefixes = {
   shared: "shared/(Tokens|Components)",
   entities: "entities",

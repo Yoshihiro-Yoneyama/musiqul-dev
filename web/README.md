@@ -127,6 +127,7 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 | `Tag / *` | `Tag` |
 | `p / status` | `StatusBadge` |
 | `p / required` | `RequiredBadge` |
+| `p / error` | `ErrorMessage` |
 | `Form / Input / *`、`Form / Selector / *` | `Field`（ラベル、必須バッジ、エラー文を付ける） |
 | `Search` | `SearchField` |
 | `CALENDAR` | `Calendar`、`DateField` |

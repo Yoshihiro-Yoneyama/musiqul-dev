@@ -6,9 +6,6 @@ document.documentElement.classList.add(...fontVariables.split(" "));
 
 const preview: Preview = {
   parameters: {
-    options: {
-      storySort: { order: ["shared", ["Tokens", "Components"], "entities", "features", "widgets", "pages"] },
-    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

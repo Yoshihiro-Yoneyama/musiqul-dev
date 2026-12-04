@@ -38,11 +38,6 @@ class SearchRecruitmentsQueryServiceTest : DatabaseTest() {
 
   private val owner: UUID by lazy {
     val id = UUID.randomUUID()
-    dsl.execute(
-      "insert into musiqul_command.player_account (player_id, email, password_hash) values (?, ?, 'x')",
-      id,
-      "$id@example.com",
-    )
     dsl.execute("insert into musiqul_command.player (player_id) values (?)", id)
     id
   }

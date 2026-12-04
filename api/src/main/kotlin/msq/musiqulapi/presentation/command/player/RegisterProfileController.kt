@@ -3,6 +3,7 @@ package msq.musiqulapi.presentation.command.player
 import msq.musiqulapi.application.command.player.RegisterProfileInput
 import msq.musiqulapi.application.command.player.RegisterProfileService
 import msq.musiqulapi.domain.model.util.Instrument
+import msq.musiqulapi.presentation.auth.playerId
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -18,7 +19,7 @@ class RegisterProfileController(private val service: RegisterProfileService) {
   fun register(@RequestBody request: RegisterProfileRequest, principal: Principal) {
     service.save(
       RegisterProfileInput(
-        playerId = UUID.fromString(principal.name),
+        playerId = principal.playerId(),
         name = request.name,
         birthYear = request.birthYear,
         birthYearPublic = request.birthYearPublic,

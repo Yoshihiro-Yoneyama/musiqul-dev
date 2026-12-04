@@ -8,4 +8,6 @@ interface CollabForSearchQueryRepository {
   fun updateEditableFields(id: UUID, fields: EditableRecruitmentFields)
 
   fun close(id: UUID)
+
+  fun saveOwnerName(playerId: UUID, name: String)
 }

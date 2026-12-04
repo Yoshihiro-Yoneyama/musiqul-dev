@@ -63,4 +63,15 @@ class CollabForSearchQueryRepositoryImpl(val dsl: DSLContext) : CollabForSearchQ
     DEADLINE to fields.deadline,
     MEMO to fields.memo,
   )
+
+  override fun saveOwnerName(playerId: UUID, name: String) {
+    dsl
+      .insertInto(PlayerSummaryTable.TABLE)
+      .set(PlayerSummaryTable.PLAYER_ID, playerId)
+      .set(PlayerSummaryTable.NAME, name)
+      .onConflict(PlayerSummaryTable.PLAYER_ID)
+      .doUpdate()
+      .set(PlayerSummaryTable.NAME, name)
+      .execute()
+  }
 }

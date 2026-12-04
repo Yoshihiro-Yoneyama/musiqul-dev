@@ -34,7 +34,7 @@ cd api && SERVER_PORT=34962 ./gradlew bootRun --args='--spring.profiles.active=l
 | GET | `/api/me` | 必要 | ログイン中の利用者（`{ playerId, profile }`）。プロフィールを登録していなければ `profile` は `null` |
 | PUT | `/api/me/profile` | 必要 | プロフィールを登録する（登録済みなら書き換える）。ボディは `{ name, birthYear, birthYearPublic, instruments, introduction }`。名前は 1〜20 文字、生まれた年は 1900 年から今年まで、楽器は 1 つ以上、自己紹介は 500 文字まで。合わなければ 400 |
 | POST | `/api/recruitments` | 必要 | 募集を作成し、`{ id }` を返す。オーナーはログイン中のプレイヤー |
-| GET | `/api/recruitments` | 必要 | 募集中で締め切り前の募集を、締切日の近い順に 20 件ずつ返す（`{ items, nextCursor }`）。絞り込みは `keyword`（コラボ名・曲名・アーティスト名の部分一致）、`genres`・`instruments`・`generations`・`genders`（同じ名前を複数渡すと、どれかが一致）。年齢と性別は、指定していない募集も含める。続きは `nextCursor` を `cursor` に渡す |
+| GET | `/api/recruitments` | 必要 | 募集中で締め切り前の募集を、締切日の近い順に 20 件ずつ返す（`{ items, nextCursor }`）。絞り込みは `keyword`（コラボ名・曲名・アーティスト名の部分一致）、`genres`・`instruments`・`generations`・`genders`（同じ名前を複数渡すと、どれかが一致）。年齢と性別は、指定していない募集も含める。続きは `nextCursor` を `cursor` に渡す。`ownerName` は募集者のプロフィールの名前（登録していなければ `null`） |
 
 - API のパスは `/api` で始めます
 - 未認証のリクエストは 401 を返します
@@ -192,6 +192,7 @@ flowchart LR
 
 - コマンド側のテーブルは `musiqul_command` スキーマ、リードモデルは `musiqul_query` スキーマにあります（マイグレーションは `db/migration`）
 - クエリ側は、集約を組み立てずにリードモデルを直接読みます
+- 募集の一覧（`musiqul_query.recruitment`）は `CollabForSearchProjector` が募集のイベントから作ります。募集者の名前（`musiqul_query.player_summary`）は、`OwnerNameProjector` がプロフィールを保存したイベント（`PlayerProfileSavedEvent`）から作り、一覧を読むときに募集者の ID で引きます。名前を変えると、すでにある募集の一覧の名前も変わります
 
 ## jOOQ のコード生成
 

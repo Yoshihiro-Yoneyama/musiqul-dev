@@ -39,10 +39,13 @@ export function RecruitmentCard({ recruitment, defaultOpen = false }: Recruitmen
       <h3 id={titleId} className={styles.title}>
         {headline(recruitment)}
       </h3>
-      <p className={styles.name}>
-        <Icon name="song-instrument" className={styles.nameIcon} label="コラボ名" />
-        {recruitment.name}
-      </p>
+      <div className={styles.people}>
+        {recruitment.ownerName && <p className={styles.owner}>{recruitment.ownerName}</p>}
+        <p className={styles.name}>
+          <Icon name="song-instrument" className={styles.nameIcon} label="コラボ名" />
+          {recruitment.name}
+        </p>
+      </div>
       {tagRows.length > 0 && (
         <div className={styles.tagRows}>
           {tagRows.map((labels) => (

@@ -26,6 +26,8 @@ data class SearchRecruitmentsOutput(val items: List<RecruitmentSummary>, val nex
 
 data class RecruitmentSummary(
   val id: UUID,
+  /** プロフィールを登録していない募集者なら null */
+  val ownerName: String?,
   val name: String,
   val songTitle: String,
   val artist: String,

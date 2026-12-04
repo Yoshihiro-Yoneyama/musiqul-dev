@@ -4,6 +4,7 @@ import { RecruitmentCard } from "./RecruitmentCard";
 
 const recruitment: RecruitmentListItem = {
   id: "00000000-0000-0000-0000-000000000001",
+  ownerName: "よしひろ",
   name: "ヨシヒロと愉快な仲間たち",
   songTitle: "ひょっこりひょうたんじま",
   artist: "",
@@ -37,7 +38,7 @@ export const Open: Story = { args: { defaultOpen: true } };
 
 export const WithoutSongTitleOrArtist: Story = {
   args: {
-    recruitment: { ...recruitment, songTitle: "", artist: "", genres: ["ROCK", "JAZZ"], requiredGenerations: [], requiredGenders: [], memo: "" },
+    recruitment: { ...recruitment, ownerName: null, songTitle: "", artist: "", genres: ["ROCK", "JAZZ"], requiredGenerations: [], requiredGenders: [], memo: "" },
     defaultOpen: true,
   },
 };

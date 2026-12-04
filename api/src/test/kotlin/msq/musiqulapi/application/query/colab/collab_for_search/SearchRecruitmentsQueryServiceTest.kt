@@ -9,6 +9,8 @@ import msq.musiqulapi.application.command.collab.recruit.RecruitCommandInput.Ins
 import msq.musiqulapi.application.command.collab.recruit.RecruitCommandInput.MusicGenreType
 import msq.musiqulapi.application.command.collab.recruit.RecruitCommandInput.RequiredGenderType
 import msq.musiqulapi.application.command.collab.recruit.RecruitCommandService
+import msq.musiqulapi.application.command.player.RegisterProfileInput
+import msq.musiqulapi.application.command.player.RegisterProfileService
 import msq.musiqulapi.domain.DomainEventId
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentClosedEvent
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentId
@@ -31,6 +33,8 @@ class SearchRecruitmentsQueryServiceTest : DatabaseTest() {
   @Autowired lateinit var recruitCommandService: RecruitCommandService
 
   @Autowired lateinit var projector: CollabForSearchProjector
+
+  @Autowired lateinit var registerProfileService: RegisterProfileService
 
   @Autowired lateinit var dsl: DSLContext
 
@@ -186,5 +190,20 @@ class SearchRecruitmentsQueryServiceTest : DatabaseTest() {
             id
         }.recruitedInstruments,
     )
+  }
+
+  @Test
+  fun 募集者の名前はプロフィールの名前で変えると一覧の名前も変わる() {
+    val id = recruit()
+    fun ownerName() = search().items.single { it.id == id }.ownerName
+    fun saveProfile(name: String) = registerProfileService.save(
+      RegisterProfileInput(owner, name, 1995, true, listOf(Instrument.GUITAR), ""),
+    )
+
+    assertNull(ownerName())
+    saveProfile("よしひろ")
+    assertEquals("よしひろ", ownerName())
+    saveProfile("よし")
+    assertEquals("よし", ownerName())
   }
 }

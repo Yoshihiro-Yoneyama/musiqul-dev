@@ -28,7 +28,7 @@ class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmen
   override fun search(input: SearchRecruitmentsInput): SearchRecruitmentsOutput {
     val records =
       dsl
-        .select(T.COLUMNS)
+        .select(T.COLUMNS + ownerName)
         .from(T.TABLE)
         .where(T.STATUS.eq(RecruitmentStatus.OPEN.name))
         .and(T.DEADLINE.gt(Instant.now()))
@@ -54,6 +54,15 @@ class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmen
       }
     return SearchRecruitmentsOutput(items, next)
   }
+
+  private val ownerName =
+    DSL
+      .field(
+        DSL
+          .select(PlayerSummaryTable.NAME)
+          .from(PlayerSummaryTable.TABLE)
+          .where(PlayerSummaryTable.PLAYER_ID.eq(T.QUALIFIED_OWNER_ID)),
+      ).`as`("owner_name")
 
   private fun keyword(keyword: String?): Condition {
     if (keyword.isNullOrBlank()) return noCondition()
@@ -99,6 +108,7 @@ class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmen
 
   private fun toSummary(r: Record) = RecruitmentSummary(
     id = r[T.RECRUITMENT_ID]!!,
+    ownerName = r.get(ownerName),
     name = r[T.NAME]!!,
     songTitle = r[T.SONG_TITLE]!!,
     artist = r[T.ARTIST]!!,

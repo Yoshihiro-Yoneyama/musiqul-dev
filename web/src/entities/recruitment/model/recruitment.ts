@@ -84,6 +84,8 @@ export type NewRecruitment = {
 
 export type RecruitmentListItem = {
   id: string;
+  /** 募集者がプロフィールを登録していなければ null */
+  ownerName: string | null;
   name: string;
   songTitle: string;
   artist: string;

@@ -96,4 +96,7 @@ export type RecruitmentListItem = {
   requiredGenders: GenderRequirement[];
   deadline: Date;
   memo: string;
+  mine: boolean;
+  /** 自分が承認待ちか参加中の応募をしているか */
+  applied: boolean;
 };

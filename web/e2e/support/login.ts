@@ -14,15 +14,24 @@ export async function loginWithGoogle(page: Page, email: string) {
     page.waitForEvent("popup"),
     page.getByRole("button", { name: "Google でログイン" }).click(),
   ]);
-  await popup.waitForLoadState();
+  // 利用者の一覧が描かれてから、同じメールアドレスの利用者がいるかを見る（先に見ると、いても別の利用者を作ってしまう）
+  const addAccount = popup.getByRole("button", { name: "Add new account" });
+  await addAccount.waitFor();
   const existing = popup.getByText(email, { exact: true });
   if (await existing.isVisible()) {
     await existing.click();
   } else {
-    await popup.getByRole("button", { name: "Add new account" }).click();
-    await popup.locator("#email-input").fill(email);
+    // ポップアップの JavaScript が動き出す前に押すと何も起きないので、入力欄が出るまで押し直す
+    const emailInput = popup.locator("#email-input");
+    await expect(async () => {
+      if (!(await emailInput.isVisible())) await addAccount.click();
+      await expect(emailInput).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: 15_000 });
+    await emailInput.fill(email);
     await popup.locator("#sign-in").click();
   }
+  // ログインが済むと、アプリがホームか登録の画面へ移す。それより先にほかの画面へ移ると、あとから上書きされる
+  await page.waitForURL((url) => url.pathname !== "/login");
 }
 
 export async function registerProfile(page: Page, name = "E2E の利用者") {

@@ -1,4 +1,4 @@
-import { request } from "@/shared/api";
+import { HttpError, request } from "@/shared/api";
 import type {
   GenderRequirement,
   Generation,
@@ -16,8 +16,10 @@ export type RecruitmentSearchQuery = {
 };
 
 /** GET /api/recruitments のレスポンス（API の SearchRecruitmentsResponse） */
+type RecruitmentItemResponse = Omit<RecruitmentListItem, "deadline"> & { deadline: string };
+
 type SearchRecruitmentsResponse = {
-  items: (Omit<RecruitmentListItem, "deadline"> & { deadline: string })[];
+  items: RecruitmentItemResponse[];
   nextCursor: string | null;
 };
 
@@ -37,7 +39,19 @@ export async function fetchRecruitments(
   const search = params.size > 0 ? `?${params}` : "";
   const response = await request<SearchRecruitmentsResponse>(`/api/recruitments${search}`, { signal });
   return {
-    items: response.items.map((item) => ({ ...item, deadline: new Date(item.deadline) })),
+    items: response.items.map(toListItem),
     nextCursor: response.nextCursor,
   };
+}
+
+const toListItem = (item: RecruitmentItemResponse): RecruitmentListItem => ({ ...item, deadline: new Date(item.deadline) });
+
+/** 募集中で締め切り前の募集を 1 件。締め切った・ない募集なら null */
+export async function fetchRecruitment(id: string, signal?: AbortSignal): Promise<RecruitmentListItem | null> {
+  try {
+    return toListItem(await request<RecruitmentItemResponse>(`/api/recruitments/${encodeURIComponent(id)}`, { signal }));
+  } catch (cause) {
+    if (cause instanceof HttpError && cause.status === 404) return null;
+    throw cause;
+  }
 }

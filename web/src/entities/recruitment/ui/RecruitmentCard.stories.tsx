@@ -18,6 +18,8 @@ const recruitment: RecruitmentListItem = {
   requiredGenerations: ["TEEN", "TWENTIES", "THIRTIES"],
   requiredGenders: ["MALE_ONLY", "FEMALE_ONLY", "OTHER"],
   deadline: new Date("2024-12-31T14:59:59Z"),
+  mine: false,
+  applied: false,
   memo: "親譲りの無鉄砲で小供の時から損ばかりしている。小学校に居る時分学校の二階から飛び降りて一週間ほど腰を抜かした事がある。なぜそんな無闇をしたと聞く人があるかも知れぬ。別段深い理由でもない。新築の二階から首を出していたら、同級生の一人が冗談に、",
 };
 
@@ -42,3 +44,9 @@ export const WithoutSongTitleOrArtist: Story = {
     defaultOpen: true,
   },
 };
+
+export const Applied: Story = { args: { recruitment: { ...recruitment, applied: true } } };
+export const Mine: Story = { args: { recruitment: { ...recruitment, mine: true } } };
+
+/** Figma の応募の画面のカード（Application Confirmed / Card） */
+export const ApplyVariant: Story = { args: { variant: "apply" } };

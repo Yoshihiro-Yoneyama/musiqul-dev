@@ -27,6 +27,8 @@ data class MyApplication(
   val name: String,
   val songTitle: String,
   val artist: String,
+  /** 募集者（リーダー）の名前。プロフィールを登録していなければ null */
+  val ownerName: String?,
   val instrument: Instrument,
   val status: MyApplicationStatus,
   val appliedAt: Instant,

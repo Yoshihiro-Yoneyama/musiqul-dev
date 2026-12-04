@@ -9,11 +9,13 @@ type DialogProps = {
   title: string;
   /** × と Esc で閉じたときも呼ぶ */
   onClose: () => void;
+  /** confirm は確かめるだけのポップアップ（Figma の Delete Confirmed）。見出しを文として中央に置く */
+  layout?: "form" | "confirm";
   children: ReactNode;
 };
 
 /** 画面の上に開くポップアップ（Figma の Popup）。ブラウザの dialog を使い、開いている間はほかの部分を操作できない */
-export function Dialog({ open, title, onClose, children }: DialogProps) {
+export function Dialog({ open, title, onClose, layout = "form", children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -25,8 +27,8 @@ export function Dialog({ open, title, onClose, children }: DialogProps) {
   }, [open]);
 
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby={titleId} onClose={onClose}>
-      <h2 id={titleId} className={styles.title}>
+    <dialog ref={ref} className={styles.dialog[layout]} aria-labelledby={titleId} onClose={onClose}>
+      <h2 id={titleId} className={styles.title[layout]}>
         {title}
       </h2>
       <button type="button" className={styles.close} aria-label="閉じる" onClick={onClose}>

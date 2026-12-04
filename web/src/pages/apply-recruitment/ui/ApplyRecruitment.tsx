@@ -55,10 +55,10 @@ export function ApplyRecruitment({ recruitmentId }: { recruitmentId: string }) {
       {applied ? (
         <Completion
           title="応募が完了しました！"
-          description="募集者が応募を確認するまで、お待ちください。"
+          description="応募状況は「応募/参加バンド一覧」から確認できます。"
           nextAction={
-            <ButtonLink href={routes.home} variant="secondary" font="body">
-              ホームへ
+            <ButtonLink href={routes.myApplications} variant="secondary" font="body">
+              応募/参加バンド一覧へ
             </ButtonLink>
           }
         />

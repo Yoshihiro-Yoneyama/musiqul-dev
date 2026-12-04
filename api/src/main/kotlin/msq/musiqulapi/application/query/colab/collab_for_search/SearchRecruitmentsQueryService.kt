@@ -10,6 +10,8 @@ import java.util.UUID
 
 interface SearchRecruitmentsQueryService {
   fun search(input: SearchRecruitmentsInput): SearchRecruitmentsOutput
+
+  fun findOpenNow(id: UUID, viewer: UUID): RecruitmentSummary?
 }
 
 data class SearchRecruitmentsInput(
@@ -19,6 +21,7 @@ data class SearchRecruitmentsInput(
   val generations: Set<Generation> = emptySet(),
   val genders: Set<Gender> = emptySet(),
   val after: SearchCursor? = null,
+  val viewer: UUID? = null,
   val limit: Int = 20,
 )
 
@@ -38,6 +41,9 @@ data class RecruitmentSummary(
   val requiredGenders: List<Gender>,
   val deadline: Instant,
   val memo: String,
+  val mine: Boolean,
+  /** 見ている利用者が、承認待ちか参加中の応募をしているか */
+  val applied: Boolean,
 )
 
 data class SearchCursor(val deadline: Instant, val id: UUID) {

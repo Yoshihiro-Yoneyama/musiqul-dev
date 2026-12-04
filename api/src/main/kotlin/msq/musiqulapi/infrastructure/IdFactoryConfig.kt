@@ -1,6 +1,7 @@
 package msq.musiqulapi.infrastructure
 
 import msq.musiqulapi.domain.DomainEventId
+import msq.musiqulapi.domain.model.collab.application.ApplicationId
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentId
 import msq.musiqulapi.domain.model.player.PlayerId
 import msq.musiqulapi.lib.IdFactory
@@ -21,6 +22,9 @@ class IdFactoryConfig {
 
   @Bean
   fun recruitmentIdFactory(): IdFactory<RecruitmentId> = uuidFactory(RecruitmentId::from)
+
+  @Bean
+  fun applicationIdFactory(): IdFactory<ApplicationId> = uuidFactory(ApplicationId::from)
 
   @Bean
   fun playerIdFactory(): IdFactory<PlayerId> = uuidFactory(PlayerId::from)

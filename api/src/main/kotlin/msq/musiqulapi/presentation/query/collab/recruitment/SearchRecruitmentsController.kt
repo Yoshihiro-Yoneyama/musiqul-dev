@@ -8,9 +8,13 @@ import msq.musiqulapi.domain.model.util.Gender
 import msq.musiqulapi.domain.model.util.Generation
 import msq.musiqulapi.domain.model.util.Instrument
 import msq.musiqulapi.domain.model.util.MusicGenre
+import msq.musiqulapi.presentation.auth.playerId
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import java.security.Principal
 import java.time.Instant
 import java.util.UUID
 
@@ -24,6 +28,7 @@ class SearchRecruitmentsController(val queryService: SearchRecruitmentsQueryServ
     @RequestParam(defaultValue = "") generations: List<String>,
     @RequestParam(defaultValue = "") genders: List<String>,
     @RequestParam cursor: String?,
+    principal: Principal,
   ): SearchRecruitmentsResponse {
     val output =
       queryService.search(
@@ -34,6 +39,7 @@ class SearchRecruitmentsController(val queryService: SearchRecruitmentsQueryServ
           generations = generations.filter(String::isNotEmpty).map(Generation::valueOf).toSet(),
           genders = genders.filter(String::isNotEmpty).map(Gender::valueOf).toSet(),
           after = cursor?.let(SearchCursor::decode),
+          viewer = principal.playerId(),
         ),
       )
     return SearchRecruitmentsResponse(
@@ -41,6 +47,16 @@ class SearchRecruitmentsController(val queryService: SearchRecruitmentsQueryServ
       output.next?.encode(),
     )
   }
+
+  @GetMapping("/api/recruitments/{id}")
+  fun find(
+    @PathVariable id: UUID,
+    principal: Principal,
+  ): ResponseEntity<SearchRecruitmentsResponse.Item> =
+    queryService.findOpenNow(id, principal.playerId())?.let {
+      ResponseEntity.ok(SearchRecruitmentsResponse.Item.from(it))
+    }
+      ?: ResponseEntity.notFound().build()
 }
 
 data class SearchRecruitmentsResponse(val items: List<Item>, val nextCursor: String?) {
@@ -57,6 +73,8 @@ data class SearchRecruitmentsResponse(val items: List<Item>, val nextCursor: Str
     val requiredGenders: List<Gender>,
     val deadline: Instant,
     val memo: String,
+    val mine: Boolean,
+    val applied: Boolean,
   ) {
     companion object {
       fun from(summary: RecruitmentSummary) = Item(
@@ -78,6 +96,8 @@ data class SearchRecruitmentsResponse(val items: List<Item>, val nextCursor: Str
         requiredGenders = summary.requiredGenders,
         deadline = summary.deadline,
         memo = summary.memo,
+        mine = summary.mine,
+        applied = summary.applied,
       )
     }
   }

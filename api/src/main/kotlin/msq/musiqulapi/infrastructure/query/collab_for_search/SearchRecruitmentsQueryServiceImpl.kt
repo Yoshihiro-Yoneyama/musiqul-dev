@@ -5,33 +5,45 @@ import msq.musiqulapi.application.query.colab.collab_for_search.SearchCursor
 import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsInput
 import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsOutput
 import msq.musiqulapi.application.query.colab.collab_for_search.SearchRecruitmentsQueryService
+import msq.musiqulapi.domain.model.collab.application.ApplicationStatus
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentStatus
 import msq.musiqulapi.domain.model.util.Gender
 import msq.musiqulapi.domain.model.util.Generation
 import msq.musiqulapi.domain.model.util.Instrument
 import msq.musiqulapi.domain.model.util.MusicGenre
+import msq.musiqulapi.infrastructure.query.application.ApplicationForListTable
 import org.jooq.Condition
 import org.jooq.DSLContext
 import org.jooq.Field
 import org.jooq.Record
 import org.jooq.impl.DSL
 import org.jooq.impl.DSL.condition
+import org.jooq.impl.DSL.name
 import org.jooq.impl.DSL.noCondition
 import org.jooq.impl.DSL.row
 import org.jooq.impl.DSL.`val`
+import org.jooq.impl.SQLDataType
 import org.springframework.stereotype.Repository
 import java.time.Instant
+import java.util.UUID
 import msq.musiqulapi.infrastructure.query.collab_for_search.RecruitmentForSearchTable as T
 
 @Repository
 class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmentsQueryService {
+  override fun findOpenNow(id: UUID, viewer: UUID): RecruitmentSummary? = dsl
+    .select(columns(viewer))
+    .from(T.TABLE)
+    .where(openNow())
+    .and(T.RECRUITMENT_ID.eq(id))
+    .fetchOne()
+    ?.let(::toSummary)
+
   override fun search(input: SearchRecruitmentsInput): SearchRecruitmentsOutput {
     val records =
       dsl
-        .select(T.COLUMNS + ownerName)
+        .select(columns(input.viewer))
         .from(T.TABLE)
-        .where(T.STATUS.eq(RecruitmentStatus.OPEN.name))
-        .and(T.DEADLINE.gt(Instant.now()))
+        .where(openNow())
         .and(keyword(input.keyword))
         .and(overlaps(T.GENRES, input.genres.map { it.name }))
         .and(hasAnyKey(T.RECRUITED_INSTRUMENTS, input.instruments.map { it.name }))
@@ -53,6 +65,44 @@ class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmen
         null
       }
     return SearchRecruitmentsOutput(items, next)
+  }
+
+  private fun openNow(): Condition =
+    T.STATUS.eq(RecruitmentStatus.OPEN.name).and(T.DEADLINE.gt(Instant.now()))
+
+  private val mine = DSL.field(name("mine"), SQLDataType.BOOLEAN)
+  private val applied = DSL.field(name("applied"), SQLDataType.BOOLEAN)
+
+  private fun columns(viewer: UUID?): List<Field<*>> {
+    val isMine =
+      if (viewer ==
+        null
+      ) {
+        DSL.inline(false)
+      } else {
+        DSL.field(T.QUALIFIED_OWNER_ID.eq(viewer))
+      }
+    val hasApplied =
+      if (viewer == null) {
+        DSL.inline(false)
+      } else {
+        DSL.field(
+          DSL.exists(
+            DSL
+              .selectOne()
+              .from(ApplicationForListTable.TABLE)
+              .where(ApplicationForListTable.RECRUITMENT_ID.eq(T.QUALIFIED_RECRUITMENT_ID))
+              .and(ApplicationForListTable.APPLICANT_ID.eq(viewer))
+              .and(
+                ApplicationForListTable.STATUS.`in`(
+                  ApplicationStatus.PENDING.name,
+                  ApplicationStatus.APPROVED.name,
+                ),
+              ),
+          ),
+        )
+      }
+    return T.COLUMNS + ownerName + isMine.`as`(mine) + hasApplied.`as`(applied)
   }
 
   private val ownerName =
@@ -123,5 +173,7 @@ class SearchRecruitmentsQueryServiceImpl(val dsl: DSLContext) : SearchRecruitmen
     requiredGenders = r[T.REQUIRED_GENDERS]!!.map(Gender::valueOf),
     deadline = r.get(T.DEADLINE, Instant::class.java),
     memo = r[T.MEMO]!!,
+    mine = r[mine] == true,
+    applied = r[applied] == true,
   )
 }

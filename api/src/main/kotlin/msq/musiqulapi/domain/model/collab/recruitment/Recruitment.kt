@@ -27,6 +27,38 @@ sealed interface Recruitment {
   val deleted: Boolean
 
   companion object {
+    fun reconstruct(
+      id: RecruitmentId,
+      owner: PlayerId,
+      ownerInstruments: List<Instrument>,
+      songTitle: SongTitle,
+      artist: Artist,
+      name: RecruitmentName,
+      genres: List<MusicGenre>,
+      deadline: DeadLine,
+      requiredGenerations: Set<Generation>,
+      requiredGenders: Set<Gender>,
+      recruitedInstruments: RequiredInstrumentsAndCounts,
+      memo: Memo,
+      recruitmentStatus: RecruitmentStatus,
+      deleted: Boolean,
+    ): Recruitment = Data(
+      emptyList(),
+      id,
+      owner,
+      ownerInstruments,
+      songTitle,
+      artist,
+      name,
+      genres,
+      deadline,
+      requiredGenerations,
+      requiredGenders,
+      recruitedInstruments,
+      memo,
+      recruitmentStatus,
+      deleted,
+    )
 
     fun recruit(
       eventIdFactory: IdFactory<DomainEventId>,

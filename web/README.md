@@ -14,13 +14,14 @@ musiqul のフロントエンドです。Next.js（App Router）で作り、ア�
 | `npm run storybook` | shared/ui などのコンポーネントを Storybook で確認する |
 | `npm run test:e2e` | E2E テスト（`make dev` で起動した環境に対して実行する） |
 
-ログインが必要な E2E テストは、アカウントを環境変数で指定したときだけ実行します。`make db-reset` で投入されるテスト用アカウント（`db/seed/`、一覧は `db/README.md`）を使えます。
+ログインは Firebase Authentication（Google）で行います。`make dev` で起動する firebase（Firebase Authentication の Emulator、`:34964`）が本物の Google の代わりになり、ログインのポップアップで好きなメールアドレスの利用者を作れます。E2E テストもこのポップアップを操作し、テストごとに新しい利用者を作ります（`e2e/support/login.ts`）。
 
-```bash
-E2E_LOGIN_EMAIL=test@example.com E2E_LOGIN_PASSWORD=password123 npm run test:e2e
-```
-
-API の URL は `NEXT_PUBLIC_API_BASE_URL` で変更できます（既定値は `http://localhost:34962`）。
+| 環境変数 | 既定値 | 内容 |
+|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:34962` | API の URL |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | `demo-musiqul` | Firebase のプロジェクト ID。`demo-` で始まる間は Emulator を使う |
+| `NEXT_PUBLIC_FIREBASE_API_KEY`・`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Emulator 用の値 | 本物のプロジェクトでは、Firebase のコンソールの Web アプリの設定の値を渡す |
+| `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` | `http://localhost:34964` | Emulator の URL |
 
 ## ディレクトリ構成
 

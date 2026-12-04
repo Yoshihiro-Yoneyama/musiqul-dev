@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { loginWithGoogle, registerProfile, uniqueEmail } from "./support/login";
 
 test.describe("ログイン", () => {
   test("未ログインで画面を開くとログイン画面へ移動する", async ({ page }) => {
@@ -8,19 +9,33 @@ test.describe("ログイン", () => {
     await expect(page.getByRole("heading", { level: 1, name: "ログイン" })).toBeVisible();
   });
 
-  test("未入力で送信すると、項目ごとにエラーを表示する", async ({ page }) => {
-    await page.goto("/login");
-    await page.getByRole("button", { name: "ログイン" }).click();
-    await expect(page.getByText("メールアドレスを入力してください")).toBeVisible();
-    await expect(page.getByText("パスワードを入力してください")).toBeVisible();
-  });
+  test("初めてのログインではプロフィールを登録してから使え、2回目からはホームへ進む", async ({ page }) => {
+    const email = uniqueEmail();
+    await loginWithGoogle(page, email);
+    await expect(page).toHaveURL(/\/profile\/register$/);
+    await expect(page).toHaveTitle("プロフィールの登録 | musiqul");
 
-  test("メールアドレスとパスワードが正しくないとエラーを表示する", async ({ page }) => {
-    await page.goto("/login");
-    await page.getByLabel("メールアドレス", { exact: true }).fill("nobody@example.com");
-    await page.getByLabel("パスワード", { exact: true }).fill("wrong-password");
-    await page.getByRole("button", { name: "ログイン" }).click();
-    await expect(page.getByText("メールアドレスまたはパスワードが正しくありません。")).toBeVisible();
+    // プロフィールが済むまでは、ほかの画面を開いても登録の画面へ戻る
+    await page.goto("/collab/recruitment");
+    await expect(page).toHaveURL(/\/profile\/register$/);
+
+    await page.getByRole("button", { name: "登録する" }).click();
+    await expect(page.getByText("ユーザー名を入力してください")).toBeVisible();
+    await expect(page.getByText("生まれた年を入力してください")).toBeVisible();
+    await expect(page.getByText("担当可能楽器を1つ以上選んでください")).toBeVisible();
+    await page.getByRole("textbox", { name: "生まれた年" }).fill("1800");
+    await page.getByRole("button", { name: "登録する" }).click();
+    await expect(page.getByText(/生まれた年は1900年から\d{4}年までで入力してください/)).toBeVisible();
+
+    await registerProfile(page);
+    await page.goto("/collab/recruitment");
+    await expect(page).toHaveTitle("メンバーを募集する | musiqul");
+
+    await page.getByRole("button", { name: "ログアウト" }).click();
     await expect(page).toHaveURL(/\/login$/);
+
+    await loginWithGoogle(page, email);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveTitle("ホーム | musiqul");
   });
 });

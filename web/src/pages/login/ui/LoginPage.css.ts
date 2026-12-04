@@ -27,3 +27,7 @@ export const logo = style({
   letterSpacing: vars.font.letterSpacing,
   color: vars.color.textStrong,
 });
+
+export const login = style({ display: "flex", flexDirection: "column", alignItems: "center", gap: vars.space["5"] });
+
+export const googleMark = style({ marginRight: vars.space["2"] });

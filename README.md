@@ -28,8 +28,19 @@ flowchart LR
 ## 必要なもの
 
 - Docker（Docker Compose v2）
-- JDK 17 以上（Gradle 9 の実行に必要）：`make jooq-generate`（`make db-reset` に含まれる）と、ホストで api のビルドやテストを実行するときに使います。Gradle が toolchain の JDK 25 を自動でダウンロードします
-- Node.js 22.13 以上：ホストで web の lint や E2E テストを実行するときに使います
+- [mise](https://mise.jdx.dev/)：ホストで使う JDK と Node.js の版をそろえます。版はリポジトリの直下の `mise.toml` に書いてあり（JDK は Temurin 25、Node.js は 26）、CI も同じファイルを読みます
+
+JDK は `make jooq-generate`（`make db-reset` に含まれる）と、ホストで api のビルドやテストを実行するときに使います。Node.js は、ホストで web の lint や E2E テストを実行するときと、パッケージを足すときに使います。パッケージは Node.js 26 の npm で足してください（`package-lock.json` を CI と同じ npm で書くため）。
+
+mise を入れたら、リポジトリで 1 回だけ次を実行します。以降はリポジトリのディレクトリに入ると、自動でこの版が使われます。
+
+```bash
+curl https://mise.run | sh   # mise を入れる（ほかの入れ方は mise の説明を参照）
+# シェルで mise を有効にする（bash の例。zsh などは mise の説明を参照）
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
+mise trust     # このリポジトリの mise.toml を信頼する
+mise install   # mise.toml の JDK と Node.js を入れる
+```
 
 アプリケーションの実行（api と web）は Docker のコンテナで行うので、JDK と Node.js がなくても動かせます。
 

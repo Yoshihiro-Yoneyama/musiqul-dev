@@ -1,0 +1,6 @@
+# 手元と CI で使う Node と Java の版（mise で入れる。手順は README.md の「必要なもの」）
+[tools]
+# docker-compose.yml の web と firebase のイメージ（node:26）と同じ版にする
+node = "26"
+# api の build.gradle.kts の jvmToolchain(25) と同じ版にする
+java = "temurin-25"

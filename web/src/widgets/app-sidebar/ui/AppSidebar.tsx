@@ -4,6 +4,7 @@ import { ButtonLink } from "@/shared/ui/button";
 import * as styles from "./AppSidebar.css";
 import { LogoutButton } from "./LogoutButton";
 import { NavLinks } from "./NavLinks";
+import { ProfileButton } from "./ProfileButton";
 
 /** Figma の Side Menu */
 export function AppSidebar() {
@@ -20,6 +21,7 @@ export function AppSidebar() {
           メンバーに応募する
         </ButtonLink>
         <NavLinks />
+        <ProfileButton />
       </nav>
       <LogoutButton />
     </header>

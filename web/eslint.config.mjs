@@ -20,11 +20,12 @@ export default defineConfig([
     rules: {
       "no-restricted-syntax": [
         "error",
-        {
+        // args などの中の title（部品の見出しなど）は対象にせず、meta の直下の title だけを調べる
+        ...["> TSSatisfiesExpression > ObjectExpression", "> ObjectExpression"].map((path) => ({
           // セレクターの正規表現の中では / を書けないので \u002F にする
-          selector: `Property[key.name='title'][value.type='Literal']:not([value.value=/^${`${prefix}/`.replaceAll("/", "\\u002F")}/])`,
+          selector: `VariableDeclarator[id.name='meta'] ${path} > Property[key.name='title'][value.type='Literal']:not([value.value=/^${`${prefix}/`.replaceAll("/", "\\u002F")}/])`,
           message: `src/${layer} のストーリーの title は ${prefix}/ で始める（web/README.md の「デザインシステム」）`,
-        },
+        })),
       ],
     },
   })),

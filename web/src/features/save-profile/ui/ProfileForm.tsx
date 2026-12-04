@@ -17,12 +17,13 @@ import * as styles from "./ProfileForm.css";
 
 const instrumentOptions = INSTRUMENTS.map((value) => ({ value, label: instrumentLabels[value] }));
 
-type ProfileFormProps = {
-  submitLabel: string;
-  onSaved: () => void;
-};
+type ProfileFormProps = { initialProfile?: PlayerProfile; onSaved: () => void } & (
+  | { variant: "page" }
+  | { variant: "dialog"; onCancel: () => void }
+);
 
-export function ProfileForm({ submitLabel, onSaved }: ProfileFormProps) {
+export function ProfileForm(props: ProfileFormProps) {
+  const { initialProfile, onSaved } = props;
   const [isPending, startTransition] = useTransition();
   const [errors, setErrors] = useState<FieldErrors<PlayerProfile>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -53,12 +54,12 @@ export function ProfileForm({ submitLabel, onSaved }: ProfileFormProps) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate aria-label="プロフィール">
+    <form className={styles.form[props.variant]} onSubmit={handleSubmit} noValidate aria-label="プロフィール">
       <div className={styles.fields}>
         {formError && <ErrorMessage>{formError}</ErrorMessage>}
         <div className={styles.narrow}>
           <Field label="ユーザー名" required error={errors.name}>
-            {(control) => <TextInput {...control} name="name" tone="light" size="small" placeholder="入力してください" />}
+            {(control) => <TextInput {...control} name="name" tone="light" size="small" placeholder="入力してください" defaultValue={initialProfile?.name} />}
           </Field>
         </div>
         <div>
@@ -66,12 +67,12 @@ export function ProfileForm({ submitLabel, onSaved }: ProfileFormProps) {
             <div className={styles.narrow}>
               <Field label="生まれた年" required error={errors.birthYear}>
                 {(control) => (
-                  <TextInput {...control} name="birthYear" tone="light" size="small" inputMode="numeric" placeholder="1992" />
+                  <TextInput {...control} name="birthYear" tone="light" size="small" inputMode="numeric" placeholder="1992" defaultValue={initialProfile?.birthYear} />
                 )}
               </Field>
             </div>
             <div className={styles.publicCheck}>
-              <Checkbox name="birthYearPublic" label="公開する" defaultChecked />
+              <Checkbox name="birthYearPublic" label="公開する" defaultChecked={initialProfile?.birthYearPublic ?? true} />
             </div>
           </div>
           <p className={styles.note}>
@@ -91,17 +92,29 @@ export function ProfileForm({ submitLabel, onSaved }: ProfileFormProps) {
                 tagPlacement="below"
                 placeholder="選択してください"
                 options={instrumentOptions}
+                defaultValues={initialProfile?.instruments}
               />
             )}
           </Field>
         </div>
         <Field label="自己紹介" error={errors.introduction}>
-          {(control) => <TextArea {...control} name="introduction" tone="light" placeholder="入力してください" />}
+          {(control) => <TextArea {...control} name="introduction" tone="light" placeholder="入力してください" defaultValue={initialProfile?.introduction} />}
         </Field>
       </div>
-      <Button type="submit" loading={isPending}>
-        {submitLabel}
-      </Button>
+      {props.variant === "page" ? (
+        <Button type="submit" loading={isPending}>
+          登録する
+        </Button>
+      ) : (
+        <div className={styles.dialogActions}>
+          <Button variant="secondary" size="small" className={styles.dialogButton} onClick={props.onCancel} disabled={isPending}>
+            キャンセル
+          </Button>
+          <Button type="submit" size="small" className={styles.dialogButton} loading={isPending}>
+            保存する
+          </Button>
+        </div>
+      )}
     </form>
   );
 }

@@ -139,22 +139,28 @@ Storybook の `title` は、ファイルを置いたレイヤー名で始めま�
 ```mermaid
 sequenceDiagram
   participant B as ブラウザ
+  participant F as Firebase<br/>（手元では Emulator）
   participant P as proxy<br/>（src/app/proxy）
   participant A as api
 
-  B->>A: POST /api/login
+  B->>F: Google のログイン（ポップアップ）
+  F-->>B: ID トークン
+  B->>A: POST /api/auth/firebase { idToken }
   A-->>B: { headerName, token }<br/>Set-Cookie: SESSION（api のオリジン）
   B->>B: トークンを Cookie msq_csrf に保存（web のオリジン）
 
   B->>P: 画面を開く（Cookie: msq_csrf）
   P-->>B: msq_csrf がなければ /login へリダイレクト
+  B->>A: GET /api/me（ProfileGate）
+  A-->>B: profile が null なら /profile/register へ
 
   B->>A: POST /api/recruitments<br/>Cookie: SESSION、X-CSRF-TOKEN ヘッダー
   A-->>B: 200 { id } または 401
   B->>B: 401 なら msq_csrf を消して /login へ
 ```
 
-1. `POST /api/login` に成功すると、API がセッションを作り `{ headerName, token }`（CSRF トークン）を返す
+1. Google のポップアップでログインし（`loginWithGoogle`）、Firebase の ID トークンを `POST /api/auth/firebase` に送る。成功すると、API がセッションを作り `{ headerName, token }`（CSRF トークン）を返す。ブラウザの Firebase のログインはすぐに終え、ログインの状態は API のセッションだけで持つ
 2. web はこのトークンを Cookie（`msq_csrf`）に保存し、POST などのリクエストのヘッダーに付ける
 3. proxy はこの Cookie の有無でログイン済みかどうかを判定し、未ログインならログイン画面へ移動させる。proxy はセッションの有効性までは確認しない
-4. API が 401 を返したら、`request()`（`@/shared/api`）が Cookie を消して `UnauthorizedError` を投げる。ログイン画面への移動は、エラーを受け取った画面側で行う。ログアウト時も Cookie を消す
+4. ログイン後の画面（`(main)` のレイアウト）は、`ProfileGate` が `GET /api/me` を見て、プロフィールを登録していなければ `/profile/register` へ移す
+5. API が 401 を返したら、`request()`（`@/shared/api`）が Cookie を消して `UnauthorizedError` を投げる。ログイン画面への移動は、エラーを受け取った画面側で行う。ログアウト時も Cookie を消す

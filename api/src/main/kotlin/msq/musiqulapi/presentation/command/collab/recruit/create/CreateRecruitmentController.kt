@@ -1,5 +1,6 @@
 package msq.musiqulapi.presentation.command.collab.recruit.create
 
+import msq.musiqulapi.presentation.auth.playerId
 import msq.musiqulapi.application.command.collab.recruit.RecruitCommandInput
 import msq.musiqulapi.application.command.collab.recruit.RecruitCommandService
 import org.springframework.web.bind.annotation.PostMapping
@@ -16,10 +17,9 @@ class CreateRecruitmentController(val recruitmentCommandService: RecruitCommandS
     @RequestBody request: CreateRecruitCommandRequest,
     principal: Principal,
   ): CreateRecruitmentResponse {
-    // 募集のオーナーはクライアントの申告ではなく、ログイン中のプレイヤー
-    // (PlayerAccountAuthenticationManager が principal に player_id を設定している) とする
+    // 募集のオーナーはクライアントの申告ではなく、ログイン中のプレイヤーとする
     val input = RecruitCommandInput(
-      UUID.fromString(principal.name),
+      principal.playerId(),
       request.ownerInstruments.map { r ->
         when (r) {
           CreateRecruitCommandRequest.InstrumentType.VOCAL ->

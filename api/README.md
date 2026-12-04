@@ -29,8 +29,7 @@ cd api && SERVER_PORT=34962 ./gradlew bootRun --args='--spring.profiles.active=l
 
 | メソッド | パス | 認証 | 内容 |
 |---|---|---|---|
-| POST | `/api/login` | 不要 | ログイン。ボディは `{ loginId, password }`（loginId はメールアドレス）。成功するとセッションを作り、CSRF トークン `{ headerName, token }` を返す。失敗は 401 |
-| POST | `/api/auth/firebase` | 不要 | Firebase Authentication でのログイン。ボディは `{ idToken }`（Firebase の ID トークン）。トークンを確かめ、Firebase の利用者 ID に結びつく player でセッションを作る（初めてなら player を作る）。返す値と失敗は `/api/login` と同じ |
+| POST | `/api/auth/firebase` | 不要 | Firebase Authentication でのログイン。ボディは `{ idToken }`（Firebase の ID トークン）。トークンを確かめ、Firebase の利用者 ID に結びつく player でセッションを作る（初めてなら player を作る）。成功すると CSRF トークン `{ headerName, token }` を返す。失敗は 401 |
 | POST | `/api/logout` | 必要 | ログアウト（セッションを破棄） |
 | GET | `/api/me` | 必要 | ログイン中の利用者（`{ playerId, profile }`）。プロフィールを登録していなければ `profile` は `null` |
 | PUT | `/api/me/profile` | 必要 | プロフィールを登録する（登録済みなら書き換える）。ボディは `{ name, birthYear, birthYearPublic, instruments, introduction }`。名前は 1〜20 文字、生まれた年は 1900 年から今年まで、楽器は 1 つ以上、自己紹介は 500 文字まで。合わなければ 400 |
@@ -49,13 +48,14 @@ cd api && SERVER_PORT=34962 ./gradlew bootRun --args='--spring.profiles.active=l
 sequenceDiagram
   participant W as web
   participant S as Spring Security<br/>（SecurityConfig）
-  participant M as PlayerAccountAuthenticationManager
-  participant R as PlayerAccountRepository
+  participant M as FirebaseAuthenticationManager
+  participant A as SignInService
 
-  W->>S: POST /api/login { loginId, password }
+  W->>S: POST /api/auth/firebase { idToken }
   S->>M: 認証
-  M->>R: findByEmail
-  R-->>M: PlayerAccount
+  M->>M: ID トークンを確かめる（署名・発行元・対象・期限）
+  M->>A: signIn（Firebase の uid）
+  A-->>M: player_id（初めてなら player を作る）
   M-->>S: 成功（principal = player_id）
   S-->>W: 200 { headerName, token }<br/>Set-Cookie: SESSION
 
@@ -64,12 +64,12 @@ sequenceDiagram
   S-->>W: コントローラーの結果（失敗なら 401 / 403）
 ```
 
-- `/api/login` と `/api/auth/firebase` だけは CSRF トークンなしで受け付けます
-- 認証の失敗は、アカウントが存在しない場合も含めてすべて 401 にします。アカウントの有無を外から区別させないためです
+- `/api/auth/firebase` だけは CSRF トークンなしで受け付けます
+- 認証の失敗はすべて 401 にします
 - Firebase のログインでは、ID トークンの署名を Google の公開鍵で確かめ、発行元・対象（プロジェクト ID）・期限・`sub` も確かめます。プロジェクト ID は `musiqul.firebase.project-id` で設定します
 - 手元の開発とテストでは Firebase の Emulator を使います（`musiqul.firebase.auth-emulator=true`）。Emulator の ID トークンは署名がないので、署名を確かめずに中身だけ確かめます。本物のプロジェクトで有効にしないよう、プロジェクト ID が `demo-` で始まるときだけ使えます
 - アプリは Firebase の利用者 ID だけを持ち（`player_identity`）、メールアドレスは持ちません
-- ログインの処理は presentation の `auth` パッケージにあります。application のユースケースを通らず、`PlayerAccountAuthenticationManager` が domain の `PlayerAccountRepository` を直接呼びます
+- ログインの処理は presentation の `auth` パッケージにあります。`FirebaseAuthenticationManager` が application の `SignInService` を呼び、uid に結びつく player を探す（なければ作る）
 
 ## アーキテクチャ
 

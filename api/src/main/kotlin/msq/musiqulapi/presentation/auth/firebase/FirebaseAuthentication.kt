@@ -38,7 +38,6 @@ class FirebaseAuthenticationConverter(private val objectMapper: JsonMapper) :
     }
 }
 
-/** principal は、メールアドレスのログインと同じく player_id にする */
 class FirebaseAuthenticationManager(
   private val verifier: FirebaseIdTokenVerifier,
   private val signInService: SignInService,

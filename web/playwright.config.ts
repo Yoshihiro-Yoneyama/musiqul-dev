@@ -6,6 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/support/global-setup.ts",
   // 開発用のサーバー（next dev）は画面を初めて開いたときにコンパイルするので、既定の 5 秒では足りないことがある
   expect: { timeout: 15_000 },
   fullyParallel: true,

@@ -2,17 +2,21 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "@/shared/ui/theme";
 
 // 値は Figma の Application / Card の閉じた状態（425:3915）と開いた状態（425:3926）に合わせる
-export const card = style({
+const cardBase = style({
   display: "flex",
   flexDirection: "column",
   gap: vars.space["5"],
-  width: "556px",
   padding: vars.space["5"],
   border: `1px solid ${vars.color.normal}`,
   borderRadius: vars.radius.large,
   backgroundColor: vars.color.background,
   color: vars.color.text,
 });
+
+export const card = {
+  list: style([cardBase, { width: "556px" }]),
+  apply: style([cardBase, { width: "100%" }]),
+};
 
 export const title = style({
   margin: 0,
@@ -62,4 +66,4 @@ export const memo = style([body, { margin: 0, whiteSpace: "pre-wrap", overflowWr
 
 export const deadline = style([body, { margin: 0, fontFamily: vars.font.familyNumeric }]);
 
-export const actions = style({ display: "flex", justifyContent: "center" });
+export const actions = style({ display: "flex", justifyContent: "center", gap: vars.space["5"] });

@@ -14,7 +14,7 @@ musiqul のフロントエンドです。Next.js（App Router）で作り、ア�
 | `npm run storybook` | shared/ui などのコンポーネントを Storybook で確認する |
 | `npm run test:e2e` | E2E テスト（`make dev` で起動した環境に対して実行する） |
 
-ログインは Firebase Authentication（Google）で行います。`make dev` で起動する firebase（Firebase Authentication の Emulator、`:34964`）が本物の Google の代わりになり、ログインのポップアップで好きなメールアドレスの利用者を作れます。E2E テストもこのポップアップを操作し、テストごとに新しい利用者を作ります（`e2e/support/login.ts`）。
+ログインは Firebase Authentication（Google）で行います。`make dev` で起動する firebase（Firebase Authentication の Emulator、`:34964`）が本物の Google の代わりになり、ログインのポップアップで好きなメールアドレスの利用者を作れます。E2E テストもこのポップアップを操作し、テストごとに新しい利用者を作ります（`e2e/support/login.ts`）。E2E テストは始める前に Emulator の利用者をすべて消すので、手で作った利用者も消えます。
 
 | 環境変数 | 既定値 | 内容 |
 |---|---|---|

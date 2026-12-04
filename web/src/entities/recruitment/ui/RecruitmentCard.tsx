@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 import { formatJstDate } from "@/shared/lib";
-import { Button } from "@/shared/ui/button";
+import { routes } from "@/shared/config";
+import { Button, ButtonLink } from "@/shared/ui/button";
 import { Icon } from "@/shared/ui/icon";
 import { Tag } from "@/shared/ui/tag";
 import {
@@ -20,11 +21,14 @@ function headline({ songTitle, artist, genres }: RecruitmentListItem): string {
 
 type RecruitmentCardProps = {
   recruitment: RecruitmentListItem;
+  /** apply は応募の画面のカード（Figma の Application Confirmed / Card）。開いたままで、ボタンを出さない */
+  variant?: "list" | "apply";
   defaultOpen?: boolean;
 };
 
-export function RecruitmentCard({ recruitment, defaultOpen = false }: RecruitmentCardProps) {
-  const [open, setOpen] = useState(defaultOpen);
+export function RecruitmentCard({ recruitment, variant = "list", defaultOpen = false }: RecruitmentCardProps) {
+  const [opened, setOpen] = useState(defaultOpen);
+  const open = variant === "apply" || opened;
   const titleId = useId();
   const detailsId = useId();
 
@@ -35,7 +39,7 @@ export function RecruitmentCard({ recruitment, defaultOpen = false }: Recruitmen
   ].filter((labels) => labels.length > 0);
 
   return (
-    <article className={styles.card} aria-labelledby={titleId}>
+    <article className={styles.card[variant]} aria-labelledby={titleId}>
       <h3 id={titleId} className={styles.title}>
         {headline(recruitment)}
       </h3>
@@ -85,11 +89,24 @@ export function RecruitmentCard({ recruitment, defaultOpen = false }: Recruitmen
       <p className={styles.deadline}>
         <time dateTime={recruitment.deadline.toISOString()}>{formatJstDate(recruitment.deadline)}</time>
       </p>
-      <div className={styles.actions}>
-        <Button variant="secondary" size="small" aria-expanded={open} aria-controls={open ? detailsId : undefined} onClick={() => setOpen(!open)}>
-          詳細を見る
-        </Button>
-      </div>
+      {variant === "list" && (
+        <div className={styles.actions}>
+          <Button variant="secondary" size="small" aria-expanded={open} aria-controls={open ? detailsId : undefined} onClick={() => setOpen(!open)}>
+            詳細を見る
+          </Button>
+          {recruitment.applied ? (
+            <Button size="small" disabled>
+              応募済み
+            </Button>
+          ) : (
+            !recruitment.mine && (
+              <ButtonLink href={routes.applyRecruitment(recruitment.id)} size="small" endIcon="arrow-right">
+                応募する
+              </ButtonLink>
+            )
+          )}
+        </div>
+      )}
     </article>
   );
 }

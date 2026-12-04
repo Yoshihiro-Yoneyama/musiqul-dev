@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createRecruitment, RecruitmentSummary, type NewRecruitment } from "@/entities/recruitment";
@@ -8,10 +7,10 @@ import { HttpError, NetworkError, UnauthorizedError } from "@/shared/api";
 import { routes } from "@/shared/config";
 import { ErrorMessage } from "@/shared/ui/error-message";
 import { Button, ButtonLink } from "@/shared/ui/button";
+import { Completion } from "@/shared/ui/completion";
 import { PageTitle } from "@/shared/ui/page-title";
 import { clearDraft, useDraft } from "../model/draft";
 import * as styles from "./RecruitmentConfirmation.css";
-import recruitmentCreated from "./recruitment-created.svg";
 
 export function RecruitmentConfirmation() {
   const draft = useDraft();
@@ -41,18 +40,15 @@ function Created() {
   return (
     <div className={styles.root}>
       <PageTitle>メンバーを募集する</PageTitle>
-      <div className={styles.done} role="status">
-        <Image src={recruitmentCreated} alt="" width={212} height={185} />
-        <div className={styles.doneMessage}>
-          <div>
-            <p className={styles.doneTitle}>募集を作成しました！</p>
-            <p className={styles.doneText}>作成した募集は、ホームの募集の一覧に表示されます。</p>
-          </div>
+      <Completion
+        title="募集を作成しました！"
+        description="作成した募集は、ホームの募集の一覧に表示されます。"
+        nextAction={
           <ButtonLink href={routes.home} variant="secondary" font="body">
             ホームへ
           </ButtonLink>
-        </div>
-      </div>
+        }
+      />
     </div>
   );
 }

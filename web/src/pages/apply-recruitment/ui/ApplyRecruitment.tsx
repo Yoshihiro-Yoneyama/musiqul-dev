@@ -1,0 +1,150 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
+import { fetchRecruitment, instrumentLabels, RecruitmentCard, type Instrument, type RecruitmentListItem } from "@/entities/recruitment";
+import { NetworkError, UnauthorizedError } from "@/shared/api";
+import { routes } from "@/shared/config";
+import { Button, ButtonLink } from "@/shared/ui/button";
+import { Completion } from "@/shared/ui/completion";
+import { ErrorMessage } from "@/shared/ui/error-message";
+import { Field } from "@/shared/ui/field";
+import { PageTitle } from "@/shared/ui/page-title";
+import { SectionHeading } from "@/shared/ui/section-heading";
+import { Select } from "@/shared/ui/select";
+import { ApplyRejectedError, applyToRecruitment, type ApplyErrorCode } from "../api/applyToRecruitment";
+import * as styles from "./ApplyRecruitment.css";
+
+const rejectedMessages: Record<ApplyErrorCode, string> = {
+  RECRUITMENT_NOT_FOUND: "この募集は締め切られました。",
+  RECRUITMENT_NOT_OPEN: "この募集は締め切られました。",
+  OWN_RECRUITMENT: "自分の募集には応募できません。",
+  INSTRUMENT_NOT_RECRUITED: "選んだ楽器は、この募集では募集していません。",
+  ALREADY_APPLIED: "この募集にはすでに応募しています。",
+};
+
+type Loaded = { state: "loading" } | { state: "loaded"; recruitment: RecruitmentListItem | null } | { state: "error" };
+
+function cannotApplyReason(recruitment: RecruitmentListItem | null): string | null {
+  if (!recruitment) return rejectedMessages.RECRUITMENT_NOT_OPEN;
+  if (recruitment.mine) return rejectedMessages.OWN_RECRUITMENT;
+  if (recruitment.applied) return rejectedMessages.ALREADY_APPLIED;
+  return null;
+}
+
+export function ApplyRecruitment({ recruitmentId }: { recruitmentId: string }) {
+  const router = useRouter();
+  const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
+  const [applied, setApplied] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchRecruitment(recruitmentId, controller.signal)
+      .then((recruitment) => setLoaded({ state: "loaded", recruitment }))
+      .catch((cause) => {
+        if (controller.signal.aborted) return;
+        if (cause instanceof UnauthorizedError) router.replace(routes.login);
+        else setLoaded({ state: "error" });
+      });
+    return () => controller.abort();
+  }, [recruitmentId, router]);
+
+  return (
+    <div className={styles.root}>
+      <PageTitle>コラボに応募する</PageTitle>
+      {applied ? (
+        <Completion
+          title="応募が完了しました！"
+          description="募集者が応募を確認するまで、お待ちください。"
+          nextAction={
+            <ButtonLink href={routes.home} variant="secondary" font="body">
+              ホームへ
+            </ButtonLink>
+          }
+        />
+      ) : loaded.state === "loading" ? null : loaded.state === "error" ? (
+        <CannotApply message="募集を読み込めませんでした。時間をおいて再度お試しください。" />
+      ) : cannotApplyReason(loaded.recruitment) ? (
+        <CannotApply message={cannotApplyReason(loaded.recruitment)!} />
+      ) : (
+        <ApplyForm recruitment={loaded.recruitment!} onApplied={() => setApplied(true)} />
+      )}
+    </div>
+  );
+}
+
+function CannotApply({ message }: { message: string }) {
+  return (
+    <div className={styles.form}>
+      <ErrorMessage>{message}</ErrorMessage>
+      <div>
+        <ButtonLink href={routes.home} variant="secondary">
+          コラボ一覧に戻る
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
+
+function ApplyForm({ recruitment, onApplied }: { recruitment: RecruitmentListItem; onApplied: () => void }) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [fieldError, setFieldError] = useState<string>();
+  const [formError, setFormError] = useState<string | null>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const instrument = new FormData(event.currentTarget).get("instrument");
+    setFormError(null);
+    if (!instrument) {
+      setFieldError("楽器を選んでください");
+      return;
+    }
+    setFieldError(undefined);
+    startTransition(async () => {
+      try {
+        await applyToRecruitment(recruitment.id, instrument as Instrument);
+        onApplied();
+      } catch (cause) {
+        if (cause instanceof UnauthorizedError) router.replace(routes.login);
+        else if (cause instanceof ApplyRejectedError) setFormError(rejectedMessages[cause.code]);
+        else if (cause instanceof NetworkError) setFormError("サーバーに接続できませんでした。時間をおいて再度お試しください。");
+        else setFormError("応募に失敗しました。時間をおいて再度お試しください。");
+      }
+    });
+  }
+
+  return (
+    <form className={styles.form} onSubmit={handleSubmit} noValidate aria-label="コラボに応募する">
+      <section className={styles.section}>
+        <SectionHeading>必要情報を入力</SectionHeading>
+        {formError && <ErrorMessage>{formError}</ErrorMessage>}
+        <div className={styles.instrument}>
+          <Field label="楽器" required error={fieldError}>
+            {(control) => (
+              <Select {...control} name="instrument" placeholder="選択してください">
+                {recruitment.recruitedInstruments.map(({ instrument }) => (
+                  <option key={instrument} value={instrument}>
+                    {instrumentLabels[instrument]}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+        </div>
+      </section>
+      <section className={styles.section}>
+        <SectionHeading>応募するコラボ</SectionHeading>
+        <RecruitmentCard recruitment={recruitment} variant="apply" />
+      </section>
+      <div className={styles.actions}>
+        <ButtonLink href={routes.home} variant="secondary">
+          コラボ一覧に戻る
+        </ButtonLink>
+        <Button type="submit" endIcon="arrow-right" loading={isPending}>
+          応募する
+        </Button>
+      </div>
+    </form>
+  );
+}

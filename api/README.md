@@ -38,7 +38,7 @@ cd api && SERVER_PORT=34962 ./gradlew bootRun --args='--spring.profiles.active=l
 | GET | `/api/recruitments/{id}` | 必要 | 募集中で締め切り前の募集を 1 件（項目は一覧と同じ）。なければ 404 |
 | POST | `/api/recruitments/{id}/applications` | 必要 | 募集に応募する。ボディは `{ instrument }`（募集している楽器）。成功は 201 `{ id }`。失敗は `{ error }` を返す：募集がない 404 `RECRUITMENT_NOT_FOUND`、募集中でない・締め切りが過ぎた 409 `RECRUITMENT_NOT_OPEN`、自分の募集 403 `OWN_RECRUITMENT`、募集していない楽器 400 `INSTRUMENT_NOT_RECRUITED`、承認待ちか参加中の応募がすでにある 409 `ALREADY_APPLIED` |
 | DELETE | `/api/applications/{id}` | 必要 | 自分の承認待ちの応募を取り消す（204）。応募がない・他人の応募は 404、承認待ちでない応募は 409 `NOT_PENDING` |
-| GET | `/api/me/applications` | 必要 | 自分の応募（取り消したものを除く）を新しい順に返す。`status` は `PENDING`（承認待）、`APPROVED`（参加中）、`REJECTED`（参加不可）、`ENDED`（募集が締め切られた） |
+| GET | `/api/me/applications` | 必要 | 自分の応募（取り消したものを除く）を新しい順に返す。`ownerName` は募集者（リーダー）の名前。`status` は `PENDING`（承認待）、`APPROVED`（参加中）、`REJECTED`（参加不可）、`ENDED`（募集が締め切られた） |
 
 - API のパスは `/api` で始めます
 - 未認証のリクエストは 401 を返します

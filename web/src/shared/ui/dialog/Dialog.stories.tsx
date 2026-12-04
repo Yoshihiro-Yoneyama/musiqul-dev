@@ -26,3 +26,23 @@ export const Default: Story = {
     );
   },
 };
+
+/** Figma の Delete Confirmed（530:7268） */
+export const Confirm: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(true);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>開く</Button>
+        <Dialog {...args} title="削除しても良いですか" layout="confirm" open={open} onClose={() => setOpen(false)}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 24 }}>
+            <Button variant="secondary" size="small" onClick={() => setOpen(false)}>
+              キャンセル
+            </Button>
+            <Button size="small">削除する</Button>
+          </div>
+        </Dialog>
+      </>
+    );
+  },
+};

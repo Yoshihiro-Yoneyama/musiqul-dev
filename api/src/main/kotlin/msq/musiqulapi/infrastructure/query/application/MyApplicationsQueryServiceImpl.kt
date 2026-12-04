@@ -6,8 +6,10 @@ import msq.musiqulapi.application.query.colab.application.MyApplicationsQuerySer
 import msq.musiqulapi.domain.model.collab.application.ApplicationStatus
 import msq.musiqulapi.domain.model.collab.recruitment.RecruitmentStatus
 import msq.musiqulapi.domain.model.util.Instrument
+import msq.musiqulapi.infrastructure.query.collab_for_search.PlayerSummaryTable
 import msq.musiqulapi.infrastructure.query.collab_for_search.RecruitmentForSearchTable
 import org.jooq.DSLContext
+import org.jooq.impl.DSL
 import org.jooq.impl.DSL.field
 import org.jooq.impl.DSL.name
 import org.jooq.impl.SQLDataType
@@ -28,12 +30,21 @@ class MyApplicationsQueryServiceImpl(private val dsl: DSLContext, private val cl
   private val artist = field(recruitmentColumn("artist"), SQLDataType.CLOB)
   private val recruitmentStatus = field(recruitmentColumn("status"), SQLDataType.CLOB)
   private val deadline = field(recruitmentColumn("deadline"), SQLDataType.INSTANT)
+  private val ownerId = field(recruitmentColumn("owner_id"), SQLDataType.UUID)
+  private val ownerName =
+    DSL
+      .field(
+        DSL
+          .select(PlayerSummaryTable.NAME)
+          .from(PlayerSummaryTable.TABLE)
+          .where(PlayerSummaryTable.PLAYER_ID.eq(ownerId)),
+      ).`as`("owner_name")
 
   override fun list(applicant: UUID): List<MyApplication> {
     val now = clock.instant()
     return dsl
       .select(A.APPLICATION_ID, A.RECRUITMENT_ID, A.INSTRUMENT, A.STATUS, A.APPLIED_AT)
-      .select(recruitmentName, songTitle, artist, recruitmentStatus, deadline)
+      .select(recruitmentName, songTitle, artist, recruitmentStatus, deadline, ownerName)
       .from(A.TABLE)
       .join(RecruitmentForSearchTable.TABLE)
       .on(recruitmentId.eq(A.RECRUITMENT_ID))
@@ -51,6 +62,7 @@ class MyApplicationsQueryServiceImpl(private val dsl: DSLContext, private val cl
           name = it[recruitmentName]!!,
           songTitle = it[songTitle]!!,
           artist = it[artist]!!,
+          ownerName = it[ownerName],
           instrument = Instrument.valueOf(it[A.INSTRUMENT]!!),
           status =
           when {

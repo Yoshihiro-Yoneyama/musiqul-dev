@@ -1,8 +1,8 @@
 import { style } from "@vanilla-extract/css";
 import { vars } from "../theme";
 
-// 値は Figma の Popup（530:7309）と、プロフィールの編集（Component 9、580:7635）に合わせる
-export const dialog = style({
+// 値は Figma の Popup（530:7309）、プロフィールの編集（Component 9、580:7635）、削除の確認（Delete Confirmed、530:7268）に合わせる
+const dialogBase = style({
   width: "565px",
   maxWidth: `calc(100vw - 2 * ${vars.space["4"]})`,
   maxHeight: `calc(100vh - 2 * ${vars.space["4"]})`,
@@ -17,13 +17,23 @@ export const dialog = style({
   },
 });
 
-export const title = style({
+export const dialog = {
+  form: dialogBase,
+  confirm: style([dialogBase, { width: "545px", padding: `64px ${vars.space["5"]} 56px` }]),
+};
+
+const titleBase = style({
   margin: `0 0 ${vars.space["6"]}`,
   paddingRight: vars.space["6"],
   fontSize: vars.font.size20,
   fontWeight: vars.font.weightBold,
   lineHeight: "32px",
 });
+
+export const title = {
+  form: titleBase,
+  confirm: style([titleBase, { margin: `0 0 40px`, padding: 0, textAlign: "center", fontSize: vars.font.size16, fontWeight: vars.font.weightRegular, lineHeight: "24px" }]),
+};
 
 export const close = style({
   position: "absolute",

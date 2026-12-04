@@ -74,6 +74,7 @@ class ApplicationCommandServiceTest : DatabaseTest() {
     assertEquals(MyApplicationStatus.PENDING, item.status)
     assertEquals("コラボ", item.name)
     assertEquals(Instrument.DRUM, item.instrument)
+    assertNull(item.ownerName)
     assertTrue(searchRecruitments.findOpenNow(recruitment, applicant)!!.applied)
     assertFalse(searchRecruitments.findOpenNow(recruitment, applicant)!!.mine)
     assertTrue(searchRecruitments.findOpenNow(recruitment, owner)!!.mine)

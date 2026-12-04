@@ -10,6 +10,7 @@ const srcDir = fileURLToPath(new URL("../src/", import.meta.url));
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  storySorts: [{ order: ["shared", ["Tokens", "Components"], "entities", "features", "widgets", "pages"] }],
   addons: [
     "@storybook/addon-links",
     "@chromatic-com/storybook",
@@ -29,9 +30,5 @@ const config: StorybookConfig = {
     }),
 
   docs: {},
-
-  typescript: {
-    reactDocgen: "react-docgen-typescript"
-  },
 };
 export default config;

@@ -11,6 +11,8 @@ object RecruitmentForSearchTable {
   val TABLE = table(name("musiqul_query", "recruitment"))
   val RECRUITMENT_ID = field(name("recruitment_id"), SQLDataType.UUID)
   val OWNER_ID = field(name("owner_id"), SQLDataType.UUID)
+  val QUALIFIED_RECRUITMENT_ID =
+    field(name("musiqul_query", "recruitment", "recruitment_id"), SQLDataType.UUID)
   val QUALIFIED_OWNER_ID = field(name("musiqul_query", "recruitment", "owner_id"), SQLDataType.UUID)
   val NAME = field(name("name"), SQLDataType.CLOB)
   val SONG_TITLE = field(name("song_title"), SQLDataType.CLOB)

@@ -16,6 +16,13 @@ updates:
       time: "09:00"
       timezone: "Europe/Paris"
     rebase-strategy: "disabled" # CIの実行時間削減のため
+    groups:
+      # kotlin("jvm") と kotlin("plugin.spring") などは同じ版で揃える必要があり、
+      # build.gradle.kts の隣接行を書き換えるため、別々のPRにすると互いにコンフリクトする
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin:*"
+          - "org.jetbrains.kotlin.*"
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:

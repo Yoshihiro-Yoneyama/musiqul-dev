@@ -6,7 +6,7 @@ updates:
       interval: "weekly"
       day: "friday"
       time: "09:00"
-      timezone: "Asia/Tokyo"
+      timezone: "Europe/Paris"
     rebase-strategy: "disabled" # CIの実行時間削減のため
   - package-ecosystem: "gradle"
     directory: "/api"
@@ -14,7 +14,7 @@ updates:
       interval: "weekly"
       day: "friday"
       time: "09:00"
-      timezone: "Asia/Tokyo"
+      timezone: "Europe/Paris"
     rebase-strategy: "disabled" # CIの実行時間削減のため
   - package-ecosystem: "npm"
     directory: "/web"
@@ -22,7 +22,7 @@ updates:
       interval: "weekly"
       day: "friday"
       time: "09:00"
-      timezone: "Asia/Tokyo"
+      timezone: "Europe/Paris"
     rebase-strategy: "disabled" # CIの実行時間削減のため
     # web/package-lock.json を共有するため、npmの更新は別々のPRにすると互いにコンフリクトする
     groups:
